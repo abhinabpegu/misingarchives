@@ -17,6 +17,7 @@ const staticRoutes = [
   '/learn/clans',
   '/learn/mising-motifs',
   '/learn/mising-terms',
+  '/learn/dictionary',
 ]
 const urls = [
   ...staticRoutes.map((path) => ({ loc: `${SITE_URL}${path}` })),

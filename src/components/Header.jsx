@@ -6,6 +6,7 @@ import { donationStatus } from '../data/donations'
 
 // Add future /learn pages here — nothing else in this file needs to change.
 const LEARN_LINKS = [
+  { to: '/learn/dictionary', label: 'Mising Dictionary' },
   { to: '/learn/clans', label: 'Clans' },
   { to: '/learn/mising-motifs', label: 'Mising Motifs' },
   { to: '/learn/mising-terms', label: 'Mising Terms' },

@@ -26,6 +26,7 @@ const CopyrightPolicy = lazy(() => import('./pages/CopyrightPolicy'))
 const Clans = lazy(() => import('./pages/learn/Clans'))
 const MisingMotifs = lazy(() => import('./pages/learn/MisingMotifs'))
 const MisingTerms = lazy(() => import('./pages/learn/MisingTerms'))
+const Dictionary = lazy(() => import('./pages/learn/Dictionary'))
 const Shop = lazy(() => import('./pages/shop/Shop'))
 const ShopArtisan = lazy(() => import('./pages/shop/ShopArtisan'))
 const ShopProduct = lazy(() => import('./pages/shop/ShopProduct'))
@@ -101,6 +102,7 @@ function Layout() {
               <Route path="/learn/clans" element={<Clans />} />
               <Route path="/learn/mising-motifs" element={<MisingMotifs />} />
               <Route path="/learn/mising-terms" element={<MisingTerms />} />
+              <Route path="/learn/dictionary" element={<Dictionary />} />
 
               {/* Public shop */}
               <Route path="/shop" element={<Shop />} />

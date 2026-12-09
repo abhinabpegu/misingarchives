@@ -757,6 +757,17 @@ export default function Home() {
               Browse words <span className="card-arrow">→</span>
             </span>
           </Link>
+
+          <Link to="/learn/dictionary" className="card-interactive" style={{ ...cardBase, display: 'flex', flexDirection: 'column', padding: '20px', textDecoration: 'none', color: colors.text }}>
+            <div style={iconBadge}><BookOpen size={18} /></div>
+            <h3 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: '700' }}>Mising–English Dictionary</h3>
+            <p style={{ margin: '0 0 12px', fontSize: '13px', color: colors.textSecondary, lineHeight: '1.55', flex: 1 }}>
+              Search 7,900+ entries in Mising or English with smart spelling suggestions.
+            </p>
+            <span style={{ fontSize: '12px', fontWeight: '700', color: colors.accentPrimary, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              Search dictionary <span className="card-arrow">→</span>
+            </span>
+          </Link>
         </div>
       </section>
 

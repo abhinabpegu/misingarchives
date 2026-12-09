@@ -14,6 +14,7 @@ export const config = {
     '/terms-of-use',
     '/copyright-policy',
     '/learn/clans',
+    '/learn/dictionary',
   ],
 }
 
@@ -151,6 +152,14 @@ function getMeta(url) {
     return {
       title: `Mising Motifs (Weaving Patterns) — ${SITE_NAME}`,
       description: 'A library of Mising weaving patterns (Gamig) — arrangements of lines, shapes, and colours used in traditional Mising textiles.',
+      image: null,
+    }
+  }
+
+  if (pathname === '/learn/dictionary') {
+    return {
+      title: `Mising–English Dictionary — ${SITE_NAME}`,
+      description: 'Search 7,900+ Mising and English dictionary entries with smart Mising orthography and keyboard-variant matching.',
       image: null,
     }
   }
@@ -295,6 +304,7 @@ function getBotContent(url) {
         <ul>
           <li><a href="/digital-book-library">Digital Book Library</a> — ${booksData.length} free books</li>
           <li><a href="/articles">Community Writings</a> — original articles, essays, and poetry</li>
+          <li><a href="/learn/dictionary">Mising–English Dictionary</a> — searchable Mising and English dictionary</li>
           <li><a href="/learn/clans">Mising Opín Amin (Clans)</a> — clan names, spellings, and pronunciation</li>
           <li><a href="/donations">Donations</a> — funding transparency</li>
         </ul>

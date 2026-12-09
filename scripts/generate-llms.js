@@ -30,6 +30,7 @@ sortedArticles.forEach((a) => {
 })
 lines.push('')
 lines.push('## Learn')
+lines.push(`- [Mising–English Dictionary](${SITE_URL}/learn/dictionary): searchable Mising and English dictionary with 7,900+ entries and smart Mising orthography matching.`)
 lines.push(`- [Mising Opín Amin — Clan names](${SITE_URL}/learn/clans): standard spellings, legal respellings, IPA, and pronunciation audio for 45 Mising clans.`)
 lines.push('')
 lines.push('## About & Policies')
