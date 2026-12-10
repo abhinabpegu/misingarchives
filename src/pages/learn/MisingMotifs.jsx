@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { Shirt, LayoutGrid, Maximize2, X, ArrowUpDown } from 'lucide-react'
 import { useMimang } from '../../hooks/useMimang'
 import { useTheme } from '../../context/ThemeContext'
@@ -30,7 +31,7 @@ function Lightbox({ src, alt, onClose }) {
 
   if (!src) return null
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop-enter"
       role="dialog"
@@ -44,8 +45,8 @@ function Lightbox({ src, alt, onClose }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 1000,
-        padding: '32px'
+        zIndex: 1200,
+        padding: '24px'
       }}
       onClick={onClose}
     >
@@ -75,14 +76,15 @@ function Lightbox({ src, alt, onClose }) {
         className="modal-panel-enter"
         style={{
           maxWidth: '100%',
-          maxHeight: '90vh',
+          maxHeight: 'calc(100dvh - 48px)',
           borderRadius: '12px',
           boxShadow: '0 24px 64px rgba(0,0,0,0.55)',
           objectFit: 'contain'
         }}
         onClick={(e) => e.stopPropagation()}
       />
-    </div>
+    </div>,
+    document.body
   )
 }
 

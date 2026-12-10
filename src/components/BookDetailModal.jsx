@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { X, Download, BookOpen } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import { track, useStats, formatCount } from '../lib/stats'
@@ -31,7 +32,7 @@ export default function BookDetailModal({ book, onClose }) {
 
   if (!book) return null
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop-enter"
       style={{
@@ -42,8 +43,8 @@ export default function BookDetailModal({ book, onClose }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 1000,
-        padding: '20px'
+        zIndex: 1200,
+        padding: '16px'
       }}
       onClick={onClose}
     >
@@ -57,7 +58,7 @@ export default function BookDetailModal({ book, onClose }) {
           borderRadius: '18px',
           maxWidth: '600px',
           width: '100%',
-          maxHeight: '90vh',
+          maxHeight: 'calc(100dvh - 32px)',
           overflow: 'auto',
           boxShadow: `0 24px 64px ${colors.shadowColor}`,
           border: `1px solid ${colors.border}`,
@@ -283,6 +284,7 @@ export default function BookDetailModal({ book, onClose }) {
           </a>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Cropper from 'react-easy-crop'
 import { RotateCcw, RotateCw } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
@@ -64,16 +65,16 @@ export default function CropModal({ file, initialAspect = 1, onCancel, onSkip, o
   }
   const rowLabel = { fontSize: '12px', fontWeight: '700', color: colors.textSecondary, width: '64px', flexShrink: 0 }
 
-  return (
+  return createPortal(
     <div
       style={{
-        position: 'fixed', inset: 0, zIndex: 2000, padding: '20px',
+        position: 'fixed', inset: 0, zIndex: 2000, padding: '16px',
         backgroundColor: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
       <div
         style={{
-          width: '100%', maxWidth: '560px', maxHeight: '95vh', overflowY: 'auto',
+          width: '100%', maxWidth: '560px', maxHeight: 'calc(100dvh - 32px)', overflowY: 'auto',
           backgroundColor: isDarkMode ? '#1b1a17' : '#fff', borderRadius: '16px',
           border: `1px solid ${colors.border}`, padding: '20px',
         }}
@@ -131,6 +132,7 @@ export default function CropModal({ file, initialAspect = 1, onCancel, onSkip, o
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

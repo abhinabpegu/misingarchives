@@ -86,7 +86,7 @@ function Layout() {
       <ReadingProgress />
       <ScrollToTop />
       <Header />
-      <main style={{ flex: 1, position: 'relative', zIndex: 1 }}>
+      <main style={{ flex: 1, position: 'relative' }}>
         <div key={location.pathname} className="page-transition">
           <Suspense fallback={<RouteFallback />}>
             <Routes>

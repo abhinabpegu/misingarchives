@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   Search,
@@ -130,7 +131,7 @@ function ReportModal({ initialEntry, initialWord = '', onClose }) {
     marginBottom: '6px',
   }
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop-enter"
       role="dialog"
@@ -145,8 +146,8 @@ function ReportModal({ initialEntry, initialWord = '', onClose }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 1100,
-        padding: '20px',
+        zIndex: 1200,
+        padding: '16px',
       }}
     >
       <div
@@ -155,7 +156,7 @@ function ReportModal({ initialEntry, initialWord = '', onClose }) {
         style={{
           width: '100%',
           maxWidth: '540px',
-          maxHeight: '90vh',
+          maxHeight: 'calc(100dvh - 32px)',
           overflowY: 'auto',
           backgroundColor: opaqueSurface,
           border: `1px solid ${colors.border}`,
@@ -359,7 +360,8 @@ function ReportModal({ initialEntry, initialWord = '', onClose }) {
           </form>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
@@ -412,7 +414,7 @@ function EntryDetailModal({ entry, onClose, onSelectWord, onReportEntry, fetchSu
     }
   }
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop-enter"
       role="dialog"
@@ -427,8 +429,8 @@ function EntryDetailModal({ entry, onClose, onSelectWord, onReportEntry, fetchSu
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 1000,
-        padding: '20px',
+        zIndex: 1200,
+        padding: '16px',
       }}
     >
       <div
@@ -437,7 +439,7 @@ function EntryDetailModal({ entry, onClose, onSelectWord, onReportEntry, fetchSu
         style={{
           width: '100%',
           maxWidth: '640px',
-          maxHeight: '88vh',
+          maxHeight: 'calc(100dvh - 32px)',
           overflowY: 'auto',
           backgroundColor: opaqueSurface,
           border: `1px solid ${colors.border}`,
@@ -688,7 +690,8 @@ function EntryDetailModal({ entry, onClose, onSelectWord, onReportEntry, fetchSu
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 

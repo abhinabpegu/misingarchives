@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -267,7 +268,7 @@ function EntryEditorModal({
     onSaved()
   }
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop-enter"
       role="dialog"
@@ -282,8 +283,8 @@ function EntryEditorModal({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 1100,
-        padding: '20px',
+        zIndex: 1200,
+        padding: '16px',
       }}
     >
       <div
@@ -292,17 +293,26 @@ function EntryEditorModal({
         style={{
           width: '100%',
           maxWidth: '700px',
-          maxHeight: '90vh',
-          overflowY: 'auto',
+          maxHeight: 'calc(100dvh - 32px)',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
           backgroundColor: opaqueSurface,
           border: `1px solid ${colors.border}`,
           borderRadius: '16px',
-          padding: '26px',
           boxShadow: `0 24px 60px ${colors.shadowColor}`,
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '18px' }}>
-          <h2 style={{ margin: 0, fontSize: '22px', fontWeight: '700', color: colors.text }}>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '12px',
+          padding: '20px 26px 14px',
+          borderBottom: `1px solid ${colors.border}`,
+          flexShrink: 0,
+        }}>
+          <h2 style={{ margin: 0, fontSize: '20px', fontWeight: '700', color: colors.text }}>
             {form.id ? `Edit “${form.word}”` : 'Add Dictionary Entry'}
           </h2>
           <button
@@ -325,6 +335,19 @@ function EntryEditorModal({
           </button>
         </div>
 
+        <form
+          id="dict-entry-form"
+          onSubmit={handleSave}
+          style={{
+            flex: 1,
+            minHeight: 0,
+            overflowY: 'auto',
+            padding: '18px 26px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+          }}
+        >
         {/* Linked User Report Reference Box */}
         {linkedReport && (
           <div style={{
@@ -332,7 +355,6 @@ function EntryEditorModal({
             borderRadius: '12px',
             backgroundColor: colors.accentLight,
             border: `1px solid ${colors.border}`,
-            marginBottom: '18px',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
               <span style={{ fontSize: '11px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.8px', color: colors.accentPrimary }}>
@@ -376,7 +398,6 @@ function EntryEditorModal({
           </div>
         )}
 
-        <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '14px' }}>
             <div>
               <label style={labelStyle} htmlFor="edit-word">Mising Headword *</label>
@@ -537,11 +558,11 @@ function EntryEditorModal({
             <label style={labelStyle}>
               Dialect Alternatives ({MISING_DIALECTS.join(', ')})
             </label>
-            <div style={{ display: 'grid', gridTemplateColumns: '140px 1fr 1fr auto', gap: '8px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
               <select
                 value={dialectChoice}
                 onChange={(e) => setDialectChoice(e.target.value)}
-                style={{ ...field, backgroundColor: opaqueSurface }}
+                style={{ ...field, backgroundColor: opaqueSurface, flex: '0 1 140px' }}
               >
                 {MISING_DIALECTS.map((d) => (
                   <option key={d} value={d}>{d}</option>
@@ -552,14 +573,14 @@ function EntryEditorModal({
                 value={dialectWord}
                 onChange={(e) => setDialectWord(e.target.value)}
                 placeholder="Dialect word…"
-                style={{ ...field, backgroundColor: opaqueSurface }}
+                style={{ ...field, backgroundColor: opaqueSurface, flex: '1 1 150px' }}
               />
               <input
                 type="text"
                 value={dialectNotes}
                 onChange={(e) => setDialectNotes(e.target.value)}
                 placeholder="Notes (optional)"
-                style={{ ...field, backgroundColor: opaqueSurface }}
+                style={{ ...field, backgroundColor: opaqueSurface, flex: '1 1 140px' }}
               />
               <button type="button" onClick={addDialectVariant} style={ghostBtn}>
                 <Plus size={14} /> Add
@@ -602,18 +623,30 @@ function EntryEditorModal({
             )}
           </div>
 
+        </form>
+
+        <div style={{
+          padding: '14px 26px 18px',
+          borderTop: `1px solid ${colors.border}`,
+          flexShrink: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px',
+          backgroundColor: opaqueSurface,
+        }}>
           {error && <p style={{ margin: 0, fontSize: '13px', color: '#e74c3c' }}>{error}</p>}
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
             <button type="button" onClick={onClose} style={ghostBtn}>Cancel</button>
-            <button type="submit" disabled={saving} style={{ ...primaryBtn, opacity: saving ? 0.7 : 1 }}>
+            <button type="submit" form="dict-entry-form" disabled={saving} style={{ ...primaryBtn, opacity: saving ? 0.7 : 1 }}>
               <Check size={15} />
               {saving ? 'Saving…' : form.id ? 'Save Changes' : 'Create Entry'}
             </button>
           </div>
-        </form>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
