@@ -7,6 +7,24 @@ export const MISING_SECTIONS = [
   'J', 'Ny', 'K', 'G', 'Ng', 'R', 'L', 'Y',
 ]
 
+export const MISING_DIALECTS = [
+  'Pagro',
+  'Mo:ying',
+  'Délu',
+  'Sa:yang',
+  'Oyan',
+  'Dambug',
+]
+
+export const REPORT_TYPES = [
+  { id: 'inaccurate_definition', label: 'Inaccurate / wrong definition' },
+  { id: 'spelling_error', label: 'Spelling error in Mising word' },
+  { id: 'pos_error', label: 'Wrong part of speech' },
+  { id: 'missing_word', label: 'Suggest a missing word' },
+  { id: 'dialect_or_variant', label: 'Dialect word / alternative spelling' },
+  { id: 'other', label: 'Other error' },
+]
+
 export const DICTIONARY_CATEGORIES = [
   { id: 'dictionary', label: 'Main Dictionary' },
   { id: 'sociological_terms', label: 'Sociological Terms' },
@@ -53,6 +71,35 @@ export function misingPlain(input = '') {
 
 export function misingCompact(input = '') {
   return misingPlain(input).replace(/[^a-z0-9]+/g, '')
+}
+
+export function getSection(word = '') {
+  const w = String(word).trim()
+  if (!w) return ''
+  const lower = w.toLowerCase()
+  if (lower.startsWith('ng')) return 'Ng'
+  if (lower.startsWith('ny')) return 'Ny'
+  const first = w[0]
+  if (first === 'Í' || first === 'í' || first === 'İ') return 'Í'
+  if (first === 'É' || first === 'é') return 'É'
+  return first.toUpperCase()
+}
+
+export function normalizePosTags(posString = '') {
+  const tags = new Set()
+  const s = String(posString).toLowerCase()
+  if (!s) return []
+  if (/\bv\.?\b|\bverb\b/.test(s)) tags.add('verb')
+  if (/\bn\.?\b|\bnoun\b/.test(s)) tags.add('noun')
+  if (/\badj\.?\b|\badjective\b/.test(s)) tags.add('adjective')
+  if (/\badv\.?\b|\badverb\b/.test(s)) tags.add('adverb')
+  if (/\bpro\.?\b|\bpron\.?\b|\bpronoun\b/.test(s)) tags.add('pronoun')
+  if (/\bconj\.?\b|\bconjunction\b/.test(s)) tags.add('conjunction')
+  if (/\bprep\.?\b|\bpreposition\b/.test(s)) tags.add('preposition')
+  if (/\bintj\.?\b|\binterj\.?\b|\binterjection\b/.test(s)) tags.add('interjection')
+  if (/affix|ending|particle|part\.|suffix|prefix|onom/.test(s)) tags.add('affix')
+  if (/numeral|number/.test(s)) tags.add('numeral')
+  return [...tags]
 }
 
 /**
@@ -116,6 +163,14 @@ export function prepareLocalIndex(dictJson) {
     const def = item.definition || ''
     const plain = misingPlain(word)
     const defLower = def.toLowerCase()
+    const altSpellings = Array.isArray(item.alternative_spellings) ? item.alternative_spellings : []
+    const dialectVariants = Array.isArray(item.dialect_variants) ? item.dialect_variants : []
+    const variantPlains = [
+      ...altSpellings.map((s) => misingPlain(s)),
+      ...dialectVariants.map((d) => misingPlain(d?.word || '')),
+    ].filter(Boolean)
+    const variantsJoined = variantPlains.join(' | ')
+
     all.push({
       id: item.id,
       sort_order: item.sort_order ?? item.id,
@@ -128,11 +183,16 @@ export function prepareLocalIndex(dictJson) {
       page: item.page ?? null,
       category: item.category || category,
       meta: item.value != null ? { value: item.value } : {},
+      alternative_spellings: altSpellings,
+      dialect_variants: dialectVariants,
       _wordLower: word.toLowerCase(),
       _wordFold: misingFold(word),
       _wordPlain: plain,
       _wordCompact: misingCompact(word),
       _wordTrigrams: makeTrigrams(plain),
+      _variantPlains: variantPlains,
+      _variantsJoined: variantsJoined,
+      _variantsTrigrams: makeTrigrams(variantsJoined),
       _defLower: defLower,
       _defTrimmed: defLower.replace(/[.\s]+$/, ''),
       _defTrigrams: makeTrigrams(defLower.slice(0, 120)),
@@ -217,6 +277,9 @@ export function searchLocalDictionary(
       } else if (r._wordPlain === qPlain) {
         mScore = 900
         mType = 'variant'
+      } else if (qPlain.length >= 1 && r._variantPlains.includes(qPlain)) {
+        mScore = 880
+        mType = 'dialect_or_alt'
       } else if (qCompact.length >= 2 && r._wordCompact === qCompact) {
         mScore = 850
         mType = 'variant'
@@ -226,6 +289,9 @@ export function searchLocalDictionary(
       } else if (qCompact.length >= 2 && r._wordCompact.startsWith(qCompact)) {
         mScore = 690 - Math.min(r._wordCompact.length, 100)
         mType = 'prefix'
+      } else if (qPlain.length >= 2 && r._variantsJoined.includes(qPlain)) {
+        mScore = 540
+        mType = 'dialect_or_alt'
       } else if (qPlain.length >= 2 && r._wordPlain.includes(qPlain)) {
         mScore = 510 - Math.min(r._wordPlain.length, 80)
         mType = 'substring'
@@ -234,6 +300,12 @@ export function searchLocalDictionary(
         if (sim >= 0.24) {
           mScore = 330 * sim
           mType = 'fuzzy'
+        } else if (r._variantsJoined) {
+          const vSim = trigramSimilarity(qTrigrams, r._variantsTrigrams)
+          if (vSim >= 0.24) {
+            mScore = 300 * vSim
+            mType = 'fuzzy'
+          }
         }
       }
     }
@@ -311,6 +383,8 @@ function stripInternal(r) {
     page: r.page,
     category: r.category,
     meta: r.meta,
+    alternative_spellings: r.alternative_spellings || [],
+    dialect_variants: r.dialect_variants || [],
   }
 }
 
@@ -320,6 +394,8 @@ export function getMatchBadgeLabel(matchType) {
       return 'Exact Mising'
     case 'variant':
       return 'Spelling match'
+    case 'dialect_or_alt':
+      return 'Dialect / Alt'
     case 'prefix':
       return 'Starts with'
     case 'substring':

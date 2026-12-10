@@ -4,6 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase'
 const AuthContext = createContext(null)
 
 const STAFF_ROLES = ['admin', 'editor']
+const DICTIONARY_ROLES = ['dictionary_editor', 'admin', 'editor']
 
 export function AuthProvider({ children }) {
   // undefined = still checking, null = nobody logged in
@@ -58,6 +59,7 @@ export function AuthProvider({ children }) {
     session: session ?? null,
     profile: profile ?? null,
     isStaff: Boolean(profile && STAFF_ROLES.includes(profile.role)),
+    isDictionaryEditor: Boolean(profile && DICTIONARY_ROLES.includes(profile.role)),
     loading,
     signIn,
     signOut,

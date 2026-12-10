@@ -9,6 +9,7 @@ import ReadingProgress from './components/ReadingProgress'
 import BackToTop from './components/BackToTop'
 import RequireStaff from './components/RequireStaff'
 import RequireArtisan from './components/RequireArtisan'
+import RequireDictionaryEditor from './components/RequireDictionaryEditor'
 import Home from './pages/Home'
 import { trackSiteVisit } from './lib/siteStats'
 import './styles/App.css'
@@ -42,6 +43,8 @@ const ArtisanLogin = lazy(() => import('./pages/artisan/ArtisanLogin'))
 const ArtisanHome = lazy(() => import('./pages/artisan/ArtisanHome'))
 const ArtisanProfile = lazy(() => import('./pages/artisan/ArtisanProfile'))
 const ArtisanProducts = lazy(() => import('./pages/artisan/ArtisanProducts'))
+const DictionaryLogin = lazy(() => import('./pages/dictionary/DictionaryLogin'))
+const DictionaryAdmin = lazy(() => import('./pages/dictionary/DictionaryAdmin'))
 
 function RouteFallback() {
   const { colors } = useTheme()
@@ -66,7 +69,7 @@ function Layout() {
   const location = useLocation()
   useEffect(() => {
     // don't count admin/artisan logins as visitors
-    if (!/^\/(manage|artisan|admin)/.test(window.location.pathname)) trackSiteVisit()
+    if (!/^\/(manage|artisan|admin|dictionary-admin)/.test(window.location.pathname)) trackSiteVisit()
   }, [])
 
   return (
@@ -122,6 +125,10 @@ function Layout() {
               <Route path="/artisan" element={<RequireArtisan><ArtisanHome /></RequireArtisan>} />
               <Route path="/artisan/profile" element={<RequireArtisan><ArtisanProfile /></RequireArtisan>} />
               <Route path="/artisan/products" element={<RequireArtisan><ArtisanProducts /></RequireArtisan>} />
+
+              {/* Dictionary editor workbench */}
+              <Route path="/dictionary-admin/login" element={<DictionaryLogin />} />
+              <Route path="/dictionary-admin" element={<RequireDictionaryEditor><DictionaryAdmin /></RequireDictionaryEditor>} />
             </Routes>
           </Suspense>
         </div>
