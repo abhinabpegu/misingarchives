@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Network, List, Maximize2, Minimize2 } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import ScalableTreeFrame from './ScalableTreeFrame'
@@ -9,10 +9,13 @@ import {
   getDescendants,
 } from '../../data/genealogy'
 
-const CANVAS_W = 1044
-const CANVAS_H = 648
+const DESKTOP_CANVAS_W = 1044
+const DESKTOP_CANVAS_H = 648
 
-const NODE_LAYOUT = {
+const MOBILE_CANVAS_W = 450
+const MOBILE_CANVAS_H = 1068
+
+const DESKTOP_LAYOUT = {
   keyum:       { x: 32,  y: 38,  w: 136, h: 42 },
   yumkang:     { x: 32,  y: 112, w: 136, h: 42 },
   kasi:        { x: 32,  y: 186, w: 136, h: 42 },
@@ -43,7 +46,38 @@ const NODE_LAYOUT = {
   biag:        { x: 942, y: 540, w: 76,  h: 42 },
 }
 
-const EDGES = [
+const MOBILE_LAYOUT = {
+  keyum:       { x: 18,  y: 32,  w: 120, h: 46 },
+  yumkang:     { x: 165, y: 32,  w: 120, h: 46 },
+  kasi:        { x: 312, y: 32,  w: 120, h: 46 },
+  siang:       { x: 312, y: 104, w: 120, h: 46 },
+  abo:         { x: 165, y: 104, w: 120, h: 46 },
+  bomuk:       { x: 18,  y: 104, w: 120, h: 46 },
+  mukseng:     { x: 18,  y: 176, w: 120, h: 46 },
+
+  'sedi-melo': { x: 176, y: 171, w: 204, h: 56 },
+
+  digir:       { x: 162, y: 266, w: 124, h: 46 },
+  isikong:     { x: 162, y: 336, w: 124, h: 46 },
+  kongki:      { x: 34,  y: 408, w: 108, h: 44 },
+  kojin:       { x: 165, y: 408, w: 118, h: 44 },
+  koimang:     { x: 306, y: 408, w: 108, h: 44 },
+  donyi:       { x: 68,  y: 482, w: 146, h: 64 },
+  polo:        { x: 236, y: 482, w: 146, h: 64 },
+
+  diling:      { x: 165, y: 584, w: 128, h: 46 },
+  litung:      { x: 165, y: 652, w: 128, h: 46 },
+  tuye:        { x: 165, y: 720, w: 128, h: 46 },
+  yepe:        { x: 165, y: 788, w: 128, h: 46 },
+  yidum:       { x: 14,  y: 864, w: 132, h: 58 },
+  pedong:      { x: 164, y: 864, w: 136, h: 58 },
+  dobi:        { x: 332, y: 870, w: 102, h: 46 },
+  doni:        { x: 154, y: 954, w: 156, h: 64 },
+  bini:        { x: 318, y: 960, w: 58,  h: 46 },
+  biag:        { x: 384, y: 960, w: 58,  h: 46 },
+}
+
+const DESKTOP_EDGES = [
   // Column 1: Primordial evolution
   { id: 'e-keyum-yumkang', from: 'keyum', to: 'yumkang', d: 'M 100 80 L 100 110' },
   { id: 'e-yumkang-kasi',  from: 'yumkang', to: 'kasi',  d: 'M 100 154 L 100 184' },
@@ -102,11 +136,65 @@ const EDGES = [
   { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 950 479 C 950 510, 980 508, 980 538' },
 ]
 
+const MOBILE_EDGES = [
+  // Cosmic evolution snake
+  { id: 'e-keyum-yumkang', from: 'keyum', to: 'yumkang', d: 'M 138 55 L 163 55' },
+  { id: 'e-yumkang-kasi',  from: 'yumkang', to: 'kasi',  d: 'M 285 55 L 310 55' },
+  { id: 'e-kasi-siang',    from: 'kasi', to: 'siang',    d: 'M 372 78 L 372 102' },
+  { id: 'e-siang-abo',     from: 'siang', to: 'abo',     d: 'M 312 127 L 287 127' },
+  { id: 'e-abo-bomuk',     from: 'abo', to: 'bomuk',     d: 'M 165 127 L 140 127' },
+  { id: 'e-bomuk-mukseng', from: 'bomuk', to: 'mukseng', d: 'M 78 150 L 78 174' },
+  { id: 'e-mukseng-sedi',  from: 'mukseng', to: 'sedi-melo', d: 'M 138 199 L 174 199' },
+
+  // Se:dí — Me:lo branches
+  { id: 'e-sedi-digir', from: 'sedi-melo', to: 'digir', d: 'M 224 227 L 224 264' },
+  {
+    id: 'e-sedi-diling',
+    from: 'sedi-melo',
+    to: 'diling',
+    d: 'M 380 199 L 418 199 Q 432 199 432 213 L 432 550 Q 432 564 418 564 L 243 564 Q 229 564 229 576 L 229 582',
+  },
+
+  // Celestial Order
+  { id: 'e-digir-isikong',   from: 'digir', to: 'isikong',   d: 'M 224 312 L 224 334' },
+  { id: 'e-isikong-kongki',  from: 'isikong', to: 'kongki',  d: 'M 186 382 C 186 396, 88 392, 88 406' },
+  { id: 'e-isikong-kojin',   from: 'isikong', to: 'kojin',   d: 'M 224 382 L 224 406' },
+  { id: 'e-isikong-koimang', from: 'isikong', to: 'koimang', d: 'M 262 382 C 262 396, 360 392, 360 406' },
+  { id: 'e-kojin-donyi',     from: 'kojin', to: 'donyi',     d: 'M 224 452 C 224 468, 141 464, 141 480' },
+
+  // Pédong & Abotani Lineage
+  { id: 'e-diling-litung', from: 'diling', to: 'litung', d: 'M 229 630 L 229 650' },
+  { id: 'e-litung-tuye',   from: 'litung', to: 'tuye',   d: 'M 229 698 L 229 718' },
+  { id: 'e-tuye-yepe',     from: 'tuye', to: 'yepe',     d: 'M 229 766 L 229 786' },
+  { id: 'e-yepe-pedong',   from: 'yepe', to: 'pedong',   d: 'M 229 834 L 229 862' },
+  { id: 'e-pedong-doni',   from: 'pedong', to: 'doni',   d: 'M 232 922 L 232 952' },
+  { id: 'e-pedong-dobi',   from: 'pedong', to: 'dobi',   d: 'M 300 893 L 330 893' },
+  { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 368 916 C 368 938, 347 938, 347 958' },
+  { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 398 916 C 398 938, 413 938, 413 958' },
+]
+
 export default function MythologicalTree({ selectedId, onSelect }) {
   const { colors, isDarkMode } = useTheme()
   const [viewMode, setViewMode] = useState('tree') // 'tree' | 'list'
   const [focusLineage, setFocusLineage] = useState(true)
   const [fitToWidth, setFitToWidth] = useState(true)
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 720px)').matches : false
+  )
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const mq = window.matchMedia('(max-width: 720px)')
+    const onChange = (e) => setIsMobile(e.matches)
+    setIsMobile(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  const canvasW = isMobile ? MOBILE_CANVAS_W : DESKTOP_CANVAS_W
+  const canvasH = isMobile ? MOBILE_CANVAS_H : DESKTOP_CANVAS_H
+  const nodeLayout = isMobile ? MOBILE_LAYOUT : DESKTOP_LAYOUT
+  const edges = isMobile ? MOBILE_EDGES : DESKTOP_EDGES
 
   const highlightedSet = useMemo(() => {
     if (!selectedId || !focusLineage) return null
@@ -119,7 +207,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
   const phasesOrder = ['primordial', 'creator', 'celestial', 'human']
 
   const getNodeStyle = (node) => {
-    const pos = NODE_LAYOUT[node.id]
+    const pos = nodeLayout[node.id]
     const isSelected = selectedId === node.id
     const isInPath = !highlightedSet || highlightedSet.has(node.id)
     const isSpecial =
@@ -308,17 +396,17 @@ export default function MythologicalTree({ selectedId, onSelect }) {
           backgroundColor: colors.bg,
         }}>
           <ScalableTreeFrame
-            canvasWidth={CANVAS_W}
-            canvasHeight={CANVAS_H}
+            canvasWidth={canvasW}
+            canvasHeight={canvasH}
             fitToWidth={fitToWidth}
-            minScale={0.36}
+            minScale={isMobile ? 0.55 : 0.36}
           >
             {/* Column labels */}
             <span style={{
               position: 'absolute',
-              left: '32px',
-              top: '6px',
-              fontSize: '10px',
+              left: isMobile ? '18px' : '32px',
+              top: isMobile ? '8px' : '6px',
+              fontSize: isMobile ? '11px' : '10px',
               fontWeight: '700',
               textTransform: 'uppercase',
               letterSpacing: '1px',
@@ -328,9 +416,9 @@ export default function MythologicalTree({ selectedId, onSelect }) {
             </span>
             <span style={{
               position: 'absolute',
-              left: '294px',
-              top: '94px',
-              fontSize: '10px',
+              left: isMobile ? '18px' : '294px',
+              top: isMobile ? '244px' : '94px',
+              fontSize: isMobile ? '11px' : '10px',
               fontWeight: '700',
               textTransform: 'uppercase',
               letterSpacing: '1px',
@@ -340,11 +428,11 @@ export default function MythologicalTree({ selectedId, onSelect }) {
             </span>
             <span style={{
               position: 'absolute',
-              left: '688px',
-              top: '618px',
-              width: '144px',
+              left: isMobile ? '154px' : '688px',
+              top: isMobile ? '1042px' : '618px',
+              width: isMobile ? '156px' : '144px',
               textAlign: 'center',
-              fontSize: '10px',
+              fontSize: isMobile ? '11px' : '10px',
               fontWeight: '700',
               textTransform: 'uppercase',
               letterSpacing: '1px',
@@ -355,9 +443,9 @@ export default function MythologicalTree({ selectedId, onSelect }) {
 
             {/* SVG Edges */}
             <svg
-              width={CANVAS_W}
-              height={CANVAS_H}
-              viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
+              width={canvasW}
+              height={canvasH}
+              viewBox={`0 0 ${canvasW} ${canvasH}`}
               aria-hidden="true"
               style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
             >
@@ -386,7 +474,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
                 </marker>
               </defs>
 
-              {EDGES.map((edge) => {
+              {edges.map((edge) => {
                 const isActiveEdge =
                   highlightedSet &&
                   highlightedSet.has(edge.from) &&
@@ -409,7 +497,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
                 )
               })}
               <path
-                d="M 760 594 L 760 612"
+                d={isMobile ? 'M 232 1018 L 232 1036' : 'M 760 594 L 760 612'}
                 fill="none"
                 stroke={colors.textTertiary}
                 strokeWidth={1.5}
@@ -424,8 +512,8 @@ export default function MythologicalTree({ selectedId, onSelect }) {
               aria-hidden="true"
               style={{
                 position: 'absolute',
-                left: '358px',
-                top: '514px',
+                left: isMobile ? '214px' : '358px',
+                top: isMobile ? '502px' : '514px',
                 width: '22px',
                 textAlign: 'center',
                 fontSize: '18px',
@@ -443,9 +531,9 @@ export default function MythologicalTree({ selectedId, onSelect }) {
               aria-hidden="true"
               style={{
                 position: 'absolute',
-                left: '670px',
-                top: '446px',
-                width: '22px',
+                left: isMobile ? '146px' : '670px',
+                top: isMobile ? '881px' : '446px',
+                width: isMobile ? '18px' : '22px',
                 textAlign: 'center',
                 fontSize: '18px',
                 fontWeight: '800',
@@ -470,7 +558,9 @@ export default function MythologicalTree({ selectedId, onSelect }) {
                   style={btnStyle}
                 >
                   <span style={{
-                    fontSize: node.id === 'sedi-melo' || node.id === 'doni' ? '14px' : '13px',
+                    fontSize: node.id === 'sedi-melo' || node.id === 'doni'
+                      ? (isMobile ? '15px' : '14px')
+                      : (isMobile ? '14px' : '13px'),
                     fontWeight: '700',
                     lineHeight: '1.2',
                     whiteSpace: 'nowrap',
@@ -480,7 +570,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
 
                   {node.bracketLabel && (
                     <span style={{
-                      fontSize: '11px',
+                      fontSize: isMobile ? '11.5px' : '11px',
                       fontWeight: '600',
                       color: subColor,
                       lineHeight: '1.25',
