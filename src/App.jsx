@@ -24,10 +24,12 @@ const Contact = lazy(() => import('./pages/Contact'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfUse = lazy(() => import('./pages/TermsOfUse'))
 const CopyrightPolicy = lazy(() => import('./pages/CopyrightPolicy'))
-const Clans = lazy(() => import('./pages/learn/Clans'))
 const MisingMotifs = lazy(() => import('./pages/learn/MisingMotifs'))
 const MisingTerms = lazy(() => import('./pages/learn/MisingTerms'))
 const Dictionary = lazy(() => import('./pages/learn/Dictionary'))
+const Genealogy = lazy(() => import('./pages/genealogy/Genealogy'))
+const ClanDirectory = lazy(() => import('./pages/genealogy/ClanDirectory'))
+const ClanGenealogy = lazy(() => import('./pages/genealogy/ClanGenealogy'))
 const Shop = lazy(() => import('./pages/shop/Shop'))
 const ShopArtisan = lazy(() => import('./pages/shop/ShopArtisan'))
 const ShopProduct = lazy(() => import('./pages/shop/ShopProduct'))
@@ -102,10 +104,14 @@ function Layout() {
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-use" element={<TermsOfUse />} />
               <Route path="/copyright-policy" element={<CopyrightPolicy />} />
-              <Route path="/learn/clans" element={<Clans />} />
+              <Route path="/learn/clans" element={<Navigate to="/genealogy/clans" replace />} />
               <Route path="/learn/mising-motifs" element={<MisingMotifs />} />
               <Route path="/learn/mising-terms" element={<MisingTerms />} />
               <Route path="/learn/dictionary" element={<Dictionary />} />
+              <Route path="/genealogy" element={<Genealogy />} />
+              <Route path="/geneology" element={<Navigate to="/genealogy" replace />} />
+              <Route path="/genealogy/clans" element={<ClanDirectory />} />
+              <Route path="/genealogy/:clan" element={<ClanGenealogy />} />
 
               {/* Public shop */}
               <Route path="/shop" element={<Shop />} />

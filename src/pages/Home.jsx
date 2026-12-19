@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   BookOpen, FileText, ShoppingBag,
   Landmark, Sparkles, Languages, Music, Library,
-  Volume2, Grid, BookA, Archive, Globe, Users, Feather
+  Volume2, Grid, BookA, Archive, Globe, Users, Feather, GitBranch
 } from 'lucide-react'
 import { useBooks } from '../hooks/useBooks'
 import { articlesData } from '../data/articles'
@@ -149,6 +149,22 @@ export default function Home() {
       meta: `${booksData.length} books`,
       desc: 'Books on Mising history, language, and folk culture.',
       thumbs: heroBookThumbs.map(b => cloudinaryUrl(b.coverImage, 'w_180,q_auto,f_auto')),
+    },
+    {
+      to: '/learn/dictionary',
+      Icon: BookA,
+      title: 'Mising Dictionary',
+      meta: '7,900+ entries',
+      desc: 'Search Mising and English words with orthography matching.',
+      previewType: 'dictionary',
+    },
+    {
+      to: '/genealogy',
+      Icon: GitBranch,
+      title: 'Genealogy & Clans',
+      meta: `${clansData.length} clans`,
+      desc: 'Interactive lineage from Kéyum to Abotani and Mising Opín.',
+      previewType: 'genealogy',
     },
     {
       to: '/learn/mising-motifs',
@@ -313,14 +329,14 @@ export default function Home() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               <HeroStatPill to="/digital-book-library" count={booksData.length} label="Books" />
               <HeroStatPill to="/articles" count={articlesData.length} label="Writings" />
-              <HeroStatPill to="/learn/clans" count={clansData.length} label="Clans" />
+              <HeroStatPill to="/genealogy/clans" count={clansData.length} label="Clans" />
               <HeroStatPill to="/learn/mising-motifs" count={mimang.length} label="Motifs" />
             </div>
           </div>
         </div>
 
-        {/* 4 Equal-Height Section Cards */}
-        <div className="hero-stagger home-grid-4" style={{ '--stagger': 4 }}>
+        {/* 6 Equal-Height Section Cards */}
+        <div className="hero-stagger home-grid-3" style={{ '--stagger': 4 }}>
           {directorySections.map((item) => {
             const Icon = item.Icon
             return (
@@ -360,38 +376,94 @@ export default function Home() {
                   </span>
                 </div>
 
-                {/* Fixed 148px image frame so every card aligns across the row */}
-                <div
-                  className="card-media-zoom"
-                  style={{
+                {/* Fixed 148px visual frame so every card aligns across the row */}
+                {item.previewType === 'dictionary' ? (
+                  <div style={{
                     height: '148px',
-                    display: 'grid',
-                    gridTemplateColumns: `repeat(${Math.max(1, item.thumbs.length)}, 1fr)`,
-                    gap: '6px',
                     marginBottom: '12px',
                     borderRadius: '8px',
-                    overflow: 'hidden'
-                  }}
-                >
-                  {item.thumbs.map((src, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        height: '100%',
-                        borderRadius: '6px',
-                        overflow: 'hidden',
-                        backgroundColor: colors.accentLight,
-                        border: `1px solid ${colors.border}`
-                      }}
-                    >
-                      <LazyImage
-                        src={src}
-                        alt=""
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                      />
+                    backgroundColor: colors.bg,
+                    border: `1px solid ${colors.border}`,
+                    padding: '14px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    boxSizing: 'border-box',
+                  }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span style={{ fontSize: '11px', fontWeight: '700', color: colors.accentPrimary, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+                        Mising Agom
+                      </span>
+                      <span style={{ fontSize: '11px', color: colors.textTertiary }}>é · í · :</span>
                     </div>
-                  ))}
-                </div>
+                    <div>
+                      <div style={{ fontSize: '18px', fontWeight: '800', color: colors.text, marginBottom: '2px' }}>
+                        Do:nyi–Po:lo
+                      </div>
+                      <div style={{ fontSize: '12px', color: colors.textSecondary }}>
+                        Sun and Moon · search Mising &amp; English
+                      </div>
+                    </div>
+                  </div>
+                ) : item.previewType === 'genealogy' ? (
+                  <div style={{
+                    height: '148px',
+                    marginBottom: '12px',
+                    borderRadius: '8px',
+                    backgroundColor: colors.bg,
+                    border: `1px solid ${colors.border}`,
+                    padding: '14px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    boxSizing: 'border-box',
+                  }}>
+                    <span style={{ fontSize: '11px', fontWeight: '700', color: colors.accentPrimary, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+                      Odong Kisulai
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: '700', color: colors.text }}>
+                      <span style={{ padding: '3px 7px', borderRadius: '6px', backgroundColor: colors.accentLight, color: colors.accentPrimary }}>Kéyum</span>
+                      <span style={{ color: colors.textTertiary }}>→</span>
+                      <span style={{ padding: '3px 7px', borderRadius: '6px', border: `1px solid ${colors.border}` }}>Se:dí–Me:lo</span>
+                      <span style={{ color: colors.textTertiary }}>→</span>
+                      <span style={{ padding: '3px 7px', borderRadius: '6px', border: `1px solid ${colors.border}` }}>Pédong</span>
+                      <span style={{ color: colors.textTertiary }}>→</span>
+                      <span style={{ padding: '3px 7px', borderRadius: '6px', backgroundColor: colors.accentLight, color: colors.accentPrimary }}>Do:ni (Abotani)</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    className="card-media-zoom"
+                    style={{
+                      height: '148px',
+                      display: 'grid',
+                      gridTemplateColumns: `repeat(${Math.max(1, item.thumbs.length)}, 1fr)`,
+                      gap: '6px',
+                      marginBottom: '12px',
+                      borderRadius: '8px',
+                      overflow: 'hidden'
+                    }}
+                  >
+                    {item.thumbs.map((src, idx) => (
+                      <div
+                        key={idx}
+                        style={{
+                          height: '100%',
+                          borderRadius: '6px',
+                          overflow: 'hidden',
+                          backgroundColor: colors.accentLight,
+                          border: `1px solid ${colors.border}`
+                        }}
+                      >
+                        <LazyImage
+                          src={src}
+                          alt=""
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 <p style={{ margin: '0 0 10px', fontSize: '13px', color: colors.textSecondary, lineHeight: '1.5', flex: 1 }}>
                   {item.desc}
@@ -707,32 +779,54 @@ export default function Home() {
         )}
       </section>
 
-      {/* Section 4: Learn Mising (Clans, Motifs, Terms) */}
+      {/* Section 4: Reference & Learning (Equal access to Genealogy, Clans, Dictionary, Motifs, Terms) */}
       <section
         ref={learnRef}
         className={`fade-in-up ${learnVisible ? 'is-visible' : ''}`}
         style={{ ...sectionWrap, padding: '56px clamp(20px, 5vw, 40px) 0' }}
       >
-        <span style={eyebrow}>Learn</span>
+        <span style={eyebrow}>Reference &amp; Learning</span>
         <h2 style={{ fontSize: '24px', fontWeight: '700', margin: '6px 0 4px', color: colors.text }}>
-          Clans, Weaving, and Words
+          Language, Lineage, and Heritage
         </h2>
-        <p style={{ fontSize: '14px', color: colors.textSecondary, marginBottom: '20px', maxWidth: '540px' }}>
-          Explore Mising clan names with voice audio, traditional weaving patterns, and everyday words.
+        <p style={{ fontSize: '14px', color: colors.textSecondary, marginBottom: '20px', maxWidth: '580px' }}>
+          Explore the mythological genealogy, Mising clan directory with pronunciation audio, dictionary, motifs, and everyday words.
         </p>
 
         <div
           className={`cards-grid stagger-grid ${learnVisible ? 'is-visible' : ''}`}
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '16px' }}
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '16px' }}
         >
-          <Link to="/learn/clans" className="card-interactive" style={{ ...cardBase, display: 'flex', flexDirection: 'column', padding: '20px', textDecoration: 'none', color: colors.text }}>
+          <Link to="/genealogy" className="card-interactive" style={{ ...cardBase, display: 'flex', flexDirection: 'column', padding: '20px', textDecoration: 'none', color: colors.text }}>
+            <div style={iconBadge}><GitBranch size={18} /></div>
+            <h3 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: '700' }}>Mythological Genealogy</h3>
+            <p style={{ margin: '0 0 12px', fontSize: '13px', color: colors.textSecondary, lineHeight: '1.55', flex: 1 }}>
+              Interactive lineage from Kéyum through Se:dí–Me:lo and Pédong Na:né to Do:ni (Abotani).
+            </p>
+            <span style={{ fontSize: '12px', fontWeight: '700', color: colors.accentPrimary, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              Explore tree <span className="card-arrow">→</span>
+            </span>
+          </Link>
+
+          <Link to="/genealogy/clans" className="card-interactive" style={{ ...cardBase, display: 'flex', flexDirection: 'column', padding: '20px', textDecoration: 'none', color: colors.text }}>
             <div style={iconBadge}><Volume2 size={18} /></div>
             <h3 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: '700' }}>Mising Opín Amin (Clans)</h3>
             <p style={{ margin: '0 0 12px', fontSize: '13px', color: colors.textSecondary, lineHeight: '1.55', flex: 1 }}>
-              Standard Mising spellings, common legal spellings, IPA, and voice clips.
+              Standard Mising spellings, common spellings used in writing, IPA, audio clips, and clan pages.
             </p>
             <span style={{ fontSize: '12px', fontWeight: '700', color: colors.accentPrimary, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               {clansData.length} clans <span className="card-arrow">→</span>
+            </span>
+          </Link>
+
+          <Link to="/learn/dictionary" className="card-interactive" style={{ ...cardBase, display: 'flex', flexDirection: 'column', padding: '20px', textDecoration: 'none', color: colors.text }}>
+            <div style={iconBadge}><BookOpen size={18} /></div>
+            <h3 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: '700' }}>Mising–English Dictionary</h3>
+            <p style={{ margin: '0 0 12px', fontSize: '13px', color: colors.textSecondary, lineHeight: '1.55', flex: 1 }}>
+              Search 7,900+ entries in Mising or English with smart spelling suggestions.
+            </p>
+            <span style={{ fontSize: '12px', fontWeight: '700', color: colors.accentPrimary, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              Search dictionary <span className="card-arrow">→</span>
             </span>
           </Link>
 
@@ -755,17 +849,6 @@ export default function Home() {
             </p>
             <span style={{ fontSize: '12px', fontWeight: '700', color: colors.accentPrimary, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               Browse words <span className="card-arrow">→</span>
-            </span>
-          </Link>
-
-          <Link to="/learn/dictionary" className="card-interactive" style={{ ...cardBase, display: 'flex', flexDirection: 'column', padding: '20px', textDecoration: 'none', color: colors.text }}>
-            <div style={iconBadge}><BookOpen size={18} /></div>
-            <h3 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: '700' }}>Mising–English Dictionary</h3>
-            <p style={{ margin: '0 0 12px', fontSize: '13px', color: colors.textSecondary, lineHeight: '1.55', flex: 1 }}>
-              Search 7,900+ entries in Mising or English with smart spelling suggestions.
-            </p>
-            <span style={{ fontSize: '12px', fontWeight: '700', color: colors.accentPrimary, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-              Search dictionary <span className="card-arrow">→</span>
             </span>
           </Link>
         </div>

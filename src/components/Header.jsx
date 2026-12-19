@@ -4,25 +4,34 @@ import { Moon, Sun, Menu, X, ChevronDown, Heart } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 import { donationStatus } from '../data/donations'
 
-// Add future /learn pages here — nothing else in this file needs to change.
-const LEARN_LINKS = [
-  { to: '/learn/dictionary', label: 'Mising Dictionary' },
-  { to: '/learn/clans', label: 'Clans' },
-  { to: '/learn/mising-motifs', label: 'Mising Motifs' },
-  { to: '/learn/mising-terms', label: 'Mising Terms' },
+const PRIMARY_LINKS = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/digital-book-library', label: 'Library' },
+  { to: '/articles', label: 'Writings' },
+  { to: '/learn/dictionary', label: 'Dictionary' },
+  { to: '/genealogy', label: 'Genealogy', matchPrefix: '/genealogy' },
+  { to: '/learn/mising-motifs', label: 'Motifs' },
+  { to: '/shop', label: 'Shop' },
+]
+
+const MORE_LINKS = [
+  { to: '/genealogy/clans', label: 'Clan Directory (Opín Amin)', desc: 'Mising clan names, IPA & audio' },
+  { to: '/learn/mising-terms', label: 'Mising Terms', desc: 'Everyday Mising vocabulary' },
+  { to: '/about', label: 'About', desc: 'Our mission, story & archive stats' },
+  { to: '/contact', label: 'Contact', desc: 'Submit work or get in touch' },
+  { to: '/donations', label: 'Donations', desc: 'Community funding & transparency' },
 ]
 
 export default function Header() {
   const { isDarkMode, setIsDarkMode, colors } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [learnOpen, setLearnOpen] = useState(false)
-  const [mobileLearnOpen, setMobileLearnOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const learnRef = useRef(null)
+  const moreRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
 
-  const isLearnActive = location.pathname.startsWith('/learn')
+  const isMoreActive = MORE_LINKS.some((link) => location.pathname === link.to)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -33,18 +42,18 @@ export default function Header() {
 
   useEffect(() => {
     setMenuOpen(false)
-    setLearnOpen(false)
+    setMoreOpen(false)
   }, [location.pathname])
 
   useEffect(() => {
     function handleClickOutside(e) {
-      if (learnRef.current && !learnRef.current.contains(e.target)) {
-        setLearnOpen(false)
+      if (moreRef.current && !moreRef.current.contains(e.target)) {
+        setMoreOpen(false)
       }
     }
     function handleEscape(e) {
       if (e.key === 'Escape') {
-        setLearnOpen(false)
+        setMoreOpen(false)
         setMenuOpen(false)
       }
     }
@@ -68,18 +77,31 @@ export default function Header() {
     }
   }
 
-  const navLinkClass = ({ isActive }) => `nav-link-fancy ${isActive ? 'is-active' : ''}`
+  const isLinkActive = (item, routerActive) => {
+    if (item.matchPrefix) {
+      return location.pathname.startsWith(item.matchPrefix) && location.pathname !== '/genealogy/clans'
+        ? true
+        : location.pathname.startsWith(item.matchPrefix)
+    }
+    return routerActive
+  }
 
-  const navLinkStyle = ({ isActive }) => ({
-    color: isActive ? colors.accentPrimary : colors.textSecondary,
-    fontWeight: isActive ? '700' : '600',
-    fontSize: '14px',
-    textDecoration: 'none',
-    padding: '8px 4px',
-    whiteSpace: 'nowrap',
-  })
+  const navLinkClass = (item) => ({ isActive }) =>
+    `nav-link-fancy ${isLinkActive(item, isActive) ? 'is-active' : ''}`
 
-  const learnButtonStyle = {
+  const navLinkStyle = (item) => ({ isActive }) => {
+    const active = isLinkActive(item, isActive)
+    return {
+      color: active ? colors.accentPrimary : colors.textSecondary,
+      fontWeight: active ? '700' : '600',
+      fontSize: '14px',
+      textDecoration: 'none',
+      padding: '8px 4px',
+      whiteSpace: 'nowrap',
+    }
+  }
+
+  const moreButtonStyle = {
     display: 'flex',
     alignItems: 'center',
     gap: '4px',
@@ -87,10 +109,11 @@ export default function Header() {
     border: 'none',
     cursor: 'pointer',
     fontFamily: 'inherit',
-    color: isLearnActive ? colors.accentPrimary : colors.textSecondary,
-    fontWeight: isLearnActive ? '700' : '600',
+    color: isMoreActive ? colors.accentPrimary : colors.textSecondary,
+    fontWeight: isMoreActive ? '700' : '600',
     fontSize: '14px',
     padding: '8px 4px',
+    whiteSpace: 'nowrap',
   }
 
   return (
@@ -113,7 +136,7 @@ export default function Header() {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        gap: '24px'
+        gap: '20px'
       }} className="header-inner">
         <Link to="/" onClick={() => setMenuOpen(false)} style={{
           fontSize: '21px',
@@ -127,43 +150,50 @@ export default function Header() {
           Mising Archives
         </Link>
 
-        {/* Desktop nav */}
+        {/* Desktop nav: equal top-level visibility for all major sections */}
         <nav className="nav-links-desktop" style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '26px',
+          gap: '20px',
           flex: 1,
           justifyContent: 'center'
         }}>
-          <NavLink to="/" className={navLinkClass} style={navLinkStyle} end>Home</NavLink>
-          <NavLink to="/digital-book-library" className={navLinkClass} style={navLinkStyle}>Digital Book Library</NavLink>
-          <NavLink to="/articles" className={navLinkClass} style={navLinkStyle}>Community Writings</NavLink>
-          <NavLink to="/shop" className={navLinkClass} style={navLinkStyle}>Shop</NavLink>
+          {PRIMARY_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={navLinkClass(item)}
+              style={navLinkStyle(item)}
+            >
+              {item.label}
+            </NavLink>
+          ))}
 
-          {/* Learn dropdown */}
-          <div ref={learnRef} style={{ position: 'relative' }}>
+          {/* More dropdown */}
+          <div ref={moreRef} style={{ position: 'relative' }}>
             <button
-              onClick={() => setLearnOpen((o) => !o)}
-              className={`nav-link-fancy ${isLearnActive ? 'is-active' : ''}`}
-              style={learnButtonStyle}
-              aria-expanded={learnOpen}
+              onClick={() => setMoreOpen((o) => !o)}
+              className={`nav-link-fancy ${isMoreActive ? 'is-active' : ''}`}
+              style={moreButtonStyle}
+              aria-expanded={moreOpen}
               aria-haspopup="true"
             >
-              Learn more
+              More
               <ChevronDown
                 size={14}
-                style={{ transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)', transform: learnOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                style={{ transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)', transform: moreOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
               />
             </button>
 
-            {learnOpen && (
+            {moreOpen && (
               <div
                 className="dropdown-enter"
                 style={{
                   position: 'absolute',
                   top: 'calc(100% + 12px)',
-                  left: 0,
-                  minWidth: '185px',
+                  right: 0,
+                  minWidth: '240px',
                   backgroundColor: colors.bgSecondary,
                   border: `1px solid ${colors.border}`,
                   borderRadius: '12px',
@@ -173,33 +203,41 @@ export default function Header() {
                   zIndex: 200
                 }}
               >
-                {LEARN_LINKS.map((link) => (
+                {MORE_LINKS.map((link) => (
                   <NavLink
                     key={link.to}
                     to={link.to}
-                    onClick={() => setLearnOpen(false)}
+                    onClick={() => setMoreOpen(false)}
                     className="pill-btn"
                     style={({ isActive }) => ({
-                      display: 'block',
-                      padding: '10px 12px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '2px',
+                      padding: '9px 12px',
                       borderRadius: '8px',
-                      fontSize: '13px',
-                      fontWeight: isActive ? '700' : '600',
-                      color: isActive ? colors.accentPrimary : colors.text,
                       backgroundColor: isActive ? colors.accentLight : 'transparent',
                       textDecoration: 'none',
-                      whiteSpace: 'nowrap'
                     })}
                   >
-                    {link.label}
+                    {({ isActive }) => (
+                      <>
+                        <span style={{
+                          fontSize: '13px',
+                          fontWeight: isActive ? '700' : '600',
+                          color: isActive ? colors.accentPrimary : colors.text,
+                        }}>
+                          {link.label}
+                        </span>
+                        <span style={{ fontSize: '11px', color: colors.textTertiary }}>
+                          {link.desc}
+                        </span>
+                      </>
+                    )}
                   </NavLink>
                 ))}
               </div>
             )}
           </div>
-
-          <NavLink to="/about" className={navLinkClass} style={navLinkStyle}>About</NavLink>
-          <NavLink to="/contact" className={navLinkClass} style={navLinkStyle}>Contact</NavLink>
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -272,64 +310,64 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile nav dropdown */}
+      {/* Mobile nav drawer */}
       {menuOpen && (
         <nav className="nav-links-mobile mobile-menu-enter" style={{
           display: 'flex',
           flexDirection: 'column',
-          padding: '8px 24px 20px',
-          gap: '14px',
+          padding: '10px 24px 20px',
+          gap: '10px',
           borderTop: `1px solid ${colors.border}`
         }}>
-          <NavLink to="/" onClick={() => setMenuOpen(false)} style={navLinkStyle} end>Home</NavLink>
-          <NavLink to="/digital-book-library" onClick={() => setMenuOpen(false)} style={navLinkStyle}>Digital Book Library</NavLink>
-          <NavLink to="/articles" onClick={() => setMenuOpen(false)} style={navLinkStyle}>Community Writings</NavLink>
-          <NavLink to="/shop" onClick={() => setMenuOpen(false)} style={navLinkStyle}>Shop</NavLink>
-
-          <div>
-            <button
-              onClick={() => setMobileLearnOpen((o) => !o)}
-              aria-expanded={mobileLearnOpen}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                width: '100%',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                padding: '8px 4px',
-                color: isLearnActive ? colors.accentPrimary : colors.textSecondary,
-                fontWeight: isLearnActive ? '700' : '600',
-                fontSize: '14px'
-              }}
+          <span style={{
+            fontSize: '10px',
+            fontWeight: '700',
+            textTransform: 'uppercase',
+            letterSpacing: '1px',
+            color: colors.textTertiary,
+            paddingTop: '4px',
+          }}>
+            Explore
+          </span>
+          {PRIMARY_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              onClick={() => setMenuOpen(false)}
+              style={navLinkStyle(item)}
             >
-              Learn
-              <ChevronDown
-                size={16}
-                style={{ transition: 'transform 0.2s ease', transform: mobileLearnOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
-              />
-            </button>
+              {item.label}
+            </NavLink>
+          ))}
 
-            {mobileLearnOpen && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingLeft: '16px', marginTop: '10px' }}>
-                {LEARN_LINKS.map((link) => (
-                  <NavLink
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => { setMenuOpen(false); setMobileLearnOpen(false) }}
-                    style={navLinkStyle}
-                  >
-                    {link.label}
-                  </NavLink>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <NavLink to="/about" onClick={() => setMenuOpen(false)} style={navLinkStyle}>About</NavLink>
-          <NavLink to="/contact" onClick={() => setMenuOpen(false)} style={navLinkStyle}>Contact</NavLink>
+          <span style={{
+            fontSize: '10px',
+            fontWeight: '700',
+            textTransform: 'uppercase',
+            letterSpacing: '1px',
+            color: colors.textTertiary,
+            paddingTop: '8px',
+            borderTop: `1px solid ${colors.border}`,
+          }}>
+            More
+          </span>
+          {MORE_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              onClick={() => setMenuOpen(false)}
+              style={({ isActive }) => ({
+                color: isActive ? colors.accentPrimary : colors.textSecondary,
+                fontWeight: isActive ? '700' : '600',
+                fontSize: '14px',
+                textDecoration: 'none',
+                padding: '6px 4px',
+              })}
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
       )}
     </header>

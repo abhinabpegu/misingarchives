@@ -78,7 +78,7 @@ export default function About() {
   const stats = [
     { value: booksData.length, label: 'Books in the library', to: '/digital-book-library' },
     { value: articleCount, label: 'Community writings', to: '/articles' },
-    { value: clansData.length, label: 'Clan names documented', to: '/learn/clans' },
+    { value: clansData.length, label: 'Clan names documented', to: '/genealogy/clans' },
     { value: mimang.length, label: 'Weaving motifs', to: '/learn/mising-motifs' },
     shopCounts.artisans != null && { value: shopCounts.artisans, label: 'Shop artisans', to: '/shop' },
     shopCounts.products != null && { value: shopCounts.products, label: 'Shop products', to: '/shop' },
@@ -159,7 +159,8 @@ export default function About() {
           {[
             ['/digital-book-library', 'Digital Book Library', 'books with permission, in the public domain, or via partner archives.'],
             ['/articles', 'Community Writings', 'research, essays, opinion and poetry. Anyone can submit; all submissions are reviewed. Original writing is licensed CC BY-SA 4.0.'],
-            ['/learn/clans', 'Learn', 'Mising clan names with legal spellings, IPA and audio, plus a library of weaving motifs.'],
+            ['/genealogy', 'Genealogy & Clans', 'mythological lineage from Kéyum to Do:ni (Abotani) and 48 Mising clan names with common spellings used in writing, IPA, and audio.'],
+            ['/learn/mising-motifs', 'Language & Motifs', 'the Mising–English dictionary, everyday terms, and traditional weaving motifs.'],
             ['/shop', 'Shop', 'a directory of handmade goods from Mising artisans, ordered directly from the maker.'],
           ].map(([to, title, desc]) => (
             <li key={to} style={{ ...p, marginBottom: '10px' }}>

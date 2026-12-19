@@ -1,0 +1,544 @@
+import React, { useMemo, useState } from 'react'
+import { Network, List, Info } from 'lucide-react'
+import { useTheme } from '../../context/ThemeContext'
+import {
+  MYTHOLOGICAL_NODES,
+  MYTHOLOGICAL_NODE_MAP,
+  PHASE_META,
+  getAncestors,
+  getDescendants,
+} from '../../data/genealogy'
+
+const CANVAS_W = 890
+const CANVAS_H = 626
+
+const NODE_LAYOUT = {
+  keyum:       { x: 32,  y: 38,  w: 136, h: 42 },
+  yumkang:     { x: 32,  y: 112, w: 136, h: 42 },
+  kasi:        { x: 32,  y: 186, w: 136, h: 42 },
+  siang:       { x: 28,  y: 260, w: 144, h: 42 },
+  abo:         { x: 28,  y: 334, w: 144, h: 42 },
+  bomuk:       { x: 32,  y: 408, w: 136, h: 42 },
+  mukseng:     { x: 32,  y: 482, w: 136, h: 42 },
+
+  'sedi-melo': { x: 524, y: 28,  w: 176, h: 52 },
+
+  digir:       { x: 315, y: 122, w: 114, h: 42 },
+  isikong:     { x: 312, y: 202, w: 120, h: 42 },
+  kongki:      { x: 294, y: 298, w: 94,  h: 40 },
+  koimang:     { x: 404, y: 298, w: 102, h: 40 },
+  kojin:       { x: 315, y: 398, w: 114, h: 42 },
+  donyi:       { x: 224, y: 496, w: 134, h: 62 },
+  polo:        { x: 380, y: 496, w: 136, h: 62 },
+
+  diling:      { x: 552, y: 122, w: 120, h: 42 },
+  litung:      { x: 552, y: 198, w: 120, h: 42 },
+  tuye:        { x: 554, y: 274, w: 116, h: 42 },
+  yepe:        { x: 554, y: 350, w: 116, h: 42 },
+  pedong:      { x: 544, y: 432, w: 136, h: 52 },
+  doni:        { x: 540, y: 534, w: 144, h: 60 },
+  dobi:        { x: 734, y: 437, w: 106, h: 42 },
+  bini:        { x: 702, y: 540, w: 76,  h: 42 },
+  biag:        { x: 794, y: 540, w: 76,  h: 42 },
+}
+
+const EDGES = [
+  // Column 1: Primordial evolution
+  { id: 'e-keyum-yumkang', from: 'keyum', to: 'yumkang', d: 'M 100 80 L 100 110' },
+  { id: 'e-yumkang-kasi',  from: 'yumkang', to: 'kasi',  d: 'M 100 154 L 100 184' },
+  { id: 'e-kasi-siang',    from: 'kasi', to: 'siang',    d: 'M 100 228 L 100 258' },
+  { id: 'e-siang-abo',     from: 'siang', to: 'abo',     d: 'M 100 302 L 100 332' },
+  { id: 'e-abo-bomuk',     from: 'abo', to: 'bomuk',     d: 'M 100 376 L 100 406' },
+  { id: 'e-bomuk-mukseng', from: 'bomuk', to: 'mukseng', d: 'M 100 450 L 100 480' },
+
+  // Sweeping transition from Mukseng up to Se:dí — Me:lo (as in sketch)
+  {
+    id: 'e-mukseng-sedi',
+    from: 'mukseng',
+    to: 'sedi-melo',
+    d: 'M 100 524 L 100 552 Q 100 568 118 568 L 188 568 Q 204 568 204 550 L 204 28 Q 204 12 222 12 L 594 12 Q 612 12 612 26',
+  },
+
+  // Se:dí — Me:lo branches
+  {
+    id: 'e-sedi-digir',
+    from: 'sedi-melo',
+    to: 'digir',
+    d: 'M 556 80 C 556 102, 372 90, 372 120',
+  },
+  {
+    id: 'e-sedi-diling',
+    from: 'sedi-melo',
+    to: 'diling',
+    d: 'M 612 80 L 612 120',
+  },
+
+  // Middle branch: Dígír -> Ísíkong -> Kongki / Koimang / Ko:jin -> Do:nyi + Po:lo
+  { id: 'e-digir-isikong',   from: 'digir', to: 'isikong',   d: 'M 372 164 L 372 200' },
+  { id: 'e-isikong-kongki',  from: 'isikong', to: 'kongki',  d: 'M 358 244 C 358 270, 341 272, 341 296' },
+  { id: 'e-isikong-koimang', from: 'isikong', to: 'koimang', d: 'M 396 244 C 396 270, 455 270, 455 296' },
+  {
+    id: 'e-isikong-kojin',
+    from: 'isikong',
+    to: 'kojin',
+    d: 'M 326 244 C 254 252, 250 374, 344 396',
+  },
+  {
+    id: 'e-kojin-donyi',
+    from: 'kojin',
+    to: 'donyi',
+    d: 'M 372 440 L 372 460 Q 372 470 360 470 L 304 470 Q 291 470 291 482 L 291 494',
+  },
+  {
+    id: 'e-kojin-polo',
+    from: 'kojin',
+    to: 'polo',
+    d: 'M 372 440 L 372 460 Q 372 470 384 470 L 435 470 Q 448 470 448 482 L 448 494',
+  },
+
+  // Right branch: Dílíng -> ... -> Pédong -> Do:ni (Abotani) & Do:bí -> Bíni / Bíag
+  { id: 'e-diling-litung', from: 'diling', to: 'litung', d: 'M 612 164 L 612 196' },
+  { id: 'e-litung-tuye',   from: 'litung', to: 'tuye',   d: 'M 612 240 L 612 272' },
+  { id: 'e-tuye-yepe',     from: 'tuye', to: 'yepe',     d: 'M 612 316 L 612 348' },
+  { id: 'e-yepe-pedong',   from: 'yepe', to: 'pedong',   d: 'M 612 392 L 612 430' },
+  { id: 'e-pedong-doni',   from: 'pedong', to: 'doni',   d: 'M 612 484 L 612 532' },
+  { id: 'e-pedong-dobi',   from: 'pedong', to: 'dobi',   d: 'M 680 458 L 732 458' },
+  { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 772 479 C 772 510, 740 508, 740 538' },
+  { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 802 479 C 802 510, 832 508, 832 538' },
+]
+
+export default function MythologicalTree({ selectedId, onSelect }) {
+  const { colors, isDarkMode } = useTheme()
+  const [viewMode, setViewMode] = useState('tree') // 'tree' | 'list'
+  const [focusLineage, setFocusLineage] = useState(true)
+
+  const highlightedSet = useMemo(() => {
+    if (!selectedId || !focusLineage) return null
+    const set = new Set([selectedId])
+    getAncestors(selectedId, set)
+    getDescendants(selectedId, set)
+    return set
+  }, [selectedId, focusLineage])
+
+  const phasesOrder = ['primordial', 'creator', 'celestial', 'human']
+
+  const getNodeStyle = (node) => {
+    const pos = NODE_LAYOUT[node.id]
+    const isSelected = selectedId === node.id
+    const isInPath = !highlightedSet || highlightedSet.has(node.id)
+    const isSpecial =
+      node.id === 'sedi-melo' ||
+      node.id === 'doni' ||
+      node.id === 'pedong' ||
+      node.id === 'donyi' ||
+      node.id === 'polo'
+
+    let bg = colors.bgSecondary
+    let border = colors.border
+    let textColor = colors.text
+    let subColor = colors.textSecondary
+
+    if (isSelected) {
+      bg = colors.accentPrimary
+      border = colors.accentPrimary
+      textColor = isDarkMode ? colors.bg : '#ffffff'
+      subColor = isDarkMode ? colors.bg : 'rgba(255,255,255,0.88)'
+    } else if (isSpecial) {
+      bg = colors.accentLight
+      border = colors.borderHover
+      textColor = colors.text
+      subColor = colors.accentPrimary
+    }
+
+    return {
+      position: 'absolute',
+      left: `${pos.x}px`,
+      top: `${pos.y}px`,
+      width: `${pos.w}px`,
+      height: `${pos.h}px`,
+      borderRadius: node.id === 'diling' || node.id === 'doni' || node.id === 'bini' || node.id === 'biag' ? '10px' : '12px',
+      border: `1.5px solid ${border}`,
+      backgroundColor: bg,
+      color: textColor,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '4px 8px',
+      cursor: 'pointer',
+      fontFamily: 'inherit',
+      textAlign: 'center',
+      opacity: isInPath ? 1 : 0.45,
+      boxShadow: isSelected
+        ? `0 8px 22px ${colors.shadowColor}`
+        : `0 2px 8px ${colors.shadowColor}`,
+      transition: 'transform 0.2s ease, opacity 0.22s ease, background-color 0.2s ease, border-color 0.2s ease',
+      zIndex: isSelected ? 4 : 2,
+      subColor,
+    }
+  }
+
+  return (
+    <div style={{
+      backgroundColor: colors.bgSecondary,
+      border: `1px solid ${colors.border}`,
+      borderRadius: '14px',
+      overflow: 'hidden',
+    }}>
+      {/* Toolbar */}
+      <div style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: '10px',
+        padding: '12px 16px',
+        borderBottom: `1px solid ${colors.border}`,
+        backgroundColor: colors.bgTertiary,
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <span style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            fontSize: '12px',
+            fontWeight: '600',
+            color: colors.textSecondary,
+          }}>
+            <Info size={14} color={colors.accentPrimary} />
+            Click any name to inspect its meaning and lineage
+          </span>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          {viewMode === 'tree' && (
+            <button
+              type="button"
+              onClick={() => setFocusLineage((v) => !v)}
+              className="pill-btn"
+              aria-pressed={focusLineage}
+              style={{
+                padding: '6px 11px',
+                borderRadius: '8px',
+                border: `1px solid ${focusLineage ? colors.accentPrimary : colors.border}`,
+                backgroundColor: focusLineage ? colors.accentLight : colors.bgSecondary,
+                color: focusLineage ? colors.accentPrimary : colors.textSecondary,
+                fontSize: '12px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              {focusLineage ? 'Path Focus: On' : 'Path Focus: Off'}
+            </button>
+          )}
+
+          <div
+            role="group"
+            aria-label="View mode"
+            style={{
+              display: 'inline-flex',
+              padding: '3px',
+              borderRadius: '9px',
+              backgroundColor: colors.bg,
+              border: `1px solid ${colors.border}`,
+              gap: '2px',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode('tree')}
+              aria-pressed={viewMode === 'tree'}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '5px 10px',
+                borderRadius: '6px',
+                border: 'none',
+                backgroundColor: viewMode === 'tree' ? colors.accentPrimary : 'transparent',
+                color: viewMode === 'tree' ? (isDarkMode ? colors.bg : '#fff') : colors.textSecondary,
+                fontSize: '12px',
+                fontWeight: '700',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              <Network size={13} />
+              Tree
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('list')}
+              aria-pressed={viewMode === 'list'}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '5px 10px',
+                borderRadius: '6px',
+                border: 'none',
+                backgroundColor: viewMode === 'list' ? colors.accentPrimary : 'transparent',
+                color: viewMode === 'list' ? (isDarkMode ? colors.bg : '#fff') : colors.textSecondary,
+                fontSize: '12px',
+                fontWeight: '700',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              <List size={13} />
+              Stages
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {viewMode === 'tree' ? (
+        <div style={{
+          overflowX: 'auto',
+          WebkitOverflowScrolling: 'touch',
+          padding: '16px',
+          backgroundColor: colors.bg,
+        }}>
+          <div style={{
+            position: 'relative',
+            width: `${CANVAS_W}px`,
+            height: `${CANVAS_H}px`,
+            margin: '0 auto',
+          }}>
+            {/* Column labels */}
+            <span style={{
+              position: 'absolute',
+              left: '32px',
+              top: '6px',
+              fontSize: '10px',
+              fontWeight: '700',
+              textTransform: 'uppercase',
+              letterSpacing: '1px',
+              color: colors.textTertiary,
+            }}>
+              Cosmic Evolution
+            </span>
+            <span style={{
+              position: 'absolute',
+              left: '294px',
+              top: '94px',
+              fontSize: '10px',
+              fontWeight: '700',
+              textTransform: 'uppercase',
+              letterSpacing: '1px',
+              color: colors.textTertiary,
+            }}>
+              Celestial Order
+            </span>
+            <span style={{
+              position: 'absolute',
+              left: '554px',
+              top: '94px',
+              fontSize: '10px',
+              fontWeight: '700',
+              textTransform: 'uppercase',
+              letterSpacing: '1px',
+              color: colors.textTertiary,
+            }}>
+              Human Lineage
+            </span>
+
+            {/* SVG Edges */}
+            <svg
+              width={CANVAS_W}
+              height={CANVAS_H}
+              viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
+              aria-hidden="true"
+              style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1 }}
+            >
+              <defs>
+                <marker
+                  id="genealogy-arrow"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={colors.textTertiary} />
+                </marker>
+                <marker
+                  id="genealogy-arrow-active"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6.5"
+                  markerHeight="6.5"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={colors.accentPrimary} />
+                </marker>
+              </defs>
+
+              {EDGES.map((edge) => {
+                const isActiveEdge =
+                  highlightedSet &&
+                  highlightedSet.has(edge.from) &&
+                  highlightedSet.has(edge.to)
+                return (
+                  <path
+                    key={edge.id}
+                    d={edge.d}
+                    fill="none"
+                    stroke={isActiveEdge ? colors.accentPrimary : colors.textTertiary}
+                    strokeWidth={isActiveEdge ? 2.2 : 1.5}
+                    strokeOpacity={highlightedSet && !isActiveEdge ? 0.3 : 0.78}
+                    markerEnd={
+                      isActiveEdge
+                        ? 'url(#genealogy-arrow-active)'
+                        : 'url(#genealogy-arrow)'
+                    }
+                    style={{ transition: 'stroke 0.2s ease, stroke-opacity 0.2s ease' }}
+                  />
+                )
+              })}
+            </svg>
+
+            {/* Plus separator between Do:nyi and Po:lo */}
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '358px',
+                top: '514px',
+                width: '22px',
+                textAlign: 'center',
+                fontSize: '18px',
+                fontWeight: '800',
+                color: colors.accentPrimary,
+                zIndex: 2,
+                pointerEvents: 'none',
+              }}
+            >
+              +
+            </span>
+
+            {/* Interactive Nodes */}
+            {MYTHOLOGICAL_NODES.map((node) => {
+              const { subColor, ...btnStyle } = getNodeStyle(node)
+              return (
+                <button
+                  key={node.id}
+                  type="button"
+                  onClick={() => onSelect(node.id)}
+                  aria-pressed={selectedId === node.id}
+                  className="genealogy-node-btn"
+                  style={btnStyle}
+                >
+                  <span style={{
+                    fontSize: node.id === 'sedi-melo' || node.id === 'doni' ? '14px' : '13px',
+                    fontWeight: '700',
+                    lineHeight: '1.2',
+                    whiteSpace: 'nowrap',
+                  }}>
+                    {node.label}
+                  </span>
+
+                  {node.bracketLabel && (
+                    <span style={{
+                      fontSize: '11px',
+                      fontWeight: '600',
+                      color: subColor,
+                      lineHeight: '1.25',
+                      marginTop: '2px',
+                    }}>
+                      {node.bracketLabel}
+                    </span>
+                  )}
+
+                  {node.id === 'sedi-melo' && (
+                    <span style={{
+                      fontSize: '10px',
+                      fontWeight: '600',
+                      color: subColor,
+                      lineHeight: '1.2',
+                      marginTop: '2px',
+                    }}>
+                      Earth (F) · Sky (M)
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ) : (
+        /* Accessible Stage-by-Stage List View */
+        <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '20px', backgroundColor: colors.bg }}>
+          {phasesOrder.map((phaseKey) => {
+            const meta = PHASE_META[phaseKey]
+            const phaseNodes = MYTHOLOGICAL_NODES.filter((n) => n.phase === phaseKey)
+            return (
+              <div key={phaseKey}>
+                <div style={{ marginBottom: '10px' }}>
+                  <h3 style={{ margin: '0 0 2px', fontSize: '13px', fontWeight: '700', color: colors.accentPrimary, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+                    {meta.label}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: '12px', color: colors.textTertiary }}>
+                    {meta.description}
+                  </p>
+                </div>
+
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
+                  gap: '10px',
+                }}>
+                  {phaseNodes.map((node) => {
+                    const isSelected = selectedId === node.id
+                    return (
+                      <button
+                        key={node.id}
+                        type="button"
+                        onClick={() => onSelect(node.id)}
+                        aria-pressed={isSelected}
+                        className="card-interactive"
+                        style={{
+                          textAlign: 'left',
+                          padding: '12px 14px',
+                          borderRadius: '11px',
+                          border: `1.5px solid ${isSelected ? colors.accentPrimary : colors.border}`,
+                          backgroundColor: isSelected ? colors.accentLight : colors.bgSecondary,
+                          color: colors.text,
+                          cursor: 'pointer',
+                          fontFamily: 'inherit',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '4px',
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
+                          <span style={{ fontSize: '14px', fontWeight: '700', color: isSelected ? colors.accentPrimary : colors.text }}>
+                            {node.label}
+                          </span>
+                          {node.bracketLabel && (
+                            <span style={{ fontSize: '12px', fontWeight: '600', color: colors.accentPrimary }}>
+                              {node.bracketLabel}
+                            </span>
+                          )}
+                        </div>
+                        <span style={{ fontSize: '11px', fontWeight: '600', color: colors.textTertiary }}>
+                          {node.role}
+                        </span>
+                        <span style={{ fontSize: '12px', color: colors.textSecondary, lineHeight: '1.45' }}>
+                          {node.summary}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+}

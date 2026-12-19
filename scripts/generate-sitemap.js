@@ -14,10 +14,12 @@ const staticRoutes = [
   '/privacy-policy',
   '/terms-of-use',
   '/copyright-policy',
-  '/learn/clans',
   '/learn/mising-motifs',
   '/learn/mising-terms',
   '/learn/dictionary',
+  '/genealogy',
+  '/genealogy/clans',
+  '/genealogy/kumbang',
 ]
 const urls = [
   ...staticRoutes.map((path) => ({ loc: `${SITE_URL}${path}` })),

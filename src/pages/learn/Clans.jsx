@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react'
-import { ArrowUpDown, Search } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowUpDown, Search, GitBranch } from 'lucide-react'
 import { clansData } from '../../data/learn/clans'
+import { getClanSlug } from '../../data/genealogy'
 import { useTheme } from '../../context/ThemeContext'
 import { useCardStyle } from '../../utils/cardStyle'
 import AudioButton from '../../components/AudioButton'
@@ -78,6 +80,28 @@ export default function Clans() {
           The table below lists the standard Mising spellings
           alongside their common legal respellings, pronunciation, and IPA.
         </p>
+        <div style={{ marginTop: '12px' }}>
+          <Link
+            to="/genealogy"
+            className="pill-btn"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+              padding: '8px 14px',
+              borderRadius: '999px',
+              border: `1px solid ${colors.border}`,
+              backgroundColor: colors.bgSecondary,
+              color: colors.accentPrimary,
+              fontSize: '13px',
+              fontWeight: '700',
+              textDecoration: 'none',
+            }}
+          >
+            <GitBranch size={14} />
+            Explore Mythological & Clan Genealogy →
+          </Link>
+        </div>
       </section>
 
       {/* Search & Sort controls */}
@@ -172,7 +196,14 @@ export default function Clans() {
                         onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = colors.tableHover }}
                         onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent' }}
                       >
-                        <td style={{ ...td, fontWeight: '700' }}>{row.misingName}</td>
+                        <td style={{ ...td, fontWeight: '700' }}>
+                          <Link
+                            to={`/genealogy/${getClanSlug(row)}`}
+                            style={{ color: colors.text, textDecoration: 'none' }}
+                          >
+                            {row.misingName}
+                          </Link>
+                        </td>
                         <td style={{ ...td, color: colors.textSecondary }}>{row.legalSpelling}</td>
                         <td style={{
                           ...td,
