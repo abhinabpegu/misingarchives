@@ -12,8 +12,8 @@ import {
 const DESKTOP_CANVAS_W = 1044
 const DESKTOP_CANVAS_H = 648
 
-const MOBILE_CANVAS_W = 450
-const MOBILE_CANVAS_H = 1068
+const MOBILE_CANVAS_W = 480
+const MOBILE_CANVAS_H = 736
 
 const DESKTOP_LAYOUT = {
   keyum:       { x: 32,  y: 38,  w: 136, h: 42 },
@@ -47,34 +47,34 @@ const DESKTOP_LAYOUT = {
 }
 
 const MOBILE_LAYOUT = {
-  keyum:       { x: 18,  y: 32,  w: 120, h: 46 },
-  yumkang:     { x: 165, y: 32,  w: 120, h: 46 },
-  kasi:        { x: 312, y: 32,  w: 120, h: 46 },
-  siang:       { x: 312, y: 104, w: 120, h: 46 },
-  abo:         { x: 165, y: 104, w: 120, h: 46 },
-  bomuk:       { x: 18,  y: 104, w: 120, h: 46 },
-  mukseng:     { x: 18,  y: 176, w: 120, h: 46 },
+  keyum:       { x: 16,  y: 32,  w: 132, h: 42 },
+  yumkang:     { x: 174, y: 32,  w: 132, h: 42 },
+  kasi:        { x: 332, y: 32,  w: 132, h: 42 },
+  siang:       { x: 332, y: 98,  w: 132, h: 42 },
+  abo:         { x: 174, y: 98,  w: 132, h: 42 },
+  bomuk:       { x: 16,  y: 98,  w: 132, h: 42 },
+  mukseng:     { x: 16,  y: 166, w: 132, h: 42 },
 
-  'sedi-melo': { x: 176, y: 171, w: 204, h: 56 },
+  'sedi-melo': { x: 174, y: 161, w: 196, h: 52 },
 
-  digir:       { x: 162, y: 266, w: 124, h: 46 },
-  isikong:     { x: 162, y: 336, w: 124, h: 46 },
-  kongki:      { x: 34,  y: 408, w: 108, h: 44 },
-  kojin:       { x: 165, y: 408, w: 118, h: 44 },
-  koimang:     { x: 306, y: 408, w: 108, h: 44 },
-  donyi:       { x: 68,  y: 482, w: 146, h: 64 },
-  polo:        { x: 236, y: 482, w: 146, h: 64 },
+  digir:       { x: 74,  y: 256, w: 112, h: 40 },
+  isikong:     { x: 74,  y: 320, w: 112, h: 40 },
+  kongki:      { x: 14,  y: 388, w: 72,  h: 38 },
+  kojin:       { x: 94,  y: 388, w: 72,  h: 38 },
+  koimang:     { x: 174, y: 388, w: 76,  h: 38 },
+  donyi:       { x: 14,  y: 454, w: 108, h: 56 },
+  polo:        { x: 140, y: 454, w: 108, h: 56 },
 
-  diling:      { x: 165, y: 584, w: 128, h: 46 },
-  litung:      { x: 165, y: 652, w: 128, h: 46 },
-  tuye:        { x: 165, y: 720, w: 128, h: 46 },
-  yepe:        { x: 165, y: 788, w: 128, h: 46 },
-  yidum:       { x: 14,  y: 864, w: 132, h: 58 },
-  pedong:      { x: 164, y: 864, w: 136, h: 58 },
-  dobi:        { x: 332, y: 870, w: 102, h: 46 },
-  doni:        { x: 154, y: 954, w: 156, h: 64 },
-  bini:        { x: 318, y: 960, w: 58,  h: 46 },
-  biag:        { x: 384, y: 960, w: 58,  h: 46 },
+  diling:      { x: 306, y: 256, w: 120, h: 40 },
+  litung:      { x: 306, y: 320, w: 120, h: 40 },
+  tuye:        { x: 306, y: 388, w: 120, h: 40 },
+  yepe:        { x: 306, y: 454, w: 120, h: 40 },
+  yidum:       { x: 14,  y: 544, w: 122, h: 50 },
+  pedong:      { x: 154, y: 544, w: 134, h: 50 },
+  dobi:        { x: 320, y: 549, w: 102, h: 40 },
+  doni:        { x: 147, y: 632, w: 148, h: 56 },
+  bini:        { x: 306, y: 638, w: 60,  h: 40 },
+  biag:        { x: 376, y: 638, w: 60,  h: 40 },
 }
 
 const DESKTOP_EDGES = [
@@ -86,12 +86,12 @@ const DESKTOP_EDGES = [
   { id: 'e-abo-bomuk',     from: 'abo', to: 'bomuk',     d: 'M 100 376 L 100 406' },
   { id: 'e-bomuk-mukseng', from: 'bomuk', to: 'mukseng', d: 'M 100 450 L 100 480' },
 
-  // Sweeping transition from Mukseng up to Se:dí — Me:lo (as in sketch)
+  // Sweeping transition from Mukseng up to Se:dí — Me:lo
   {
     id: 'e-mukseng-sedi',
     from: 'mukseng',
     to: 'sedi-melo',
-    d: 'M 100 524 L 100 552 Q 100 568 118 568 L 188 568 Q 204 568 204 550 L 204 28 Q 204 12 222 12 L 742 12 Q 760 12 760 26',
+    d: 'M 100 524 L 100 552 Q 100 568 118 568 L 188 568 Q 204 568 204 550 L 204 28 Q 204 12 222 12 L 744 12 Q 760 12 760 22 L 760 26',
   },
 
   // Se:dí — Me:lo branches
@@ -99,7 +99,7 @@ const DESKTOP_EDGES = [
     id: 'e-sedi-digir',
     from: 'sedi-melo',
     to: 'digir',
-    d: 'M 704 80 C 704 102, 372 90, 372 120',
+    d: 'M 704 80 L 704 92 Q 704 100 696 100 L 380 100 Q 372 100 372 108 L 372 120',
   },
   {
     id: 'e-sedi-diling',
@@ -110,13 +110,13 @@ const DESKTOP_EDGES = [
 
   // Middle branch: Dígír -> Írkong -> Kongki / Ko:mang / Ko:jin -> Do:nyi + Po:lo
   { id: 'e-digir-isikong',   from: 'digir', to: 'isikong',   d: 'M 372 164 L 372 200' },
-  { id: 'e-isikong-kongki',  from: 'isikong', to: 'kongki',  d: 'M 358 244 C 358 270, 341 272, 341 296' },
-  { id: 'e-isikong-koimang', from: 'isikong', to: 'koimang', d: 'M 396 244 C 396 270, 455 270, 455 296' },
+  { id: 'e-isikong-kongki',  from: 'isikong', to: 'kongki',  d: 'M 372 244 L 372 264 Q 372 272 364 272 L 349 272 Q 341 272 341 280 L 341 296' },
+  { id: 'e-isikong-koimang', from: 'isikong', to: 'koimang', d: 'M 372 244 L 372 264 Q 372 272 380 272 L 447 272 Q 455 272 455 280 L 455 296' },
   {
     id: 'e-isikong-kojin',
     from: 'isikong',
     to: 'kojin',
-    d: 'M 326 244 C 254 252, 250 374, 344 396',
+    d: 'M 312 223 L 282 223 Q 272 223 272 233 L 272 362 Q 272 372 282 372 L 362 372 Q 372 372 372 382 L 372 396',
   },
   {
     id: 'e-kojin-donyi',
@@ -132,45 +132,42 @@ const DESKTOP_EDGES = [
   { id: 'e-yepe-pedong',   from: 'yepe', to: 'pedong',   d: 'M 760 392 L 760 430' },
   { id: 'e-pedong-doni',   from: 'pedong', to: 'doni',   d: 'M 760 484 L 760 532' },
   { id: 'e-pedong-dobi',   from: 'pedong', to: 'dobi',   d: 'M 828 458 L 880 458' },
-  { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 920 479 C 920 510, 888 508, 888 538' },
-  { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 950 479 C 950 510, 980 508, 980 538' },
+  { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 935 479 L 935 500 Q 935 508 927 508 L 896 508 Q 888 508 888 516 L 888 538' },
+  { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 935 479 L 935 500 Q 935 508 943 508 L 972 508 Q 980 508 980 516 L 980 538' },
 ]
 
 const MOBILE_EDGES = [
   // Cosmic evolution snake
-  { id: 'e-keyum-yumkang', from: 'keyum', to: 'yumkang', d: 'M 138 55 L 163 55' },
-  { id: 'e-yumkang-kasi',  from: 'yumkang', to: 'kasi',  d: 'M 285 55 L 310 55' },
-  { id: 'e-kasi-siang',    from: 'kasi', to: 'siang',    d: 'M 372 78 L 372 102' },
-  { id: 'e-siang-abo',     from: 'siang', to: 'abo',     d: 'M 312 127 L 287 127' },
-  { id: 'e-abo-bomuk',     from: 'abo', to: 'bomuk',     d: 'M 165 127 L 140 127' },
-  { id: 'e-bomuk-mukseng', from: 'bomuk', to: 'mukseng', d: 'M 78 150 L 78 174' },
-  { id: 'e-mukseng-sedi',  from: 'mukseng', to: 'sedi-melo', d: 'M 138 199 L 174 199' },
+  { id: 'e-keyum-yumkang', from: 'keyum', to: 'yumkang', d: 'M 148 53 L 172 53' },
+  { id: 'e-yumkang-kasi',  from: 'yumkang', to: 'kasi',  d: 'M 306 53 L 330 53' },
+  { id: 'e-kasi-siang',    from: 'kasi', to: 'siang',    d: 'M 398 74 L 398 96' },
+  { id: 'e-siang-abo',     from: 'siang', to: 'abo',     d: 'M 332 119 L 308 119' },
+  { id: 'e-abo-bomuk',     from: 'abo', to: 'bomuk',     d: 'M 174 119 L 150 119' },
+  { id: 'e-bomuk-mukseng', from: 'bomuk', to: 'mukseng', d: 'M 82 140 L 82 164' },
+  { id: 'e-mukseng-sedi',  from: 'mukseng', to: 'sedi-melo', d: 'M 148 187 L 172 187' },
 
   // Se:dí — Me:lo branches
-  { id: 'e-sedi-digir', from: 'sedi-melo', to: 'digir', d: 'M 224 227 L 224 264' },
-  {
-    id: 'e-sedi-diling',
-    from: 'sedi-melo',
-    to: 'diling',
-    d: 'M 380 199 L 418 199 Q 432 199 432 213 L 432 550 Q 432 564 418 564 L 243 564 Q 229 564 229 576 L 229 582',
-  },
+  { id: 'e-sedi-digir',  from: 'sedi-melo', to: 'digir',  d: 'M 236 213 L 236 226 Q 236 234 228 234 L 138 234 Q 130 234 130 242 L 130 254' },
+  { id: 'e-sedi-diling', from: 'sedi-melo', to: 'diling', d: 'M 308 213 L 308 226 Q 308 234 316 234 L 358 234 Q 366 234 366 242 L 366 254' },
 
-  // Celestial Order
-  { id: 'e-digir-isikong',   from: 'digir', to: 'isikong',   d: 'M 224 312 L 224 334' },
-  { id: 'e-isikong-kongki',  from: 'isikong', to: 'kongki',  d: 'M 186 382 C 186 396, 88 392, 88 406' },
-  { id: 'e-isikong-kojin',   from: 'isikong', to: 'kojin',   d: 'M 224 382 L 224 406' },
-  { id: 'e-isikong-koimang', from: 'isikong', to: 'koimang', d: 'M 262 382 C 262 396, 360 392, 360 406' },
-  { id: 'e-kojin-donyi',     from: 'kojin', to: 'donyi',     d: 'M 224 452 C 224 468, 141 464, 141 480' },
+  // Celestial Order (left)
+  { id: 'e-digir-isikong',   from: 'digir', to: 'isikong',   d: 'M 130 296 L 130 318' },
+  { id: 'e-isikong-kongki',  from: 'isikong', to: 'kongki',  d: 'M 130 360 L 130 368 Q 130 374 124 374 L 56 374 Q 50 374 50 380 L 50 386' },
+  { id: 'e-isikong-kojin',   from: 'isikong', to: 'kojin',   d: 'M 130 360 L 130 386' },
+  { id: 'e-isikong-koimang', from: 'isikong', to: 'koimang', d: 'M 130 360 L 130 368 Q 130 374 136 374 L 206 374 Q 212 374 212 380 L 212 386' },
+  { id: 'e-kojin-donyi',     from: 'kojin', to: 'donyi',     d: 'M 130 426 L 130 434 Q 130 440 124 440 L 74 440 Q 68 440 68 446 L 68 452' },
+
+  // Dílíng -> Yépé (right, beside Celestial Order)
+  { id: 'e-diling-litung', from: 'diling', to: 'litung', d: 'M 366 296 L 366 318' },
+  { id: 'e-litung-tuye',   from: 'litung', to: 'tuye',   d: 'M 366 360 L 366 386' },
+  { id: 'e-tuye-yepe',     from: 'tuye', to: 'yepe',     d: 'M 366 428 L 366 452' },
 
   // Pédong & Abotani Lineage
-  { id: 'e-diling-litung', from: 'diling', to: 'litung', d: 'M 229 630 L 229 650' },
-  { id: 'e-litung-tuye',   from: 'litung', to: 'tuye',   d: 'M 229 698 L 229 718' },
-  { id: 'e-tuye-yepe',     from: 'tuye', to: 'yepe',     d: 'M 229 766 L 229 786' },
-  { id: 'e-yepe-pedong',   from: 'yepe', to: 'pedong',   d: 'M 229 834 L 229 862' },
-  { id: 'e-pedong-doni',   from: 'pedong', to: 'doni',   d: 'M 232 922 L 232 952' },
-  { id: 'e-pedong-dobi',   from: 'pedong', to: 'dobi',   d: 'M 300 893 L 330 893' },
-  { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 368 916 C 368 938, 347 938, 347 958' },
-  { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 398 916 C 398 938, 413 938, 413 958' },
+  { id: 'e-yepe-pedong',   from: 'yepe', to: 'pedong',   d: 'M 366 494 L 366 510 Q 366 518 358 518 L 229 518 Q 221 518 221 526 L 221 542' },
+  { id: 'e-pedong-doni',   from: 'pedong', to: 'doni',   d: 'M 221 594 L 221 630' },
+  { id: 'e-pedong-dobi',   from: 'pedong', to: 'dobi',   d: 'M 288 569 L 318 569' },
+  { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 371 589 L 371 606 Q 371 612 365 612 L 342 612 Q 336 612 336 618 L 336 636' },
+  { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 371 589 L 371 606 Q 371 612 377 612 L 400 612 Q 406 612 406 618 L 406 636' },
 ]
 
 export default function MythologicalTree({ selectedId, onSelect }) {
@@ -404,9 +401,9 @@ export default function MythologicalTree({ selectedId, onSelect }) {
             {/* Column labels */}
             <span style={{
               position: 'absolute',
-              left: isMobile ? '18px' : '32px',
+              left: isMobile ? '16px' : '32px',
               top: isMobile ? '8px' : '6px',
-              fontSize: isMobile ? '11px' : '10px',
+              fontSize: '10px',
               fontWeight: '700',
               textTransform: 'uppercase',
               letterSpacing: '1px',
@@ -416,9 +413,9 @@ export default function MythologicalTree({ selectedId, onSelect }) {
             </span>
             <span style={{
               position: 'absolute',
-              left: isMobile ? '18px' : '294px',
-              top: isMobile ? '244px' : '94px',
-              fontSize: isMobile ? '11px' : '10px',
+              left: isMobile ? '16px' : '294px',
+              top: isMobile ? '234px' : '94px',
+              fontSize: '10px',
               fontWeight: '700',
               textTransform: 'uppercase',
               letterSpacing: '1px',
@@ -428,11 +425,11 @@ export default function MythologicalTree({ selectedId, onSelect }) {
             </span>
             <span style={{
               position: 'absolute',
-              left: isMobile ? '154px' : '688px',
-              top: isMobile ? '1042px' : '618px',
-              width: isMobile ? '156px' : '144px',
+              left: isMobile ? '147px' : '688px',
+              top: isMobile ? '712px' : '618px',
+              width: isMobile ? '148px' : '144px',
               textAlign: 'center',
-              fontSize: isMobile ? '11px' : '10px',
+              fontSize: '10px',
               fontWeight: '700',
               textTransform: 'uppercase',
               letterSpacing: '1px',
@@ -497,7 +494,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
                 )
               })}
               <path
-                d={isMobile ? 'M 232 1018 L 232 1036' : 'M 760 594 L 760 612'}
+                d={isMobile ? 'M 221 688 L 221 706' : 'M 760 594 L 760 612'}
                 fill="none"
                 stroke={colors.textTertiary}
                 strokeWidth={1.5}
@@ -512,11 +509,11 @@ export default function MythologicalTree({ selectedId, onSelect }) {
               aria-hidden="true"
               style={{
                 position: 'absolute',
-                left: isMobile ? '214px' : '358px',
-                top: isMobile ? '502px' : '514px',
-                width: '22px',
+                left: isMobile ? '122px' : '358px',
+                top: isMobile ? '472px' : '514px',
+                width: isMobile ? '18px' : '22px',
                 textAlign: 'center',
-                fontSize: '18px',
+                fontSize: '16px',
                 fontWeight: '800',
                 color: colors.accentPrimary,
                 zIndex: 2,
@@ -531,11 +528,11 @@ export default function MythologicalTree({ selectedId, onSelect }) {
               aria-hidden="true"
               style={{
                 position: 'absolute',
-                left: isMobile ? '146px' : '670px',
-                top: isMobile ? '881px' : '446px',
+                left: isMobile ? '136px' : '670px',
+                top: isMobile ? '558px' : '446px',
                 width: isMobile ? '18px' : '22px',
                 textAlign: 'center',
-                fontSize: '18px',
+                fontSize: '16px',
                 fontWeight: '800',
                 color: colors.accentPrimary,
                 zIndex: 2,
@@ -559,8 +556,8 @@ export default function MythologicalTree({ selectedId, onSelect }) {
                 >
                   <span style={{
                     fontSize: node.id === 'sedi-melo' || node.id === 'doni'
-                      ? (isMobile ? '15px' : '14px')
-                      : (isMobile ? '14px' : '13px'),
+                      ? (isMobile ? '13.5px' : '14px')
+                      : (isMobile ? '12.5px' : '13px'),
                     fontWeight: '700',
                     lineHeight: '1.2',
                     whiteSpace: 'nowrap',
@@ -570,7 +567,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
 
                   {node.bracketLabel && (
                     <span style={{
-                      fontSize: isMobile ? '11.5px' : '11px',
+                      fontSize: isMobile ? '10.5px' : '11px',
                       fontWeight: '600',
                       color: subColor,
                       lineHeight: '1.25',
