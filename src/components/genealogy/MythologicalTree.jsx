@@ -9,8 +9,8 @@ import {
   getDescendants,
 } from '../../data/genealogy'
 
-const CANVAS_W = 890
-const CANVAS_H = 626
+const CANVAS_W = 1044
+const CANVAS_H = 648
 
 const NODE_LAYOUT = {
   keyum:       { x: 32,  y: 38,  w: 136, h: 42 },
@@ -21,7 +21,7 @@ const NODE_LAYOUT = {
   bomuk:       { x: 32,  y: 408, w: 136, h: 42 },
   mukseng:     { x: 32,  y: 482, w: 136, h: 42 },
 
-  'sedi-melo': { x: 524, y: 28,  w: 176, h: 52 },
+  'sedi-melo': { x: 672, y: 28,  w: 176, h: 52 },
 
   digir:       { x: 315, y: 122, w: 114, h: 42 },
   isikong:     { x: 312, y: 202, w: 120, h: 42 },
@@ -31,15 +31,16 @@ const NODE_LAYOUT = {
   donyi:       { x: 224, y: 496, w: 134, h: 62 },
   polo:        { x: 380, y: 496, w: 136, h: 62 },
 
-  diling:      { x: 552, y: 122, w: 120, h: 42 },
-  litung:      { x: 552, y: 198, w: 120, h: 42 },
-  tuye:        { x: 554, y: 274, w: 116, h: 42 },
-  yepe:        { x: 554, y: 350, w: 116, h: 42 },
-  pedong:      { x: 544, y: 432, w: 136, h: 52 },
-  doni:        { x: 540, y: 534, w: 144, h: 60 },
-  dobi:        { x: 734, y: 437, w: 106, h: 42 },
-  bini:        { x: 702, y: 540, w: 76,  h: 42 },
-  biag:        { x: 794, y: 540, w: 76,  h: 42 },
+  diling:      { x: 700, y: 122, w: 120, h: 42 },
+  litung:      { x: 700, y: 198, w: 120, h: 42 },
+  tuye:        { x: 702, y: 274, w: 116, h: 42 },
+  yepe:        { x: 702, y: 350, w: 116, h: 42 },
+  yidum:       { x: 534, y: 432, w: 136, h: 52 },
+  pedong:      { x: 692, y: 432, w: 136, h: 52 },
+  doni:        { x: 688, y: 534, w: 144, h: 60 },
+  dobi:        { x: 882, y: 437, w: 106, h: 42 },
+  bini:        { x: 850, y: 540, w: 76,  h: 42 },
+  biag:        { x: 942, y: 540, w: 76,  h: 42 },
 }
 
 const EDGES = [
@@ -56,7 +57,7 @@ const EDGES = [
     id: 'e-mukseng-sedi',
     from: 'mukseng',
     to: 'sedi-melo',
-    d: 'M 100 524 L 100 552 Q 100 568 118 568 L 188 568 Q 204 568 204 550 L 204 28 Q 204 12 222 12 L 594 12 Q 612 12 612 26',
+    d: 'M 100 524 L 100 552 Q 100 568 118 568 L 188 568 Q 204 568 204 550 L 204 28 Q 204 12 222 12 L 742 12 Q 760 12 760 26',
   },
 
   // Se:dí — Me:lo branches
@@ -64,16 +65,16 @@ const EDGES = [
     id: 'e-sedi-digir',
     from: 'sedi-melo',
     to: 'digir',
-    d: 'M 556 80 C 556 102, 372 90, 372 120',
+    d: 'M 704 80 C 704 102, 372 90, 372 120',
   },
   {
     id: 'e-sedi-diling',
     from: 'sedi-melo',
     to: 'diling',
-    d: 'M 612 80 L 612 120',
+    d: 'M 760 80 L 760 120',
   },
 
-  // Middle branch: Dígír -> Írkong -> Kongki / Koimang / Ko:jin -> Do:nyi + Po:lo
+  // Middle branch: Dígír -> Írkong -> Kongki / Ko:mang / Ko:jin -> Do:nyi + Po:lo
   { id: 'e-digir-isikong',   from: 'digir', to: 'isikong',   d: 'M 372 164 L 372 200' },
   { id: 'e-isikong-kongki',  from: 'isikong', to: 'kongki',  d: 'M 358 244 C 358 270, 341 272, 341 296' },
   { id: 'e-isikong-koimang', from: 'isikong', to: 'koimang', d: 'M 396 244 C 396 270, 455 270, 455 296' },
@@ -90,15 +91,15 @@ const EDGES = [
     d: 'M 372 440 L 372 460 Q 372 470 360 470 L 304 470 Q 291 470 291 482 L 291 494',
   },
 
-  // Right branch: Dílíng -> ... -> Pédong -> Do:ni (Abotani) & Do:bí -> Bírí / Bíag
-  { id: 'e-diling-litung', from: 'diling', to: 'litung', d: 'M 612 164 L 612 196' },
-  { id: 'e-litung-tuye',   from: 'litung', to: 'tuye',   d: 'M 612 240 L 612 272' },
-  { id: 'e-tuye-yepe',     from: 'tuye', to: 'yepe',     d: 'M 612 316 L 612 348' },
-  { id: 'e-yepe-pedong',   from: 'yepe', to: 'pedong',   d: 'M 612 392 L 612 430' },
-  { id: 'e-pedong-doni',   from: 'pedong', to: 'doni',   d: 'M 612 484 L 612 532' },
-  { id: 'e-pedong-dobi',   from: 'pedong', to: 'dobi',   d: 'M 680 458 L 732 458' },
-  { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 772 479 C 772 510, 740 508, 740 538' },
-  { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 802 479 C 802 510, 832 508, 832 538' },
+  // Right branch: Dílíng -> ... -> Yi:dum Boté + Pédong -> Do:ni (Abotani) & Do:bí -> Bírí / Bíag
+  { id: 'e-diling-litung', from: 'diling', to: 'litung', d: 'M 760 164 L 760 196' },
+  { id: 'e-litung-tuye',   from: 'litung', to: 'tuye',   d: 'M 760 240 L 760 272' },
+  { id: 'e-tuye-yepe',     from: 'tuye', to: 'yepe',     d: 'M 760 316 L 760 348' },
+  { id: 'e-yepe-pedong',   from: 'yepe', to: 'pedong',   d: 'M 760 392 L 760 430' },
+  { id: 'e-pedong-doni',   from: 'pedong', to: 'doni',   d: 'M 760 484 L 760 532' },
+  { id: 'e-pedong-dobi',   from: 'pedong', to: 'dobi',   d: 'M 828 458 L 880 458' },
+  { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 920 479 C 920 510, 888 508, 888 538' },
+  { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 950 479 C 950 510, 980 508, 980 538' },
 ]
 
 export default function MythologicalTree({ selectedId, onSelect }) {
@@ -125,6 +126,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
       node.id === 'sedi-melo' ||
       node.id === 'doni' ||
       node.id === 'pedong' ||
+      node.id === 'yidum' ||
       node.id === 'donyi' ||
       node.id === 'polo'
 
@@ -338,8 +340,10 @@ export default function MythologicalTree({ selectedId, onSelect }) {
             </span>
             <span style={{
               position: 'absolute',
-              left: '554px',
-              top: '94px',
+              left: '688px',
+              top: '618px',
+              width: '144px',
+              textAlign: 'center',
               fontSize: '10px',
               fontWeight: '700',
               textTransform: 'uppercase',
@@ -404,6 +408,15 @@ export default function MythologicalTree({ selectedId, onSelect }) {
                   />
                 )
               })}
+              <path
+                d="M 760 594 L 760 612"
+                fill="none"
+                stroke={colors.textTertiary}
+                strokeWidth={1.5}
+                strokeOpacity={0.78}
+                strokeDasharray="3 3"
+                markerEnd="url(#genealogy-arrow)"
+              />
             </svg>
 
             {/* Plus separator between Do:nyi and Po:lo */}
@@ -413,6 +426,25 @@ export default function MythologicalTree({ selectedId, onSelect }) {
                 position: 'absolute',
                 left: '358px',
                 top: '514px',
+                width: '22px',
+                textAlign: 'center',
+                fontSize: '18px',
+                fontWeight: '800',
+                color: colors.accentPrimary,
+                zIndex: 2,
+                pointerEvents: 'none',
+              }}
+            >
+              +
+            </span>
+
+            {/* Plus separator between Yi:dum Boté and Pédong */}
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '670px',
+                top: '446px',
                 width: '22px',
                 textAlign: 'center',
                 fontSize: '18px',

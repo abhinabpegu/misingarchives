@@ -169,9 +169,9 @@ export const MYTHOLOGICAL_NODES = [
     gender: null,
     parents: ['digir'],
     children: ['kongki', 'koimang', 'kojin'],
-    summary: 'Descends from Dígír and branches into Kongki, Koimang, and Ko:jin.',
+    summary: 'Descends from Dígír and branches into Kongki, Ko:mang, and Ko:jin.',
     description:
-      'Following Dígír in this genealogical account, Írkong branches into Kongki, Koimang, and Ko:jin.',
+      'Following Dígír in this genealogical account, Írkong branches into Kongki, Ko:mang, and Ko:jin.',
   },
   {
     id: 'kongki',
@@ -182,14 +182,14 @@ export const MYTHOLOGICAL_NODES = [
     gender: null,
     parents: ['isikong'],
     children: [],
-    summary: 'Lineage descending from Írkong alongside Koimang and Ko:jin.',
+    summary: 'Lineage descending from Írkong alongside Ko:mang and Ko:jin.',
     description:
       'Kongki appears as one of the branches descending from Írkong in the Dígír lineage.',
   },
   {
     id: 'koimang',
-    label: 'Koimang',
-    altNames: ['Komang'],
+    label: 'Ko:mang',
+    altNames: ['Komang', 'Koimang'],
     phase: 'celestial',
     role: 'Descendant of Írkong',
     gender: null,
@@ -197,7 +197,7 @@ export const MYTHOLOGICAL_NODES = [
     children: [],
     summary: 'Lineage descending from Írkong alongside Kongki and Ko:jin.',
     description:
-      'Koimang appears alongside Kongki as a branch descending from Írkong in the Dígír lineage.',
+      'Ko:mang appears alongside Kongki as a branch descending from Írkong in the Dígír lineage.',
   },
   {
     id: 'kojin',
@@ -293,6 +293,21 @@ export const MYTHOLOGICAL_NODES = [
     summary: 'Fourth generation from Se:dí–Me:lo and progenitor of Pédong Na:né.',
     description:
       'Yépé follows Tu:yé and gives birth to Pédong Na:né in Mising oral traditions.',
+  },
+  {
+    id: 'yidum',
+    label: 'Yi:dum Boté',
+    bracketLabel: '(God of Winds)',
+    altNames: ['Yidum Bote', 'Yi:dum Boté'],
+    phase: 'human',
+    role: 'God of the Winds · Male',
+    gender: 'Male',
+    parents: [],
+    children: [],
+    highlight: 'pedong',
+    summary: 'The god of the winds, wedded to Pédong Na:né (Mother Rain / Rain Goddess).',
+    description:
+      'According to Mising Agom Kébang (Yelam), Yi:dum Boté (the god of the winds, male) wedded Pédong Na:né (Mother Rain / Rain Goddess), from whose union everything on earth — including human and supernatural beings — was created.',
   },
   {
     id: 'pedong',
