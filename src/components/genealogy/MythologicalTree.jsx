@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Network, List, Maximize2, Minimize2 } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import ScalableTreeFrame from './ScalableTreeFrame'
+import NodePopover from './NodePopover'
 import {
+  MYTHOLOGICAL_NODE_MAP,
   MYTHOLOGICAL_NODES,
   PHASE_META,
   getAncestors,
@@ -175,6 +177,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
   const [viewMode, setViewMode] = useState('tree') // 'tree' | 'list'
   const [focusLineage, setFocusLineage] = useState(true)
   const [fitToWidth, setFitToWidth] = useState(true)
+  const [popover, setPopover] = useState(null) // { id, rect, pinned }
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 720px)').matches : false
   )
@@ -549,7 +552,19 @@ export default function MythologicalTree({ selectedId, onSelect }) {
                 <button
                   key={node.id}
                   type="button"
-                  onClick={() => onSelect(node.id)}
+                  onMouseEnter={(e) => {
+                    if (popover?.pinned) return
+                    const rect = e.currentTarget.getBoundingClientRect()
+                    setPopover({ id: node.id, rect, pinned: false })
+                  }}
+                  onMouseLeave={() => {
+                    setPopover((prev) => (prev && !prev.pinned && prev.id === node.id ? null : prev))
+                  }}
+                  onClick={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect()
+                    onSelect(node.id)
+                    setPopover({ id: node.id, rect, pinned: true })
+                  }}
                   aria-pressed={selectedId === node.id}
                   className="genealogy-node-btn"
                   style={btnStyle}
@@ -663,6 +678,23 @@ export default function MythologicalTree({ selectedId, onSelect }) {
           })}
         </div>
       )}
+
+      <NodePopover
+        node={popover ? MYTHOLOGICAL_NODE_MAP[popover.id] : null}
+        eyebrow={popover && MYTHOLOGICAL_NODE_MAP[popover.id] ? PHASE_META[MYTHOLOGICAL_NODE_MAP[popover.id].phase]?.label : ''}
+        body={
+          popover
+            ? popover.pinned
+              ? MYTHOLOGICAL_NODE_MAP[popover.id]?.description
+              : MYTHOLOGICAL_NODE_MAP[popover.id]?.summary
+            : ''
+        }
+        nodeMap={MYTHOLOGICAL_NODE_MAP}
+        anchorRect={popover?.rect}
+        pinned={Boolean(popover?.pinned)}
+        onSelectNode={onSelect}
+        onClose={() => setPopover(null)}
+      />
     </div>
   )
 }

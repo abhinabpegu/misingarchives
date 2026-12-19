@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { Network, List, Maximize2, Minimize2, ChevronLeft, ChevronRight, ArrowUpRight, ArrowDownRight } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import ScalableTreeFrame from './ScalableTreeFrame'
+import NodePopover from './NodePopover'
 import {
   KUMBANG_NODES,
   KUMBANG_NODE_MAP,
@@ -196,6 +197,7 @@ export default function KumbangTree() {
   const [viewMode, setViewMode] = useState('tree') // 'tree' | 'list'
   const [focusLineage, setFocusLineage] = useState(true)
   const [fitToWidth, setFitToWidth] = useState(true)
+  const [popover, setPopover] = useState(null) // { id, rect, pinned }
 
   const activeNode = KUMBANG_NODE_MAP[selectedId] || KUMBANG_NODE_MAP['kumbang']
   const currentIdx = KUMBANG_ORDER.indexOf(activeNode.id)
@@ -236,7 +238,19 @@ export default function KumbangTree() {
       <button
         key={`${nodeId}-${pos.x}-${pos.y}`}
         type="button"
-        onClick={() => setSelectedId(nodeId)}
+        onMouseEnter={(e) => {
+          if (popover?.pinned) return
+          const rect = e.currentTarget.getBoundingClientRect()
+          setPopover({ id: nodeId, rect, pinned: false })
+        }}
+        onMouseLeave={() => {
+          setPopover((prev) => (prev && !prev.pinned && prev.id === nodeId ? null : prev))
+        }}
+        onClick={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect()
+          setSelectedId(nodeId)
+          setPopover({ id: nodeId, rect, pinned: true })
+        }}
         aria-pressed={isSelected}
         className="genealogy-node-btn"
         style={{
@@ -746,6 +760,23 @@ export default function KumbangTree() {
           </div>
         )}
       </div>
+
+      <NodePopover
+        node={popover ? KUMBANG_NODE_MAP[popover.id] : null}
+        eyebrow={
+          popover && KUMBANG_NODE_MAP[popover.id]
+            ? KUMBANG_NODE_MAP[popover.id].section === 'ancestry'
+              ? 'Do:ni to Kumbang'
+              : 'Kumbang & Descendants'
+            : ''
+        }
+        body={popover ? KUMBANG_NODE_MAP[popover.id]?.note : ''}
+        nodeMap={KUMBANG_NODE_MAP}
+        anchorRect={popover?.rect}
+        pinned={Boolean(popover?.pinned)}
+        onSelectNode={setSelectedId}
+        onClose={() => setPopover(null)}
+      />
     </div>
   )
 }
