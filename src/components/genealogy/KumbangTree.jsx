@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
-import { Network, List, Info, ChevronLeft, ChevronRight, ArrowUpRight, ArrowDownRight } from 'lucide-react'
+import { Network, List, Maximize2, Minimize2, ChevronLeft, ChevronRight, ArrowUpRight, ArrowDownRight } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
+import ScalableTreeFrame from './ScalableTreeFrame'
 import {
   KUMBANG_NODES,
   KUMBANG_NODE_MAP,
@@ -194,6 +195,7 @@ export default function KumbangTree() {
   const [selectedId, setSelectedId] = useState('kumbang')
   const [viewMode, setViewMode] = useState('tree') // 'tree' | 'list'
   const [focusLineage, setFocusLineage] = useState(true)
+  const [fitToWidth, setFitToWidth] = useState(true)
 
   const activeNode = KUMBANG_NODE_MAP[selectedId] || KUMBANG_NODE_MAP['kumbang']
   const currentIdx = KUMBANG_ORDER.indexOf(activeNode.id)
@@ -474,108 +476,128 @@ export default function KumbangTree() {
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
-          gap: '10px',
-          padding: '12px 16px',
+          gap: '8px',
+          padding: '10px 12px',
           borderBottom: `1px solid ${colors.border}`,
           backgroundColor: colors.bgTertiary,
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: '600', color: colors.textSecondary }}>
-            <Info size={14} color={colors.accentPrimary} />
-            Click any name to trace its line from Do:ni through Kumbang
-          </span>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
             {viewMode === 'tree' && (
-              <button
-                type="button"
-                onClick={() => setFocusLineage((v) => !v)}
-                className="pill-btn"
-                aria-pressed={focusLineage}
-                style={{
-                  padding: '6px 11px',
-                  borderRadius: '8px',
-                  border: `1px solid ${focusLineage ? colors.accentPrimary : colors.border}`,
-                  backgroundColor: focusLineage ? colors.accentLight : colors.bgSecondary,
-                  color: focusLineage ? colors.accentPrimary : colors.textSecondary,
-                  fontSize: '12px',
-                  fontWeight: '600',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                }}
-              >
-                {focusLineage ? 'Path Focus: On' : 'Path Focus: Off'}
-              </button>
-            )}
+              <>
+                <button
+                  type="button"
+                  onClick={() => setFitToWidth((v) => !v)}
+                  className="pill-btn"
+                  aria-pressed={fitToWidth}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    padding: '5px 10px',
+                    borderRadius: '8px',
+                    border: `1px solid ${fitToWidth ? colors.accentPrimary : colors.border}`,
+                    backgroundColor: fitToWidth ? colors.accentLight : colors.bgSecondary,
+                    color: fitToWidth ? colors.accentPrimary : colors.textSecondary,
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  {fitToWidth ? <Maximize2 size={12} /> : <Minimize2 size={12} />}
+                  {fitToWidth ? '100%' : 'Fit'}
+                </button>
 
-            <div
-              role="group"
-              aria-label="View mode"
+                <button
+                  type="button"
+                  onClick={() => setFocusLineage((v) => !v)}
+                  className="pill-btn"
+                  aria-pressed={focusLineage}
+                  style={{
+                    padding: '5px 10px',
+                    borderRadius: '8px',
+                    border: `1px solid ${focusLineage ? colors.accentPrimary : colors.border}`,
+                    backgroundColor: focusLineage ? colors.accentLight : colors.bgSecondary,
+                    color: focusLineage ? colors.accentPrimary : colors.textSecondary,
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  {focusLineage ? 'Focus: On' : 'Focus: Off'}
+                </button>
+              </>
+            )}
+          </div>
+
+          <div
+            role="group"
+            aria-label="View mode"
+            style={{
+              display: 'inline-flex',
+              padding: '3px',
+              borderRadius: '9px',
+              backgroundColor: colors.bg,
+              border: `1px solid ${colors.border}`,
+              gap: '2px',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode('tree')}
+              aria-pressed={viewMode === 'tree'}
               style={{
                 display: 'inline-flex',
-                padding: '3px',
-                borderRadius: '9px',
-                backgroundColor: colors.bg,
-                border: `1px solid ${colors.border}`,
-                gap: '2px',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '5px 10px',
+                borderRadius: '6px',
+                border: 'none',
+                backgroundColor: viewMode === 'tree' ? colors.accentPrimary : 'transparent',
+                color: viewMode === 'tree' ? (isDarkMode ? colors.bg : '#fff') : colors.textSecondary,
+                fontSize: '12px',
+                fontWeight: '700',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
               }}
             >
-              <button
-                type="button"
-                onClick={() => setViewMode('tree')}
-                aria-pressed={viewMode === 'tree'}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  padding: '5px 10px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  backgroundColor: viewMode === 'tree' ? colors.accentPrimary : 'transparent',
-                  color: viewMode === 'tree' ? (isDarkMode ? colors.bg : '#fff') : colors.textSecondary,
-                  fontSize: '12px',
-                  fontWeight: '700',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                }}
-              >
-                <Network size={13} />
-                Tree
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('list')}
-                aria-pressed={viewMode === 'list'}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  padding: '5px 10px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  backgroundColor: viewMode === 'list' ? colors.accentPrimary : 'transparent',
-                  color: viewMode === 'list' ? (isDarkMode ? colors.bg : '#fff') : colors.textSecondary,
-                  fontSize: '12px',
-                  fontWeight: '700',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                }}
-              >
-                <List size={13} />
-                Stages
-              </button>
-            </div>
+              <Network size={13} />
+              Tree
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('list')}
+              aria-pressed={viewMode === 'list'}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '5px 10px',
+                borderRadius: '6px',
+                border: 'none',
+                backgroundColor: viewMode === 'list' ? colors.accentPrimary : 'transparent',
+                color: viewMode === 'list' ? (isDarkMode ? colors.bg : '#fff') : colors.textSecondary,
+                fontSize: '12px',
+                fontWeight: '700',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              <List size={13} />
+              Stages
+            </button>
           </div>
         </div>
 
         {viewMode === 'tree' ? (
-          <div style={{ backgroundColor: colors.bg, padding: '18px 16px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div style={{ backgroundColor: colors.bg, padding: '14px 8px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {/* Part I: Do:ni -> Kumbang */}
             <div>
-              <div style={{ fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', color: colors.accentPrimary, marginBottom: '10px' }}>
+              <div style={{ fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', color: colors.accentPrimary, marginBottom: '10px', paddingLeft: '6px' }}>
                 Part I · Ancestry from Do:ni (Abotani) to Kumbang
               </div>
-              <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-                <div style={{ position: 'relative', width: `${PART1_W}px`, height: `${PART1_H}px`, margin: '0 auto' }}>
+              <ScalableTreeFrame canvasWidth={PART1_W} canvasHeight={PART1_H} fitToWidth={fitToWidth} minScale={0.34}>
                   <svg
                     width={PART1_W}
                     height={PART1_H}
@@ -637,17 +659,15 @@ export default function KumbangTree() {
                   </div>
 
                   {Object.keys(PART1_LAYOUT).map((id) => renderNodeButton(id, PART1_LAYOUT))}
-                </div>
-              </div>
+              </ScalableTreeFrame>
             </div>
 
             {/* Part II: Kumbang -> Descendants */}
-            <div style={{ borderTop: `1px solid ${colors.border}`, paddingTop: '20px' }}>
-              <div style={{ fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', color: colors.accentPrimary, marginBottom: '10px' }}>
+            <div style={{ borderTop: `1px solid ${colors.border}`, paddingTop: '18px' }}>
+              <div style={{ fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', color: colors.accentPrimary, marginBottom: '10px', paddingLeft: '6px' }}>
                 Part II · Descendants of Kumbang
               </div>
-              <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-                <div style={{ position: 'relative', width: `${PART2_W}px`, height: `${PART2_H}px`, margin: '0 auto' }}>
+              <ScalableTreeFrame canvasWidth={PART2_W} canvasHeight={PART2_H} fitToWidth={fitToWidth} minScale={0.75}>
                   <svg
                     width={PART2_W}
                     height={PART2_H}
@@ -679,8 +699,7 @@ export default function KumbangTree() {
                     })}
                   </svg>
                   {Object.keys(PART2_LAYOUT).map((id) => renderNodeButton(id, PART2_LAYOUT))}
-                </div>
-              </div>
+              </ScalableTreeFrame>
             </div>
           </div>
         ) : (

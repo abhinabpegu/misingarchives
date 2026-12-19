@@ -1,12 +1,13 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, GitBranch, ExternalLink, FileQuestion, Mail, BookOpen } from 'lucide-react'
+import { ArrowLeft, GitBranch, ExternalLink, FileQuestion, Mail, BookOpen, Info } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { useCardStyle } from '../../utils/cardStyle'
 import AudioButton from '../../components/AudioButton'
 import GenealogySidebar from '../../components/genealogy/GenealogySidebar'
 import KumbangTree from '../../components/genealogy/KumbangTree'
+import InfoModal from '../../components/genealogy/InfoModal'
 import { GENEALOGY_SOURCE, getClanGenealogy } from '../../data/genealogy'
 
 export default function ClanGenealogy() {
@@ -14,6 +15,7 @@ export default function ClanGenealogy() {
   const { colors, isDarkMode } = useTheme()
   const { cardBase } = useCardStyle()
   const { clan, slug, documented, entry } = getClanGenealogy(rawSlug)
+  const [infoOpen, setInfoOpen] = useState(false)
 
   usePageTitle(
     clan
@@ -30,51 +32,93 @@ export default function ClanGenealogy() {
   }
 
   return (
-    <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '48px clamp(20px, 5vw, 40px) 64px' }}>
-      {/* Breadcrumb + Header */}
-      <section style={{ marginBottom: '24px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px', flexWrap: 'wrap' }}>
+    <div className="genealogy-page-wrap">
+      {/* Compact Breadcrumb + Header */}
+      <section style={{ marginBottom: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
           <Link
             to="/genealogy"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '5px',
-              fontSize: '13px',
+              fontSize: '12.5px',
               fontWeight: '600',
               color: colors.accentPrimary,
               textDecoration: 'none',
             }}
           >
-            <ArrowLeft size={14} />
-            Mythological Genealogy
+            <ArrowLeft size={13} />
+            Mythological
           </Link>
-          <span style={{ color: colors.textTertiary, fontSize: '13px' }}>/</span>
+          <span style={{ color: colors.textTertiary, fontSize: '12px' }}>/</span>
           <span style={eyebrow}>{clan ? clan.misingName : rawSlug}</span>
         </div>
 
-        <h1 style={{ fontSize: 'clamp(28px, 4vw, 36px)', fontWeight: '800', margin: '0 0 8px', color: colors.text }}>
-          {clan ? `${clan.misingName} Opín` : 'Clan Genealogy'}
-        </h1>
-        <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: '1.7', maxWidth: '760px', margin: '0 0 16px' }}>
-          {clan
-            ? `Ancestral and descendant records for the ${clan.misingName} (${clan.legalSpelling}) clan, tracing back to Do:ni (Abotani).`
-            : 'Explore documented Mising Opín (clan) lineages and their shared descent from Do:ni (Abotani).'}
-        </p>
-
-        {/* Project Attribution Banner */}
         <div style={{
-          ...cardBase,
-          padding: '12px 16px',
-          borderLeft: `3px solid ${colors.accentPrimary}`,
           display: 'flex',
-          alignItems: 'center',
           justifyContent: 'space-between',
+          alignItems: 'center',
           flexWrap: 'wrap',
           gap: '10px',
-          fontSize: '13px',
-          color: colors.textSecondary,
         }}>
+          <div style={{ minWidth: 0 }}>
+            <h1 style={{ fontSize: 'clamp(22px, 4.5vw, 34px)', fontWeight: '800', margin: 0, color: colors.text, lineHeight: '1.18' }}>
+              {clan ? `${clan.misingName} Opín` : 'Clan Genealogy'}
+            </h1>
+            {clan && (
+              <p style={{ margin: '4px 0 0', fontSize: '13px', color: colors.textSecondary }}>
+                Common spellings: <strong style={{ color: colors.text }}>{clan.legalSpelling}</strong>{' '}
+                <span style={{ color: colors.textTertiary, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', fontSize: '12px' }}>
+                  {clan.ipa}
+                </span>
+              </p>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            {clan && <AudioButton src={clan.voice} />}
+            <button
+              type="button"
+              onClick={() => setInfoOpen(true)}
+              className="pill-btn genealogy-mobile-only"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '7px 11px',
+                borderRadius: '999px',
+                border: `1px solid ${colors.borderHover}`,
+                backgroundColor: colors.accentLight,
+                color: colors.accentPrimary,
+                fontSize: '12px',
+                fontWeight: '700',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              <Info size={13} />
+              Source
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop: Project Attribution Banner */}
+        <div
+          className="genealogy-desktop-flex"
+          style={{
+            ...cardBase,
+            marginTop: '14px',
+            padding: '12px 16px',
+            borderLeft: `3px solid ${colors.accentPrimary}`,
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '10px',
+            fontSize: '13px',
+            color: colors.textSecondary,
+          }}
+        >
           <span>
             Part of the <strong style={{ color: colors.accentPrimary }}>{GENEALOGY_SOURCE.project}</strong> project by{' '}
             <strong style={{ color: colors.text }}>{GENEALOGY_SOURCE.organization}</strong>.
@@ -144,70 +188,25 @@ export default function ClanGenealogy() {
             </div>
           ) : (
             <>
-              {/* Clan Overview Card */}
-              <div style={{
-                ...cardBase,
-                padding: '20px 22px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '16px',
-              }}>
-                <div>
-                  <span style={{
-                    fontSize: '11px',
-                    fontWeight: '700',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.9px',
-                    color: colors.accentPrimary,
-                  }}>
-                    Mising Opín Profile
-                  </span>
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', flexWrap: 'wrap', marginTop: '4px' }}>
-                    <h2 style={{ margin: 0, fontSize: '22px', fontWeight: '800', color: colors.text }}>
-                      {clan.misingName}
-                    </h2>
-                    <span style={{ fontSize: '14px', color: colors.textSecondary }}>
-                      Common spellings used in writing: <strong style={{ color: colors.text }}>{clan.legalSpelling}</strong>
-                    </span>
-                    <span style={{
-                      fontSize: '13px',
-                      color: colors.textTertiary,
-                      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-                    }}>
-                      {clan.ipa}
-                    </span>
-                  </div>
-                </div>
-
-                <AudioButton src={clan.voice} />
-              </div>
-
               {/* Mythological Root Connector */}
-              <div style={{
+              <div className="genealogy-landmarks" style={{
                 ...cardBase,
-                padding: '14px 20px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                flexWrap: 'wrap',
-                gap: '12px',
+                padding: '10px 14px',
+                fontSize: '12px',
+                color: colors.textSecondary,
               }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', fontSize: '13px', color: colors.textSecondary }}>
-                  <GitBranch size={16} color={colors.accentPrimary} />
-                  <span>Kéyum</span>
-                  <span>→</span>
-                  <span>Se:dí–Me:lo</span>
-                  <span>→</span>
-                  <span>Pédong Na:né</span>
-                  <span>→</span>
-                  <Link to="/genealogy" style={{ color: colors.accentPrimary, fontWeight: '700', textDecoration: 'none' }}>
-                    Do:ni (Abotani)
-                  </Link>
-                  <span>→</span>
-                  <strong style={{ color: colors.text }}>{clan.misingName}</strong>
-                </div>
+                <GitBranch size={14} color={colors.accentPrimary} style={{ flexShrink: 0 }} />
+                <span style={{ whiteSpace: 'nowrap' }}>Kéyum</span>
+                <span>→</span>
+                <span style={{ whiteSpace: 'nowrap' }}>Se:dí–Me:lo</span>
+                <span>→</span>
+                <span style={{ whiteSpace: 'nowrap' }}>Pédong</span>
+                <span>→</span>
+                <Link to="/genealogy" style={{ color: colors.accentPrimary, fontWeight: '700', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                  Do:ni
+                </Link>
+                <span>→</span>
+                <strong style={{ color: colors.text, whiteSpace: 'nowrap' }}>{clan.misingName}</strong>
               </div>
 
               {/* Documented Clan Lineage OR Pending State */}
@@ -356,6 +355,38 @@ export default function ClanGenealogy() {
           )}
         </div>
       </div>
+
+      <InfoModal
+        open={infoOpen}
+        onClose={() => setInfoOpen(false)}
+        title={clan ? `${clan.misingName} — Source & Project` : 'Sources'}
+        subtitle={`${GENEALOGY_SOURCE.project} · ${GENEALOGY_SOURCE.organization}`}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {entry?.summary && <p style={{ margin: 0 }}>{entry.summary}</p>}
+          <p style={{ margin: 0 }}>
+            <strong style={{ color: colors.text }}>Source:</strong>{' '}
+            {entry?.source || GENEALOGY_SOURCE.approvedBy} — documented under the{' '}
+            <strong style={{ color: colors.text }}>{GENEALOGY_SOURCE.project}</strong> project of{' '}
+            <strong style={{ color: colors.text }}>{GENEALOGY_SOURCE.organization}</strong>.
+          </p>
+          <a
+            href={GENEALOGY_SOURCE.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              color: colors.accentPrimary,
+              fontWeight: '700',
+              textDecoration: 'none',
+            }}
+          >
+            sisangkebang.in <ExternalLink size={13} />
+          </a>
+        </div>
+      </InfoModal>
     </div>
   )
 }
