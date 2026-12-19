@@ -10,12 +10,6 @@ import {
 
 const fmt = (n) => Number(n || 0).toLocaleString('en-IN')
 
-// Counted once when the module loads: total words across all articles.
-const WORDS_ARCHIVED = articlesData.reduce(
-  (sum, a) => sum + a.content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length,
-  0
-)
-
 // Live clock in Indian Standard Time
 function useIstClock() {
   const [now, setNow] = useState(() => new Date())
@@ -52,6 +46,7 @@ export default function SiteStats() {
   const tiles = [
     stats && [`Visitors in ${monthName}`, fmt(stats.visitors_month)],
     stats && [`Visitors since ${formatDate(TRACKING_SINCE)}`, fmt(stats.visitors_total)],
+    ['Days online', fmt(daysOnline), `since ${formatDate(FOUNDED)}`],
     stats && ['Total visits', fmt(stats.visits_total), `${(stats.visits_total / daysTracked).toFixed(1)} per day`],
     stats && ['Visits today', fmt(stats.visits_today)],
     stats?.busiest_day && ['Busiest day', `${fmt(stats.busiest_visits)} visits`, formatDate(stats.busiest_day)],
@@ -59,9 +54,7 @@ export default function SiteStats() {
     stats && ['Article reads', fmt(stats.article_reads)],
     topBook && ['Most downloaded', topBook],
     topArticle && ['Most read', topArticle],
-    ['Words archived', fmt(WORDS_ARCHIVED), `across ${articlesData.length} writings`],
     ['In the library', `${booksData.length} books`, `${clansData.length} clan names`],
-    ['Days online', fmt(daysOnline), `since ${formatDate(FOUNDED)}`],
     myVisits > 0 && ['Your visits', fmt(myVisits), 'counted only on this device'],
   ].filter(Boolean)
 

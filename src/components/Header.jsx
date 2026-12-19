@@ -17,7 +17,7 @@ const PRIMARY_LINKS = [
 const MORE_LINKS = [
   { to: '/genealogy/clans', label: 'Clan Directory (Opín Amin)', desc: 'Mising clan names, IPA & audio' },
   { to: '/learn/mising-terms', label: 'Mising Terms', desc: 'Everyday Mising vocabulary' },
-  { to: '/about', label: 'About', desc: 'Our mission, story & archive stats' },
+  { to: '/about', label: 'About', desc: 'Our mission & story' },
   { to: '/contact', label: 'Contact', desc: 'Submit work or get in touch' },
   { to: '/donations', label: 'Donations', desc: 'Community funding & transparency' },
 ]
@@ -194,11 +194,10 @@ export default function Header() {
                   top: 'calc(100% + 12px)',
                   right: 0,
                   minWidth: '240px',
-                  backgroundColor: colors.bgSecondary,
-                  border: `1px solid ${colors.border}`,
+                  backgroundColor: isDarkMode ? '#1c1a17' : '#ffffff',
+                  border: `1px solid ${colors.borderHover}`,
                   borderRadius: '12px',
                   boxShadow: `0 16px 36px ${colors.shadowColor}`,
-                  backdropFilter: 'blur(16px)',
                   padding: '6px',
                   zIndex: 200
                 }}

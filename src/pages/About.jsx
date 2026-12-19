@@ -1,17 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
 import { Instagram, Github, Linkedin } from 'lucide-react'
-import { booksData } from '../data/books'
-import { articlesData } from '../data/articles'
-import { clansData } from '../data/learn/clans'
-import { donationsData, treasuryPartner } from '../data/donations'
-import { useMimang } from '../hooks/useMimang'
-import { supabase } from '../lib/supabase'
+import { treasuryPartner } from '../data/donations'
 import { useTheme } from '../context/ThemeContext'
 import { useCardStyle } from '../utils/cardStyle'
 import { usePageTitle } from '../hooks/usePageTitle'
-import { useScrollReveal } from '../hooks/useScrollReveal'
-import { useCountUp } from '../hooks/useCountUp'
 
 const FOUNDER_PHOTO = '/images/abhinab.jpg'
 
@@ -27,63 +20,10 @@ const FOUNDER = {
   ],
 }
 
-function StatCard({ stat, visible }) {
-  const { colors } = useTheme()
-  const { cardBase } = useCardStyle()
-  const animated = useCountUp(stat.value, visible, 800)
-
-  return (
-    <Link
-      to={stat.to}
-      className="card-interactive"
-      style={{ ...cardBase, padding: '20px 16px', textAlign: 'center', textDecoration: 'none' }}
-    >
-      <p style={{ margin: '0 0 4px', fontSize: '28px', fontWeight: '800', color: colors.accentPrimary, fontVariantNumeric: 'tabular-nums' }}>
-        {animated}
-      </p>
-      <p style={{ margin: 0, fontSize: '12px', fontWeight: '600', color: colors.textSecondary }}>
-        {stat.label}
-      </p>
-    </Link>
-  )
-}
-
 export default function About() {
   usePageTitle('About')
   const { colors } = useTheme()
   const { cardBase } = useCardStyle()
-  const { mimang } = useMimang()
-  const [statsRef, statsVisible] = useScrollReveal()
-  const [shopCounts, setShopCounts] = useState({ products: null, artisans: null })
-
-  useEffect(() => {
-    if (!supabase) return
-    let cancelled = false
-    Promise.all([
-      supabase.from('shop_products').select('*', { count: 'exact', head: true }).eq('published', true),
-      supabase.from('artisans').select('*', { count: 'exact', head: true }),
-    ]).then(([p, a]) => {
-      if (cancelled) return
-      setShopCounts({
-        products: p.error ? null : p.count,
-        artisans: a.error ? null : a.count,
-      })
-    })
-    return () => { cancelled = true }
-  }, [])
-
-  // The old About article is replaced by this page, so don't count it.
-  const articleCount = articlesData.filter((a) => a.slug !== 'About-Mising-Archives').length
-
-  const stats = [
-    { value: booksData.length, label: 'Books in the library', to: '/digital-book-library' },
-    { value: articleCount, label: 'Community writings', to: '/articles' },
-    { value: clansData.length, label: 'Clan names documented', to: '/genealogy/clans' },
-    { value: mimang.length, label: 'Weaving motifs', to: '/learn/mising-motifs' },
-    shopCounts.artisans != null && { value: shopCounts.artisans, label: 'Shop artisans', to: '/shop' },
-    shopCounts.products != null && { value: shopCounts.products, label: 'Shop products', to: '/shop' },
-    { value: donationsData.length, label: 'Community donors', to: '/donations' },
-  ].filter(Boolean)
 
   const wrap = { maxWidth: '900px', margin: '0 auto', padding: '0 clamp(20px, 5vw, 40px)' }
   const eyebrow = {
@@ -109,23 +49,8 @@ export default function About() {
         </p>
       </section>
 
-      {/* Stats */}
-      <section ref={statsRef} style={{ ...wrap, padding: '24px clamp(20px, 5vw, 40px) 0' }}>
-        <div
-          className={`stagger-grid ${statsVisible ? 'is-visible' : ''}`}
-          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '14px' }}
-        >
-          {stats.map((s) => (
-            <StatCard key={s.label} stat={s} visible={statsVisible} />
-          ))}
-        </div>
-        <p style={{ fontSize: '12px', color: colors.textTertiary, margin: '12px 0 0' }}>
-          Founded 30 June 2026 · these numbers update automatically as the archive grows.
-        </p>
-      </section>
-
       {/* Story */}
-      <section style={{ ...wrap, padding: '56px clamp(20px, 5vw, 40px) 0' }}>
+      <section style={{ ...wrap, padding: '40px clamp(20px, 5vw, 40px) 0' }}>
         <span style={eyebrow}>Our Story</span>
         <h2 style={h2}>How it started</h2>
         <p style={p}>
@@ -149,25 +74,6 @@ export default function About() {
             GitHub
           </a>.
         </p>
-      </section>
-
-      {/* What's here */}
-      <section style={{ ...wrap, padding: '40px clamp(20px, 5vw, 40px) 0' }}>
-        <span style={eyebrow}>What You'll Find</span>
-        <h2 style={h2}>Across the site</h2>
-        <ul style={{ margin: 0, paddingLeft: '22px' }}>
-          {[
-            ['/digital-book-library', 'Digital Book Library', 'books with permission, in the public domain, or via partner archives.'],
-            ['/articles', 'Community Writings', 'research, essays, opinion and poetry. Anyone can submit; all submissions are reviewed. Original writing is licensed CC BY-SA 4.0.'],
-            ['/genealogy', 'Genealogy & Clans', 'mythological lineage from Kéyum to Do:ni (Abotani) and 48 Mising clan names with common spellings used in writing, IPA, and audio.'],
-            ['/learn/mising-motifs', 'Language & Motifs', 'the Mising–English dictionary, everyday terms, and traditional weaving motifs.'],
-            ['/shop', 'Shop', 'a directory of handmade goods from Mising artisans, ordered directly from the maker.'],
-          ].map(([to, title, desc]) => (
-            <li key={to} style={{ ...p, marginBottom: '10px' }}>
-              <Link to={to} style={link}>{title}</Link> — {desc}
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* Founder */}

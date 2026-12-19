@@ -11,7 +11,7 @@ import {
 } from '../../data/genealogy'
 
 export default function GenealogySidebar({ activeClanSlug = null }) {
-  const { colors } = useTheme()
+  const { colors, isDarkMode } = useTheme()
   const navigate = useNavigate()
   const [moreOpen, setMoreOpen] = useState(false)
   const [clanQuery, setClanQuery] = useState('')
@@ -106,22 +106,41 @@ export default function GenealogySidebar({ activeClanSlug = null }) {
             <NavLink
               key={slug}
               to={`/genealogy/${slug}`}
-              style={({ isActive }) => itemStyle(isActive)}
+              data-documented={isDocumented ? 'true' : undefined}
+              style={({ isActive }) => {
+                if (isDocumented) {
+                  return {
+                    ...itemStyle(isActive),
+                    fontWeight: '700',
+                    color: isActive ? colors.accentPrimary : colors.text,
+                    backgroundColor: isActive ? colors.accentLight : colors.bg,
+                    border: `1px solid ${isActive ? colors.accentPrimary : colors.borderHover}`,
+                  }
+                }
+                return itemStyle(isActive)
+              }}
             >
               {({ isActive }) => (
                 <>
                   <span>{clan.misingName}</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                     {isDocumented && (
                       <span
-                        title="Documented lineage"
+                        title="Documented interactive lineage tree"
                         style={{
-                          width: '6px',
-                          height: '6px',
+                          fontSize: '10px',
+                          fontWeight: '700',
+                          lineHeight: 1,
+                          letterSpacing: '0.3px',
+                          textTransform: 'uppercase',
+                          padding: '3px 6px',
                           borderRadius: '999px',
-                          backgroundColor: colors.accentPrimary,
+                          backgroundColor: isActive ? colors.accentPrimary : colors.accentLight,
+                          color: isActive ? (isDarkMode ? colors.bg : '#fff') : colors.accentPrimary,
                         }}
-                      />
+                      >
+                        Tree
+                      </span>
                     )}
                     {isActive && <ArrowRight size={14} />}
                   </span>

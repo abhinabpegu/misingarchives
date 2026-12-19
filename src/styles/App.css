@@ -892,26 +892,29 @@ button:active {
 
   .genealogy-sidebar {
     position: static;
-    padding: 10px 12px !important;
+    padding: 12px !important;
   }
 
   .genealogy-sidebar-primary {
-    flex-direction: row !important;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 6px !important;
-  }
-
-  .genealogy-sidebar-primary::-webkit-scrollbar {
-    display: none;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
   }
 
   .genealogy-sidebar-primary a {
-    flex-shrink: 0;
-    padding: 7px 11px !important;
-    font-size: 12.5px !important;
+    min-width: 0;
+    padding: 10px 11px !important;
+    font-size: 13px !important;
+  }
+
+  .genealogy-sidebar-primary a:not([aria-current="page"]):not([data-documented="true"]) {
+    border-color: var(--border) !important;
+    background-color: var(--bg) !important;
+  }
+
+  .genealogy-sidebar-primary a > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 

@@ -1,14 +1,16 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, ExternalLink, Info, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, ExternalLink, GitBranch, Info, Users } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { useCardStyle } from '../../utils/cardStyle'
 import { clansData } from '../../data/learn/clans'
 import {
+  CLAN_GENEALOGIES,
   GENEALOGY_SOURCE,
   GENEALOGY_CITATIONS,
   MYTHOLOGICAL_NODES,
+  findClanBySlug,
 } from '../../data/genealogy'
 import GenealogySidebar from '../../components/genealogy/GenealogySidebar'
 import MythologicalTree from '../../components/genealogy/MythologicalTree'
@@ -26,10 +28,18 @@ const LANDMARKS = [
 
 export default function Genealogy() {
   usePageTitle('Mythological Genealogy — Kéyum to Abotani')
-  const { colors } = useTheme()
+  const { colors, isDarkMode } = useTheme()
   const { cardBase } = useCardStyle()
   const [selectedId, setSelectedId] = useState('keyum')
   const [infoOpen, setInfoOpen] = useState(false)
+
+  const documentedClans = Object.entries(CLAN_GENEALOGIES)
+    .filter(([, entry]) => entry?.documented)
+    .map(([slug, entry]) => ({
+      slug,
+      entry,
+      clan: findClanBySlug(slug),
+    }))
 
   const eyebrow = {
     fontSize: '11px',
@@ -167,8 +177,7 @@ export default function Genealogy() {
             <strong style={{ color: colors.text }}>Project Attribution:</strong>{' '}
             This Genealogy section is a collaborative documentation initiative under{' '}
             <strong style={{ color: colors.accentPrimary }}>{GENEALOGY_SOURCE.project}</strong>, a project of{' '}
-            <strong style={{ color: colors.text }}>{GENEALOGY_SOURCE.organization}</strong>, approved by{' '}
-            <strong style={{ color: colors.text }}>{GENEALOGY_SOURCE.approvedBy}</strong>.
+            <strong style={{ color: colors.text }}>{GENEALOGY_SOURCE.organization}</strong>.
           </div>
           <a
             href={GENEALOGY_SOURCE.url}
@@ -236,6 +245,116 @@ export default function Genealogy() {
 
           {/* Interactive Tree Diagram (auto-scaled on mobile) */}
           <MythologicalTree selectedId={selectedId} onSelect={setSelectedId} />
+
+          {/* Next Step: Highlighted Documented Clan Lineages */}
+          {documentedClans.length > 0 && (
+            <section
+              aria-label="Documented clan genealogies"
+              style={{
+                ...cardBase,
+                padding: '16px 18px',
+                borderLeft: `3px solid ${colors.accentPrimary}`,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '12px',
+              }}
+            >
+              <div style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '8px',
+              }}>
+                <div>
+                  <div style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    fontSize: '11px',
+                    fontWeight: '700',
+                    textTransform: 'uppercase',
+                    letterSpacing: '1px',
+                    color: colors.accentPrimary,
+                  }}>
+                    <GitBranch size={13} />
+                    <span>Next: Documented Clan Lineages</span>
+                  </div>
+                  <p style={{ margin: '3px 0 0', fontSize: '13px', color: colors.textSecondary, lineHeight: '1.45' }}>
+                    Explore interactive clan trees descending from Do:ni (Abotani).
+                  </p>
+                </div>
+
+                <Link
+                  to="/genealogy/clans"
+                  style={{
+                    fontSize: '12.5px',
+                    fontWeight: '700',
+                    color: colors.accentPrimary,
+                    textDecoration: 'none',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  All {clansData.length} clans →
+                </Link>
+              </div>
+
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: '10px',
+              }}>
+                {documentedClans.map(({ slug, entry, clan }) => (
+                  <Link
+                    key={slug}
+                    to={`/genealogy/${slug}`}
+                    className="card-interactive"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '12px',
+                      padding: '13px 15px',
+                      borderRadius: '12px',
+                      border: `1.5px solid ${colors.accentPrimary}`,
+                      backgroundColor: colors.accentLight,
+                      color: colors.text,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '15px', fontWeight: '800', color: colors.text }}>
+                          {clan ? `${clan.misingName} Opín` : entry.title}
+                        </span>
+                        <span style={{
+                          fontSize: '10px',
+                          fontWeight: '700',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.4px',
+                          padding: '2px 7px',
+                          borderRadius: '999px',
+                          backgroundColor: colors.accentPrimary,
+                          color: isDarkMode ? colors.bg : '#fff',
+                        }}>
+                          Tree
+                        </span>
+                      </div>
+                      <span style={{
+                        display: 'block',
+                        marginTop: '3px',
+                        fontSize: '12px',
+                        color: colors.textSecondary,
+                      }}>
+                        View interactive lineage
+                      </span>
+                    </div>
+                    <ArrowRight size={18} color={colors.accentPrimary} style={{ flexShrink: 0 }} />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Mobile minimal footer bar with modal trigger */}
           <div
@@ -320,7 +439,7 @@ export default function Genealogy() {
                   <strong style={{ color: colors.text }}>Pédong Na:né</strong> (literally Mother Rain / Rain Goddess, female) is the great-great-granddaughter of Se:dí–Me:lo. After being wedded to <strong style={{ color: colors.text }}>Yi:dum Boté</strong> (the god of the winds), she created everything on earth, including human and supernatural beings — leading to <strong style={{ color: colors.text }}>Do:ni (Abotani)</strong> and the Tani tribes.
                 </li>
                 <li>
-                  <strong style={{ color: colors.text }}>Oral Tradition (Mibu/Miri A:bangs):</strong> These creation myths occur in <em>Mibu/Miri a:bangs</em>, the rhapsodic chants of the shamans amongst the Adis and Misings. As narrated by shamans across communities, such myths tend to vary in their details as well as in their interpretations.
+                  <strong style={{ color: colors.text }}>Oral Tradition (Mibu/Mirí Abang):</strong> These creation myths occur in <em>Mibu/Mirí abang</em>, the rhapsodic chants of the shamans amongst the Adis and Misings. As narrated by shamans across communities, such myths tend to vary in their details as well as in their interpretations.
                 </li>
               </ul>
             </div>
@@ -429,7 +548,7 @@ export default function Genealogy() {
                 <strong style={{ color: colors.text }}>Pédong Na:né</strong> (literally Mother Rain / Rain Goddess, female) is the great-great-granddaughter of Se:dí–Me:lo. After being wedded to <strong style={{ color: colors.text }}>Yi:dum Boté</strong> (the god of the winds), she created everything on earth, including human and supernatural beings — leading to <strong style={{ color: colors.text }}>Do:ni (Abotani)</strong> and the Tani tribes.
               </li>
               <li>
-                <strong style={{ color: colors.text }}>Oral Tradition (Mibu/Miri A:bangs):</strong> These creation myths occur in <em>Mibu/Miri a:bangs</em>, the rhapsodic chants of the shamans amongst the Adis and Misings. As narrated by shamans across communities, such myths tend to vary in their details as well as in their interpretations.
+                <strong style={{ color: colors.text }}>Oral Tradition (Mibu/Mirí Abang):</strong> These creation myths occur in <em>Mibu/Mirí abang</em>, the rhapsodic chants of the shamans amongst the Adis and Misings. As narrated by shamans across communities, such myths tend to vary in their details as well as in their interpretations.
               </li>
             </ul>
           </div>

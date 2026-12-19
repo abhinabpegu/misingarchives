@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpDown, Search, ArrowRight, ArrowLeft, ExternalLink } from 'lucide-react'
+import { ArrowUpDown, Search, ArrowRight, ArrowLeft, ExternalLink, GitBranch } from 'lucide-react'
 import { clansData } from '../../data/learn/clans'
-import { CLAN_GENEALOGIES, GENEALOGY_SOURCE, getClanSlug } from '../../data/genealogy'
+import { CLAN_GENEALOGIES, GENEALOGY_SOURCE, findClanBySlug, getClanSlug } from '../../data/genealogy'
 import { useTheme } from '../../context/ThemeContext'
 import { useCardStyle } from '../../utils/cardStyle'
 import AudioButton from '../../components/AudioButton'
@@ -11,10 +11,20 @@ import { usePageTitle } from '../../hooks/usePageTitle'
 
 export default function ClanDirectory() {
   usePageTitle('Mising Opín Amin — Clans & Genealogy')
-  const { colors } = useTheme()
+  const { colors, isDarkMode } = useTheme()
   const { cardBase } = useCardStyle()
   const [sortDir, setSortDir] = useState('asc')
   const [query, setQuery] = useState('')
+
+  const documentedClans = useMemo(() => {
+    return Object.entries(CLAN_GENEALOGIES)
+      .filter(([, entry]) => entry?.documented)
+      .map(([slug, entry]) => ({
+        slug,
+        entry,
+        clan: findClanBySlug(slug),
+      }))
+  }, [])
 
   const sortedClans = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -129,6 +139,84 @@ export default function ClanDirectory() {
         <GenealogySidebar />
 
         <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {/* Highlighted Documented Clan Trees */}
+          {documentedClans.length > 0 && (
+            <section
+              aria-label="Documented clan lineage trees"
+              style={{
+                ...cardBase,
+                padding: '15px 17px',
+                borderLeft: `3px solid ${colors.accentPrimary}`,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+              }}
+            >
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '11px',
+                fontWeight: '700',
+                textTransform: 'uppercase',
+                letterSpacing: '1px',
+                color: colors.accentPrimary,
+              }}>
+                <GitBranch size={13} />
+                <span>Documented Lineage Trees</span>
+              </div>
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: '10px',
+              }}>
+                {documentedClans.map(({ slug, entry, clan }) => (
+                  <Link
+                    key={slug}
+                    to={`/genealogy/${slug}`}
+                    className="card-interactive"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '12px',
+                      padding: '12px 14px',
+                      borderRadius: '11px',
+                      border: `1.5px solid ${colors.accentPrimary}`,
+                      backgroundColor: colors.accentLight,
+                      color: colors.text,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '15px', fontWeight: '800', color: colors.text }}>
+                          {clan ? `${clan.misingName} Opín` : entry.title}
+                        </span>
+                        <span style={{
+                          fontSize: '10px',
+                          fontWeight: '700',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.4px',
+                          padding: '2px 7px',
+                          borderRadius: '999px',
+                          backgroundColor: colors.accentPrimary,
+                          color: isDarkMode ? colors.bg : '#fff',
+                        }}>
+                          Tree
+                        </span>
+                      </div>
+                      <span style={{ display: 'block', marginTop: '2px', fontSize: '12px', color: colors.textSecondary }}>
+                        Interactive clan genealogy
+                      </span>
+                    </div>
+                    <ArrowRight size={17} color={colors.accentPrimary} style={{ flexShrink: 0 }} />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Search & Sort controls */}
           <div style={{
             display: 'flex',
@@ -226,9 +314,29 @@ export default function ClanDirectory() {
                             <td style={{ ...td, fontWeight: '700' }}>
                               <Link
                                 to={`/genealogy/${slug}`}
-                                style={{ color: colors.text, textDecoration: 'none' }}
+                                style={{
+                                  color: colors.text,
+                                  textDecoration: 'none',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '7px',
+                                }}
                               >
-                                {row.misingName}
+                                <span>{row.misingName}</span>
+                                {documented && (
+                                  <span style={{
+                                    fontSize: '10px',
+                                    fontWeight: '700',
+                                    textTransform: 'uppercase',
+                                    letterSpacing: '0.3px',
+                                    padding: '2px 6px',
+                                    borderRadius: '999px',
+                                    backgroundColor: colors.accentLight,
+                                    color: colors.accentPrimary,
+                                  }}>
+                                    Documented
+                                  </span>
+                                )}
                               </Link>
                             </td>
                             <td style={{ ...td, color: colors.textSecondary }}>{row.legalSpelling}</td>
@@ -245,7 +353,19 @@ export default function ClanDirectory() {
                             <td style={td}>
                               <Link
                                 to={`/genealogy/${slug}`}
-                                style={{
+                                style={documented ? {
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '5px',
+                                  padding: '6px 11px',
+                                  borderRadius: '999px',
+                                  backgroundColor: colors.accentPrimary,
+                                  fontSize: '12px',
+                                  fontWeight: '700',
+                                  color: isDarkMode ? colors.bg : '#fff',
+                                  textDecoration: 'none',
+                                  whiteSpace: 'nowrap',
+                                } : {
                                   display: 'inline-flex',
                                   alignItems: 'center',
                                   gap: '5px',
@@ -277,7 +397,12 @@ export default function ClanDirectory() {
                     <div
                       key={row.misingName}
                       className="card-interactive"
-                      style={{ ...cardBase, padding: '16px' }}
+                      style={{
+                        ...cardBase,
+                        padding: '16px',
+                        borderColor: documented ? colors.accentPrimary : colors.border,
+                        backgroundColor: documented ? colors.accentLight : cardBase.backgroundColor,
+                      }}
                     >
                       <div style={{
                         display: 'flex',
@@ -289,9 +414,33 @@ export default function ClanDirectory() {
                         <div>
                           <Link
                             to={`/genealogy/${slug}`}
-                            style={{ margin: '0 0 4px', display: 'block', fontSize: '16px', fontWeight: '700', color: colors.text, textDecoration: 'none' }}
+                            style={{
+                              margin: '0 0 4px',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '7px',
+                              flexWrap: 'wrap',
+                              fontSize: '16px',
+                              fontWeight: '700',
+                              color: colors.text,
+                              textDecoration: 'none',
+                            }}
                           >
-                            {row.misingName}
+                            <span>{row.misingName}</span>
+                            {documented && (
+                              <span style={{
+                                fontSize: '10px',
+                                fontWeight: '700',
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.3px',
+                                padding: '2px 7px',
+                                borderRadius: '999px',
+                                backgroundColor: colors.accentPrimary,
+                                color: isDarkMode ? colors.bg : '#fff',
+                              }}>
+                                Documented
+                              </span>
+                            )}
                           </Link>
                           <p style={{ margin: 0, fontSize: '13px', color: colors.textSecondary }}>
                             {row.legalSpelling}
@@ -311,7 +460,18 @@ export default function ClanDirectory() {
                         <AudioButton src={row.voice} />
                         <Link
                           to={`/genealogy/${slug}`}
-                          style={{
+                          style={documented ? {
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            padding: '6px 12px',
+                            borderRadius: '999px',
+                            backgroundColor: colors.accentPrimary,
+                            fontSize: '12px',
+                            fontWeight: '700',
+                            color: isDarkMode ? colors.bg : '#fff',
+                            textDecoration: 'none',
+                          } : {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '5px',

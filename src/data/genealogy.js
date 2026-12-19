@@ -6,13 +6,13 @@ export const GENEALOGY_SOURCE = {
   organization: 'Takam Mising Sí:sang Kébang',
   url: 'https://sisangkebang.in',
   summary:
-    'Compiled from anthropological accounts and Mising oral traditions, approved by Kumbang Ope: Kébang and documented under the Odong Kisulai project of Takam Mising Sí:sang Kébang.',
+    'Compiled from anthropological accounts and Mising oral traditions, documented under the Odong Kisulai project of Takam Mising Sí:sang Kébang.',
 }
 
 export const GENEALOGY_CITATIONS = [
   {
     id: 'odong-kisulai',
-    label: 'Takam Mising Sí:sang Kébang — Odong Kisulai (approved by Kumbang Ope: Kébang)',
+    label: 'Takam Mising Sí:sang Kébang — Odong Kisulai',
     url: 'https://sisangkebang.in',
   },
   {
@@ -33,7 +33,7 @@ export const PHASE_META = {
   },
   celestial: {
     label: 'Dígír & Do:nyi–Po:lo',
-    description: 'The lineage descending from Se:dí–Me:lo through Dígír, Ísíkong, and Ko:jin to Do:nyi (Sun) and Po:lo (Moon).',
+    description: 'The lineage descending from Se:dí–Me:lo through Dígír, Írkong, and Ko:jin to Do:nyi (Sun) and Po:lo (Moon).',
   },
   human: {
     label: 'Lineage to Abotani',
@@ -158,12 +158,12 @@ export const MYTHOLOGICAL_NODES = [
     children: ['isikong'],
     summary: 'First figure in the celestial branch descending from Se:dí–Me:lo.',
     description:
-      'Dígír descends from Se:dí–Me:lo along the branch that leads through Ísíkong and Ko:jin to Do:nyi and Po:lo.',
+      'Dígír descends from Se:dí–Me:lo along the branch that leads through Írkong and Ko:jin to Do:nyi and Po:lo.',
   },
   {
     id: 'isikong',
-    label: 'Ísíkong',
-    altNames: ['Isikong', 'Irkong'],
+    label: 'Írkong',
+    altNames: ['Irkong', 'Ísíkong', 'Isikong'],
     phase: 'celestial',
     role: 'Branching Ancestral Link',
     gender: null,
@@ -171,33 +171,33 @@ export const MYTHOLOGICAL_NODES = [
     children: ['kongki', 'koimang', 'kojin'],
     summary: 'Descends from Dígír and branches into Kongki, Koimang, and Ko:jin.',
     description:
-      'Following Dígír in this genealogical account, Ísíkong branches into Kongki, Koimang, and Ko:jin.',
+      'Following Dígír in this genealogical account, Írkong branches into Kongki, Koimang, and Ko:jin.',
   },
   {
     id: 'kongki',
     label: 'Kongki',
     altNames: [],
     phase: 'celestial',
-    role: 'Descendant of Ísíkong',
+    role: 'Descendant of Írkong',
     gender: null,
     parents: ['isikong'],
     children: [],
-    summary: 'Lineage descending from Ísíkong alongside Koimang and Ko:jin.',
+    summary: 'Lineage descending from Írkong alongside Koimang and Ko:jin.',
     description:
-      'Kongki appears as one of the branches descending from Ísíkong in the Dígír lineage.',
+      'Kongki appears as one of the branches descending from Írkong in the Dígír lineage.',
   },
   {
     id: 'koimang',
     label: 'Koimang',
     altNames: ['Komang'],
     phase: 'celestial',
-    role: 'Descendant of Ísíkong',
+    role: 'Descendant of Írkong',
     gender: null,
     parents: ['isikong'],
     children: [],
-    summary: 'Lineage descending from Ísíkong alongside Kongki and Ko:jin.',
+    summary: 'Lineage descending from Írkong alongside Kongki and Ko:jin.',
     description:
-      'Koimang appears alongside Kongki as a branch descending from Ísíkong in the Dígír lineage.',
+      'Koimang appears alongside Kongki as a branch descending from Írkong in the Dígír lineage.',
   },
   {
     id: 'kojin',
@@ -207,10 +207,10 @@ export const MYTHOLOGICAL_NODES = [
     role: 'Precursor to Do:nyi–Po:lo',
     gender: null,
     parents: ['isikong'],
-    children: ['donyi', 'polo'],
-    summary: 'Descends from Ísíkong and precedes Jité/Jiné (Do:nyi) and Lo:né/Mo:né (Po:lo).',
+    children: ['donyi'],
+    summary: 'Descends from Írkong and precedes Jité/Jiné (Do:nyi).',
     description:
-      'In this mythological genealogy, Ko:jin descends from Ísíkong and stands directly above Jité/Jiné (Do:nyi) and Lo:né/Mo:né (Po:lo).',
+      'In this mythological genealogy, Ko:jin descends from Írkong and stands directly above Jité/Jiné (Do:nyi).',
   },
   {
     id: 'donyi',
@@ -235,7 +235,7 @@ export const MYTHOLOGICAL_NODES = [
     phase: 'celestial',
     role: 'Moon · Male',
     gender: 'Male',
-    parents: ['kojin'],
+    parents: [],
     children: [],
     highlight: 'donyi-polo',
     summary: 'Po:lo (Moon, male) — paired with Do:nyi in the dual Do:nyi–Po:lo reverence.',
@@ -333,14 +333,14 @@ export const MYTHOLOGICAL_NODES = [
     gender: null,
     parents: ['pedong'],
     children: ['bini', 'biag'],
-    summary: 'Lineage branching from Pédong alongside Do:ni (Abotani), leading to Bíni and Bíag.',
+    summary: 'Lineage branching from Pédong alongside Do:ni (Abotani), leading to Bírí and Bíag.',
     description:
-      'In this genealogical record, Do:bí branches from Pédong alongside Do:ni (Abotani), continuing into Bíni and Bíag.',
+      'In this genealogical record, Do:bí branches from Pédong alongside Do:ni (Abotani), continuing into Bírí and Bíag.',
   },
   {
     id: 'bini',
-    label: 'Bíni',
-    altNames: ['Bini'],
+    label: 'Bírí',
+    altNames: ['Biri'],
     phase: 'human',
     role: 'Descendant of Do:bí',
     gender: null,
@@ -348,7 +348,7 @@ export const MYTHOLOGICAL_NODES = [
     children: [],
     summary: 'Lineage descending from Do:bí in this oral-traditional genealogy.',
     description:
-      'Bíni appears under Do:bí as one of the two recorded branches descending from Do:bí.',
+      'Bírí appears under Do:bí as one of the two recorded branches descending from Do:bí.',
   },
   {
     id: 'biag',
@@ -359,9 +359,9 @@ export const MYTHOLOGICAL_NODES = [
     gender: null,
     parents: ['dobi'],
     children: [],
-    summary: 'Lineage descending from Do:bí alongside Bíni.',
+    summary: 'Lineage descending from Do:bí alongside Bírí.',
     description:
-      'Bíag appears alongside Bíni as a recorded branch descending from Do:bí.',
+      'Bíag appears alongside Bírí as a recorded branch descending from Do:bí.',
   },
 ]
 

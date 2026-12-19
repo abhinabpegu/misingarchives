@@ -73,7 +73,7 @@ const EDGES = [
     d: 'M 612 80 L 612 120',
   },
 
-  // Middle branch: Dígír -> Ísíkong -> Kongki / Koimang / Ko:jin -> Do:nyi + Po:lo
+  // Middle branch: Dígír -> Írkong -> Kongki / Koimang / Ko:jin -> Do:nyi + Po:lo
   { id: 'e-digir-isikong',   from: 'digir', to: 'isikong',   d: 'M 372 164 L 372 200' },
   { id: 'e-isikong-kongki',  from: 'isikong', to: 'kongki',  d: 'M 358 244 C 358 270, 341 272, 341 296' },
   { id: 'e-isikong-koimang', from: 'isikong', to: 'koimang', d: 'M 396 244 C 396 270, 455 270, 455 296' },
@@ -89,14 +89,8 @@ const EDGES = [
     to: 'donyi',
     d: 'M 372 440 L 372 460 Q 372 470 360 470 L 304 470 Q 291 470 291 482 L 291 494',
   },
-  {
-    id: 'e-kojin-polo',
-    from: 'kojin',
-    to: 'polo',
-    d: 'M 372 440 L 372 460 Q 372 470 384 470 L 435 470 Q 448 470 448 482 L 448 494',
-  },
 
-  // Right branch: Dílíng -> ... -> Pédong -> Do:ni (Abotani) & Do:bí -> Bíni / Bíag
+  // Right branch: Dílíng -> ... -> Pédong -> Do:ni (Abotani) & Do:bí -> Bírí / Bíag
   { id: 'e-diling-litung', from: 'diling', to: 'litung', d: 'M 612 164 L 612 196' },
   { id: 'e-litung-tuye',   from: 'litung', to: 'tuye',   d: 'M 612 240 L 612 272' },
   { id: 'e-tuye-yepe',     from: 'tuye', to: 'yepe',     d: 'M 612 316 L 612 348' },
