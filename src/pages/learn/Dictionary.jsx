@@ -696,7 +696,6 @@ function EntryDetailModal({ entry, onClose, onSelectWord, onReportEntry, fetchSu
 }
 
 export default function Dictionary() {
-  usePageTitle('Mising–English Dictionary')
   const { colors, isDarkMode } = useTheme()
   const { cardBase } = useCardStyle()
   const { isDictionaryEditor } = useAuth()
@@ -734,12 +733,23 @@ export default function Dictionary() {
   } = useDictionary({
     query,
     mode,
+    category,
     section,
     pos,
-    category,
     page,
     pageSize: PAGE_SIZE,
   })
+
+  const trimmedQuery = query.trim()
+  const topDictMatch = trimmedQuery && results.length > 0 ? results[0] : null
+  usePageTitle(
+    trimmedQuery
+      ? `${trimmedQuery}${topDictMatch ? ` (${topDictMatch.word})` : ''} — Mising–English Dictionary`
+      : 'Mising–English Dictionary (7,900+ Words & Meanings)',
+    topDictMatch
+      ? `Meaning of "${topDictMatch.word}" in Mising–English Dictionary: ${topDictMatch.definition}`
+      : 'Search 7,900+ Mising and English dictionary words and meanings with smart Mising orthography and spelling-variant matching.'
+  )
 
   // Sync ?q= query param cleanly
   useEffect(() => {

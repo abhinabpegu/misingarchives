@@ -5,6 +5,7 @@ import { useMimang } from '../../hooks/useMimang'
 import { useTheme } from '../../context/ThemeContext'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import LazyImage from '../../components/LazyImage'
+import MimangModelTree from '../../components/learn/MimangModelTree'
 import { cloudinaryUrl } from '../../utils/cloudinaryUrl'
 
 function toThumbUrl(path) {
@@ -252,7 +253,10 @@ function MimangCard({ mimang, onExpand }) {
 }
 
 export default function MisingMotifs() {
-  usePageTitle('Mising Motifs')
+  usePageTitle(
+    'Mising Motifs (Gamig) — Mising Attire & Handloom',
+    'Explore traditional Mising attire, Mising handloom, and weaving patterns (Gamig / Mimang) used in E:ge, Mibu Galuk, Rí:bí Gaseng, and traditional Mising textiles.'
+  )
   const { mimang: mimangData } = useMimang()
   const { isDarkMode, colors } = useTheme()
   const [lightbox, setLightbox] = useState(null)
@@ -296,14 +300,16 @@ export default function MisingMotifs() {
       <section style={{ ...sectionWrap, padding: '48px clamp(20px, 5vw, 40px) 0' }}>
         <span style={eyebrow}>Learn</span>
         <h1 style={{ fontSize: '34px', fontWeight: '700', margin: '10px 0 10px', color: colors.text }}>
-          Mising Motifs
+          Mising Motifs (Gamig)
         </h1>
-        <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: '1.7', maxWidth: '640px' }}>
-          A mimang is a model, or data copy, of a Mising weaving pattern — a detailed
-          arrangement of lines, shapes, and colours. The base unit, known as a{' '}
-          <em>gai-gamig</em>, is expressed in graphic detail and follows a system
-          called <em>alam</em>. Browse the collection below.
+        <p style={{ fontSize: '14px', color: colors.textSecondary, lineHeight: '1.7', maxWidth: '680px' }}>
+          A <em>mimang</em> is a model of a traditional Mising handloom weaving pattern — a detailed
+          arrangement of lines, shapes, and colours woven into Mising attire (such as <em>E:ge</em>,{' '}
+          <em>Mibu Galuk</em>, and <em>Rí:bí Gaseng</em>). The base unit, known as a{' '}
+          <em>gai-gamig</em>, follows a system of graphs called <em>alam</em>.
         </p>
+
+        <MimangModelTree />
       </section>
 
       {/* Controls */}

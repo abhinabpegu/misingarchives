@@ -27,7 +27,10 @@ const LANDMARKS = [
 ]
 
 export default function Genealogy() {
-  usePageTitle('Mythological Genealogy — Kéyum to Abotani')
+  usePageTitle(
+    'Mising Genealogy & Ancestry — Kéyum to Do:ni (Abotani)',
+    'Interactive Mising genealogy and ancestry tree from Kéyum through Se:dí–Me:lo, Pédong Na:né, and Do:ni (Abotani), plus Mising clan lineages (Opín Amin).'
+  )
   const { colors, isDarkMode } = useTheme()
   const { cardBase } = useCardStyle()
   const [selectedId, setSelectedId] = useState('keyum')

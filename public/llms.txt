@@ -31,14 +31,15 @@ https://www.misingarchives.co.in/articles — full collection, filterable by cat
 - [The Mising Tribe: Between Assimilation and Preservation](https://www.misingarchives.co.in/article/The-Mising-Tribe-Between-Assimilation-and-Preservation): The Mising tribe, one of the prominent indigenous groups of Northeast India and part of the broader Tani cultural family, possesses a rich cultural heritage shaped by language, traditions, and close ties to nature.
 
 ## Genealogy, Language & Culture
-- [Mising Genealogy](https://www.misingarchives.co.in/genealogy): interactive mythological genealogy from Kéyum through Se:dí–Me:lo and Pédong Na:né to Do:ni (Abotani) — an Odong Kisulai project of Takam Mising Sí:sang Kébang.
+- [Mising Genealogy & Ancestry](https://www.misingarchives.co.in/genealogy): interactive mythological genealogy from Kéyum through Se:dí–Me:lo and Pédong Na:né to Do:ni (Abotani) — an Odong Kisulai project of Takam Mising Sí:sang Kébang.
 - [Kumbang Opín Genealogy](https://www.misingarchives.co.in/genealogy/kumbang): interactive Kumbang clan lineage from Do:ni (Abotani) to Loki and Lolíng (source: Kumbang Ope: Kébang).
-- [Mising Opín Amin — Clan Directory](https://www.misingarchives.co.in/genealogy/clans): standard spellings, common spellings used in writing, IPA, pronunciation audio, and lineage links for Mising clans.
+- [Mising Opín Amin — Clan Directory](https://www.misingarchives.co.in/genealogy/clans): standard spellings, common spellings used in writing, IPA, pronunciation audio, and lineage links for all Mising clans.
 - [Mising–English Dictionary](https://www.misingarchives.co.in/learn/dictionary): searchable Mising and English dictionary with 7,900+ entries and smart Mising orthography matching.
-- [Mising Motifs (Mimang)](https://www.misingarchives.co.in/learn/mising-motifs): traditional Mising weaving patterns (gamig) and woven cloth examples.
+- [Mising Motifs (Gamig) — Attire & Handloom](https://www.misingarchives.co.in/learn/mising-motifs): traditional Mising weaving patterns (gamig / mimang), Mising handloom, and traditional attire examples.
+- [Mising Handloom & Artisan Shop](https://www.misingarchives.co.in/shop): authentic handmade Mising attire, handloom textiles, ornaments, and crafts directly from Mising artisans.
 
 ## About & Policies
-- [About Mising Archives](https://www.misingarchives.co.in/article/About-Mising-Archives)
+- [About Mising Archives](https://www.misingarchives.co.in/about)
 - [Donations & transparency](https://www.misingarchives.co.in/donations)
 - [Contact](https://www.misingarchives.co.in/contact)
 - [Copyright Policy](https://www.misingarchives.co.in/copyright-policy)

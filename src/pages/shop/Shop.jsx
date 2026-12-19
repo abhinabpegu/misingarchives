@@ -6,7 +6,10 @@ import { usePageTitle } from '../../hooks/usePageTitle'
 import ProductCard from '../../components/shop/ProductCard'
 
 export default function Shop() {
-  usePageTitle('Shop')
+  usePageTitle(
+    'Mising Handloom & Artisan Shop — Traditional Attire & Crafts',
+    'Discover handmade Mising attire, Mising handloom textiles, ornaments, and traditional crafts ordered directly from Mising artisans.'
+  )
   const { isDarkMode, colors } = useTheme()
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])

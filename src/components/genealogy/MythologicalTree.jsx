@@ -414,7 +414,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
             <span style={{
               position: 'absolute',
               left: isMobile ? '16px' : '294px',
-              top: isMobile ? '234px' : '94px',
+              top: isMobile ? '218px' : '82px',
               fontSize: '10px',
               fontWeight: '700',
               textTransform: 'uppercase',

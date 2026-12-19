@@ -118,7 +118,7 @@ function Layout() {
               <Route path="/shop/artisan/:slug" element={<ShopArtisan />} />
               <Route path="/shop/product/:id" element={<ShopProduct />} />
 
-              {/* Admin (new Supabase-based). /admin is still the old Sveltia CMS. */}
+              {/* Admin (Supabase-based) */}
               <Route path="/manage/login" element={<AdminLogin />} />
               <Route path="/manage" element={<RequireStaff><AdminHome /></RequireStaff>} />
               <Route path="/manage/mimang" element={<RequireStaff><MimangAdmin /></RequireStaff>} />

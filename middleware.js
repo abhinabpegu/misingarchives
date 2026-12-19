@@ -1,9 +1,17 @@
 import { articlesData } from './src/data/articles.js'
 import { booksData } from './src/data/books.js'
+import { clansData } from './src/data/learn/clans.js'
+import {
+  GENEALOGY_SOURCE,
+  MYTHOLOGICAL_NODES,
+  getClanGenealogy,
+  getClanSlug,
+} from './src/data/genealogy.js'
 
 export const config = {
   matcher: [
     '/',
+    '/about',
     '/digital-book-library',
     '/articles',
     '/article/:slug',
@@ -13,28 +21,28 @@ export const config = {
     '/privacy-policy',
     '/terms-of-use',
     '/copyright-policy',
-    '/learn/clans',
+    '/learn/mising-motifs',
+    '/learn/mising-terms',
     '/learn/dictionary',
+    '/genealogy',
+    '/genealogy/clans',
+    '/genealogy/:clan',
+    '/shop',
+    '/shop/artisan/:slug',
+    '/shop/product/:id',
   ],
 }
 
 const SITE_NAME = 'Mising Archives'
 const SITE_URL = 'https://www.misingarchives.co.in'
 const DEFAULT_DESCRIPTION =
-  'Mising Archives is an independent, community-led initiative to preserve and share knowledge about the Mising Tribe.'
+  'Mising Archives is an independent, community-led initiative to preserve and share knowledge about the Mising Tribe — dictionary, genealogy & clans, Gamig handloom motifs, books, and writings.'
 
-// Crawlers that either don't execute JavaScript, or shouldn't have to spend
-// render budget doing so, get full content + JSON-LD injected directly into
-// the HTML below. Everyone else gets the meta-tag swap only, same as
-// before — real users never see the injected markup, since main.jsx uses
-// createRoot().render() (not hydrateRoot()), which wipes #root and renders
-// fresh on load either way.
 const BOT_UA_REGEX = new RegExp(
   [
     'googlebot', 'bingbot', 'duckduckbot', 'baiduspider', 'yandexbot',
     'facebookexternalhit', 'twitterbot', 'linkedinbot', 'slackbot', 'whatsapp',
     'telegrambot', 'discordbot', 'applebot',
-    // AI / LLM crawlers
     'gptbot', 'chatgpt-user', 'oai-searchbot', 'google-extended', 'ccbot',
     'claudebot', 'claude-web', 'anthropic-ai', 'perplexitybot', 'perplexity-user',
     'bytespider', 'diffbot', 'cohere-ai', 'youbot', 'amazonbot',
@@ -45,18 +53,57 @@ const BOT_UA_REGEX = new RegExp(
 )
 
 function escapeHtml(str = '') {
-  return str
+  return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
 }
 
-// ---------------------------------------------------------------------
-// Per-page meta (title/description/og:image) — same as before, applies to
-// every matched request regardless of bot or not.
-// ---------------------------------------------------------------------
-function getMeta(url) {
+function truncate(str = '', max = 160) {
+  const s = String(str).trim()
+  return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s
+}
+
+function normalizeDictQuery(str = '') {
+  return String(str)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[:;.\-'"()]/g, '')
+    .trim()
+}
+
+async function lookupDictionaryMatches(requestUrl, query, limit = 10) {
+  const qNorm = normalizeDictQuery(query)
+  if (!qNorm) return []
+  try {
+    const res = await fetch(new URL('/dictionary.json', requestUrl))
+    if (!res.ok) return []
+    const data = await res.json()
+    const entries = Array.isArray(data?.entries) ? data.entries : []
+
+    const exact = []
+    const prefix = []
+    const substring = []
+    const defMatch = []
+
+    for (const entry of entries) {
+      const wNorm = normalizeDictQuery(entry.word)
+      const dNorm = normalizeDictQuery(entry.definition)
+      if (wNorm === qNorm) exact.push(entry)
+      else if (wNorm.startsWith(qNorm)) prefix.push(entry)
+      else if (wNorm.includes(qNorm)) substring.push(entry)
+      else if (dNorm.includes(qNorm)) defMatch.push(entry)
+    }
+
+    return [...exact, ...prefix, ...substring, ...defMatch].slice(0, limit)
+  } catch {
+    return []
+  }
+}
+
+function getMeta(url, dictMatches = []) {
   const { pathname, searchParams, origin } = url
   const abs = (path) => new URL(path, origin).toString()
 
@@ -87,7 +134,7 @@ function getMeta(url) {
   if (pathname === '/digital-book-library') {
     return {
       title: `Digital Book Library — ${SITE_NAME}`,
-      description: 'Browse the Mising Archives digital book collection.',
+      description: 'Browse free digitised books on Mising language, history, culture, and folklore.',
       image: null,
     }
   }
@@ -95,7 +142,15 @@ function getMeta(url) {
   if (pathname === '/articles') {
     return {
       title: `Community Writings — ${SITE_NAME}`,
-      description: 'Community writings on Mising language, culture, history, and poetry.',
+      description: 'Community writings, research, essays, and poetry on Mising language, culture, and history.',
+      image: null,
+    }
+  }
+
+  if (pathname === '/about') {
+    return {
+      title: `About — ${SITE_NAME}`,
+      description: 'About Mising Archives — an independent, community-led digital archive preserving Mising history, language, culture, and craft.',
       image: null,
     }
   }
@@ -117,19 +172,11 @@ function getMeta(url) {
   }
 
   if (pathname === '/privacy-policy') {
-    return {
-      title: `Privacy Policy — ${SITE_NAME}`,
-      description: DEFAULT_DESCRIPTION,
-      image: null,
-    }
+    return { title: `Privacy Policy — ${SITE_NAME}`, description: DEFAULT_DESCRIPTION, image: null }
   }
 
   if (pathname === '/terms-of-use') {
-    return {
-      title: `Terms of Use — ${SITE_NAME}`,
-      description: DEFAULT_DESCRIPTION,
-      image: null,
-    }
+    return { title: `Terms of Use — ${SITE_NAME}`, description: DEFAULT_DESCRIPTION, image: null }
   }
 
   if (pathname === '/copyright-policy') {
@@ -140,26 +187,80 @@ function getMeta(url) {
     }
   }
 
-  if (pathname === '/learn/clans') {
+  if (pathname === '/learn/mising-motifs') {
     return {
-      title: `Mising Opín Amin (Clans) — ${SITE_NAME}`,
-      description: 'Standard Mising clan spellings alongside their common legal respellings, pronunciation, and IPA.',
+      title: `Mising Motifs (Gamig) — Mising Attire & Handloom Weaving Patterns — ${SITE_NAME}`,
+      description: 'Explore traditional Mising attire, Mising handloom, and weaving patterns (Gamig / Mimang) used in E:ge, Mibu Galuk, Rí:bí Gaseng, and traditional Mising textiles.',
       image: null,
     }
   }
 
-  if (pathname === '/learn/mising-motifs') {
+  if (pathname === '/learn/mising-terms') {
     return {
-      title: `Mising Motifs (Weaving Patterns) — ${SITE_NAME}`,
-      description: 'A library of Mising weaving patterns (Gamig) — arrangements of lines, shapes, and colours used in traditional Mising textiles.',
+      title: `Mising Terms — Everyday Mising Vocabulary — ${SITE_NAME}`,
+      description: 'Common everyday words and phrases in Mising with their English meanings.',
       image: null,
     }
   }
 
   if (pathname === '/learn/dictionary') {
+    const q = (searchParams.get('q') || '').trim()
+    if (q && dictMatches.length > 0) {
+      const top = dictMatches[0]
+      return {
+        title: `${q} (${top.word}) — Mising–English Dictionary — ${SITE_NAME}`,
+        description: truncate(`Meaning of "${top.word}" in Mising–English Dictionary: ${top.definition}`),
+        image: null,
+      }
+    }
+    if (q) {
+      return {
+        title: `${q} — Mising–English Dictionary — ${SITE_NAME}`,
+        description: `Search results for "${q}" in the Mising–English Dictionary (7,900+ entries).`,
+        image: null,
+      }
+    }
     return {
-      title: `Mising–English Dictionary — ${SITE_NAME}`,
-      description: 'Search 7,900+ Mising and English dictionary entries with smart Mising orthography and keyboard-variant matching.',
+      title: `Mising–English Dictionary (7,900+ Words & Meanings) — ${SITE_NAME}`,
+      description: 'Search 7,900+ Mising and English dictionary words and meanings with smart Mising orthography and spelling-variant matching.',
+      image: null,
+    }
+  }
+
+  if (pathname === '/genealogy') {
+    return {
+      title: `Mising Genealogy & Ancestry — Kéyum to Do:ni (Abotani) — ${SITE_NAME}`,
+      description: 'Interactive Mising genealogy and ancestry tree from Kéyum through Se:dí–Me:lo, Pédong Na:né, and Do:ni (Abotani), plus Mising clan lineages (Opín Amin).',
+      image: null,
+    }
+  }
+
+  if (pathname === '/genealogy/clans') {
+    return {
+      title: `Mising Clans (Opín Amin) — Genealogy, Spellings & Audio — ${SITE_NAME}`,
+      description: `Directory of all ${clansData.length} Mising clans (Opín Amin) with standard Mising spellings, common spellings, IPA, pronunciation audio, and clan genealogy trees.`,
+      image: null,
+    }
+  }
+
+  if (pathname.startsWith('/genealogy/')) {
+    const rawSlug = decodeURIComponent(pathname.slice('/genealogy/'.length))
+    const { clan, documented, entry } = getClanGenealogy(rawSlug)
+    if (clan) {
+      return {
+        title: `${clan.misingName} (${clan.legalSpelling.split(',')[0].trim()}) Clan Genealogy & Ancestry — ${SITE_NAME}`,
+        description: documented && entry?.summary
+          ? truncate(entry.summary)
+          : `${clan.misingName} Opín (${clan.legalSpelling}) — Mising clan genealogy, ancestry from Do:ni (Abotani), IPA ${clan.ipa}, and pronunciation.`,
+        image: null,
+      }
+    }
+  }
+
+  if (pathname === '/shop' || pathname.startsWith('/shop/')) {
+    return {
+      title: `Mising Handloom & Artisan Shop — Traditional Attire & Crafts — ${SITE_NAME}`,
+      description: 'Discover handmade Mising attire, Mising handloom textiles, ornaments, and traditional crafts ordered directly from Mising artisans.',
       image: null,
     }
   }
@@ -171,11 +272,8 @@ function getMeta(url) {
   }
 }
 
-// ---------------------------------------------------------------------
-// Full readable content + JSON-LD — bots only.
-// ---------------------------------------------------------------------
-function getBotContent(url) {
-  const { pathname, origin } = url
+function getBotContent(url, dictMatches = []) {
+  const { pathname, searchParams, origin } = url
   const abs = (path) => new URL(path, origin).toString()
 
   if (pathname.startsWith('/article/')) {
@@ -208,7 +306,7 @@ function getBotContent(url) {
           <p>By ${escapeHtml(article.author)} · ${escapeHtml(article.date)}</p>
           ${article.content}
           ${article.sourceUrl ? `<p>${escapeHtml(article.sourceLabel || 'Source')}: <a href="${escapeHtml(article.sourceUrl)}">${escapeHtml(article.sourceUrl)}</a></p>` : ''}
-          <p>Published by <a href="${SITE_URL}">Mising Archives</a>, a community-led archive of Mising language, history, and culture. Licensed CC BY-SA 4.0 unless noted otherwise.</p>
+          <p>Published by <a href="${SITE_URL}">Mising Archives</a>. Licensed CC BY-SA 4.0 unless noted otherwise.</p>
         </article>
       `
       return { html, jsonLd }
@@ -240,7 +338,6 @@ function getBotContent(url) {
           <p>Tags: ${book.tags.map(escapeHtml).join(', ')}</p>
           <p>Archived by: ${escapeHtml(book.archivedBy)}</p>
           <p><a href="${escapeHtml(book.driveLink)}">Download this book</a></p>
-          <p>Freely available from <a href="${SITE_URL}">Mising Archives</a>, a community-led digital library of Mising books, articles, and language resources.</p>
         </article>
       `
       return { html, jsonLd }
@@ -288,6 +385,188 @@ function getBotContent(url) {
     return { html, jsonLd }
   }
 
+  if (pathname === '/learn/dictionary') {
+    const q = (searchParams.get('q') || '').trim()
+    const jsonLd = q && dictMatches.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'DefinedTermSet',
+          name: `${q} — Mising–English Dictionary`,
+          url: url.toString(),
+          hasDefinedTerm: dictMatches.map((m) => ({
+            '@type': 'DefinedTerm',
+            name: m.word,
+            description: m.definition,
+          })),
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@type': 'DefinedTermSet',
+          name: 'Mising–English Dictionary',
+          description: 'Searchable Mising and English dictionary with 7,900+ entries.',
+          url: `${SITE_URL}/learn/dictionary`,
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: `${SITE_URL}/learn/dictionary?q={search_term_string}`,
+            'query-input': 'required name=search_term_string',
+          },
+        }
+    const html = q && dictMatches.length > 0
+      ? `
+        <div>
+          <h1>${escapeHtml(q)} — Mising–English Dictionary</h1>
+          <dl>
+            ${dictMatches.map((m) => `<dt><strong>${escapeHtml(m.word)}</strong></dt><dd>${escapeHtml(m.definition)}</dd>`).join('')}
+          </dl>
+          <p><a href="/learn/dictionary">Search the full Mising–English Dictionary</a></p>
+        </div>
+      `
+      : `
+        <div>
+          <h1>Mising–English Dictionary</h1>
+          <p>Search 7,900+ Mising and English dictionary entries with smart Mising orthography and spelling-variant matching.</p>
+        </div>
+      `
+    return { html, jsonLd }
+  }
+
+  if (pathname === '/learn/mising-motifs') {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Mising Motifs (Gamig) — Mising Attire & Handloom Weaving Patterns',
+      description: 'Traditional Mising attire, handloom weaving patterns (Gamig / Mimang), and woven textiles.',
+      url: `${SITE_URL}/learn/mising-motifs`,
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+    }
+    const html = `
+      <div>
+        <h1>Mising Motifs (Gamig) — Traditional Mising Attire &amp; Handloom</h1>
+        <p>Explore traditional Mising weaving patterns (Gamig / Mimang), Mising handloom motifs, and traditional Mising attire such as Mibu Galuk, E:ge, Rí:bí Gaseng, and woven textiles.</p>
+        <p><a href="/shop">Browse handmade Mising attire &amp; handloom in the Artisan Shop</a></p>
+      </div>
+    `
+    return { html, jsonLd }
+  }
+
+  if (pathname === '/learn/mising-terms') {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'DefinedTermSet',
+      name: 'Mising Terms — Everyday Mising Vocabulary',
+      url: `${SITE_URL}/learn/mising-terms`,
+    }
+    const html = `
+      <div>
+        <h1>Mising Terms</h1>
+        <p>Common everyday words and phrases in Mising with their English meanings.</p>
+      </div>
+    `
+    return { html, jsonLd }
+  }
+
+  if (pathname === '/genealogy') {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Mising Genealogy & Ancestry — Kéyum to Do:ni (Abotani)',
+      description: 'Interactive Mising genealogy and ancestry from Kéyum through Se:dí–Me:lo and Pédong Na:né to Do:ni (Abotani), plus Mising clan lineages.',
+      url: `${SITE_URL}/genealogy`,
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+    }
+    const html = `
+      <div>
+        <h1>Mising Genealogy &amp; Ancestry — Kéyum to Do:ni (Abotani)</h1>
+        <p>${escapeHtml(GENEALOGY_SOURCE.summary)}</p>
+        <ul>
+          ${MYTHOLOGICAL_NODES.map((n) => `<li><strong>${escapeHtml(n.label)}</strong>${n.bracketLabel ? ` ${escapeHtml(n.bracketLabel)}` : ''}: ${escapeHtml(n.summary)}</li>`).join('')}
+        </ul>
+        <p><a href="/genealogy/kumbang">Explore Kumbang Opín Genealogy</a> · <a href="/genealogy/clans">Browse all ${clansData.length} Mising Clans (Opín Amin)</a></p>
+      </div>
+    `
+    return { html, jsonLd }
+  }
+
+  if (pathname === '/genealogy/clans') {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Mising Clans (Opín Amin) — Genealogy, Spellings & Pronunciation',
+      url: `${SITE_URL}/genealogy/clans`,
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+    }
+    const html = `
+      <div>
+        <h1>Mising Opín Amin (Clans)</h1>
+        <p>Browse all ${clansData.length} Mising clan names with standard spellings, common spellings, IPA, audio pronunciation, and individual clan genealogy pages.</p>
+        <ul>
+          ${clansData.map((c) => `<li><a href="/genealogy/${escapeHtml(getClanSlug(c))}">${escapeHtml(c.misingName)} (${escapeHtml(c.legalSpelling)})</a> — ${escapeHtml(c.ipa)}</li>`).join('')}
+        </ul>
+      </div>
+    `
+    return { html, jsonLd }
+  }
+
+  if (pathname.startsWith('/genealogy/')) {
+    const rawSlug = decodeURIComponent(pathname.slice('/genealogy/'.length))
+    const { clan, slug, documented, entry } = getClanGenealogy(rawSlug)
+    if (clan) {
+      const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: `${clan.misingName} Opín Genealogy`,
+        url: `${SITE_URL}/genealogy/${slug}`,
+        isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+      }
+      const html = `
+        <div>
+          <p><a href="/genealogy">← Mythological Genealogy</a> · <a href="/genealogy/clans">All ${clansData.length} Clans</a></p>
+          <h1>${escapeHtml(clan.misingName)} Opín (${escapeHtml(clan.legalSpelling)})</h1>
+          <p>IPA: ${escapeHtml(clan.ipa)}</p>
+          <p>Lineage: Kéyum → Se:dí–Me:lo → Pédong → Do:ni (Abotani) → ${escapeHtml(clan.misingName)}</p>
+          ${documented && entry?.summary ? `<p>${escapeHtml(entry.summary)}</p>` : ''}
+        </div>
+      `
+      return { html, jsonLd }
+    }
+  }
+
+  if (pathname === '/shop' || pathname.startsWith('/shop/')) {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Mising Handloom & Artisan Shop',
+      description: 'Handmade Mising attire, handloom textiles, ornaments, and crafts directly from Mising artisans.',
+      url: `${SITE_URL}/shop`,
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+    }
+    const html = `
+      <div>
+        <h1>Mising Handloom &amp; Artisan Shop</h1>
+        <p>Handmade Mising attire, Mising handloom textiles, ornaments, food, and crafts directly from Mising artisans.</p>
+        <p><a href="/learn/mising-motifs">Explore Mising Motifs (Gamig)</a></p>
+      </div>
+    `
+    return { html, jsonLd }
+  }
+
+  if (pathname === '/about') {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'About Mising Archives',
+      url: `${SITE_URL}/about`,
+      isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+    }
+    const html = `
+      <div>
+        <h1>About Mising Archives</h1>
+        <p>Mising Archives is an independent, community-led initiative to preserve and share knowledge about the Mising people — their history, language, culture, and craft.</p>
+      </div>
+    `
+    return { html, jsonLd }
+  }
+
   if (pathname === '/') {
     const jsonLd = {
       '@context': 'https://schema.org',
@@ -296,39 +575,44 @@ function getBotContent(url) {
       url: SITE_URL,
       description: DEFAULT_DESCRIPTION,
       publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE_URL}/learn/dictionary?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
     }
     const html = `
       <div>
         <h1>Mising Archives</h1>
         <p>${DEFAULT_DESCRIPTION}</p>
         <ul>
+          <li><a href="/learn/dictionary">Mising–English Dictionary</a> — searchable Mising and English dictionary (7,900+ words)</li>
+          <li><a href="/learn/mising-motifs">Mising Motifs (Gamig)</a> — traditional Mising attire, handloom &amp; weaving patterns</li>
+          <li><a href="/genealogy">Mising Genealogy &amp; Ancestry</a> — Kéyum to Do:ni (Abotani) &amp; <a href="/genealogy/clans">all ${clansData.length} Mising clans</a></li>
+          <li><a href="/shop">Mising Handloom &amp; Artisan Shop</a> — handmade Mising attire and crafts</li>
           <li><a href="/digital-book-library">Digital Book Library</a> — ${booksData.length} free books</li>
           <li><a href="/articles">Community Writings</a> — original articles, essays, and poetry</li>
-          <li><a href="/learn/dictionary">Mising–English Dictionary</a> — searchable Mising and English dictionary</li>
-          <li><a href="/learn/clans">Mising Opín Amin (Clans)</a> — clan names, spellings, and pronunciation</li>
-          <li><a href="/donations">Donations</a> — funding transparency</li>
         </ul>
       </div>
     `
     return { html, jsonLd }
   }
-  if (pathname === '/learn/mising-terms') {
-  return {
-    title: `Mising Terms — ${SITE_NAME}`,
-    description: 'Common everyday words in Mising with their English meanings.',
-    image: null,
-  }
-}
 
   return null
 }
 
 export default async function middleware(request) {
   const url = new URL(request.url)
-  const { title, description, image } = getMeta(url)
-  const pageUrl = url.toString()
   const userAgent = request.headers.get('user-agent') || ''
   const isBot = BOT_UA_REGEX.test(userAgent)
+
+  const q = url.pathname === '/learn/dictionary' ? (url.searchParams.get('q') || '').trim() : ''
+  const dictMatches = q ? await lookupDictionaryMatches(request.url, q, 10) : []
+
+  const { title, description, image } = getMeta(url, dictMatches)
+  const canonicalUrl = q
+    ? `${url.origin}${url.pathname}?q=${encodeURIComponent(q)}`
+    : `${url.origin}${url.pathname}`
 
   const res = await fetch(new URL('/index.html', request.url))
   let html = await res.text()
@@ -338,23 +622,19 @@ export default async function middleware(request) {
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escapeHtml(description)}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escapeHtml(title)}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escapeHtml(description)}$2`)
-    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${pageUrl}$2`)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${escapeHtml(canonicalUrl)}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escapeHtml(title)}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escapeHtml(description)}$2`)
-    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${pageUrl}$2`)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${escapeHtml(canonicalUrl)}$2`)
 
   if (image) {
     html = html
       .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${image}$2`)
       .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${image}$2`)
-  } else {
-    html = html
-      .replace(/\s*<meta property="og:image" content="[^"]*">\n?/, '')
-      .replace(/\s*<meta name="twitter:image" content="[^"]*">\n?/, '')
   }
 
   if (isBot) {
-    const botContent = getBotContent(url)
+    const botContent = getBotContent(url, dictMatches)
     if (botContent) {
       const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(botContent.jsonLd)}</script>`
       html = html

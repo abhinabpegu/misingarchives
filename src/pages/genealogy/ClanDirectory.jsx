@@ -10,7 +10,10 @@ import GenealogySidebar from '../../components/genealogy/GenealogySidebar'
 import { usePageTitle } from '../../hooks/usePageTitle'
 
 export default function ClanDirectory() {
-  usePageTitle('Mising Opín Amin — Clans & Genealogy')
+  usePageTitle(
+    'Mising Clans (Opín Amin) — Genealogy, Spellings & Audio',
+    'Directory of Mising clans (Opín Amin) with standard Mising spellings, common spellings, IPA, pronunciation audio, and clan genealogy trees.'
+  )
   const { colors, isDarkMode } = useTheme()
   const { cardBase } = useCardStyle()
   const [sortDir, setSortDir] = useState('asc')

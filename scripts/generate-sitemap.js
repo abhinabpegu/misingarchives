@@ -1,11 +1,14 @@
 import { writeFileSync } from 'fs'
 import { articlesData } from '../src/data/articles.js'
 import { booksData } from '../src/data/books.js'
+import { clansData } from '../src/data/learn/clans.js'
+import { getClanSlug } from '../src/data/genealogy.js'
 
 const SITE_URL = 'https://www.misingarchives.co.in'
 
 const staticRoutes = [
   '/',
+  '/about',
   '/digital-book-library',
   '/articles',
   '/shop',
@@ -19,10 +22,12 @@ const staticRoutes = [
   '/learn/dictionary',
   '/genealogy',
   '/genealogy/clans',
-  '/genealogy/kumbang',
 ]
 const urls = [
   ...staticRoutes.map((path) => ({ loc: `${SITE_URL}${path}` })),
+  ...clansData.map((clan) => ({
+    loc: `${SITE_URL}/genealogy/${getClanSlug(clan)}`,
+  })),
   ...articlesData.map((article) => ({
     loc: `${SITE_URL}/article/${article.slug}`,
     lastmod: article.date,

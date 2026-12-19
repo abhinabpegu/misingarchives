@@ -19,8 +19,13 @@ export default function ClanGenealogy() {
 
   usePageTitle(
     clan
-      ? `${clan.misingName} (${clan.legalSpelling.split(',')[0].trim()}) Genealogy`
-      : 'Clan Genealogy'
+      ? `${clan.misingName} (${clan.legalSpelling.split(',')[0].trim()}) Clan Genealogy & Ancestry`
+      : 'Clan Genealogy',
+    clan
+      ? documented && entry?.summary
+        ? entry.summary
+        : `${clan.misingName} Opín (${clan.legalSpelling}) — Mising clan genealogy, ancestry from Do:ni (Abotani), IPA ${clan.ipa}, and pronunciation.`
+      : undefined
   )
 
   const eyebrow = {
