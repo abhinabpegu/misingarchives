@@ -12,10 +12,10 @@ import {
 } from '../../data/genealogy'
 
 const DESKTOP_CANVAS_W = 1044
-const DESKTOP_CANVAS_H = 648
+const DESKTOP_CANVAS_H = 688
 
 const MOBILE_CANVAS_W = 480
-const MOBILE_CANVAS_H = 736
+const MOBILE_CANVAS_H = 780
 
 const DESKTOP_LAYOUT = {
   keyum:       { x: 32,  y: 38,  w: 136, h: 42 },
@@ -47,6 +47,7 @@ const DESKTOP_LAYOUT = {
   dobi:        { x: 882, y: 437, w: 106, h: 42 },
   bini:        { x: 850, y: 540, w: 76,  h: 42 },
   biag:        { x: 942, y: 540, w: 76,  h: 42 },
+  'several-descendant': { x: 858, y: 614, w: 160, h: 48 },
 }
 
 const MOBILE_LAYOUT = {
@@ -79,6 +80,7 @@ const MOBILE_LAYOUT = {
   doni:         { x: 147, y: 632, w: 148, h: 56 },
   bini:        { x: 306, y: 638, w: 60,  h: 40 },
   biag:        { x: 376, y: 638, w: 60,  h: 40 },
+  'several-descendant': { x: 312, y: 706, w: 152, h: 52 },
 }
 
 const DESKTOP_EDGES = [
@@ -136,6 +138,12 @@ const DESKTOP_EDGES = [
   { id: 'e-yepe-pedong',         from: 'yepe', to: 'pedong',         d: 'M 760 392 L 760 430' },
   { id: 'e-pedong-supernatural', from: 'pedong', to: 'supernatural', d: 'M 760 484 L 760 502 Q 760 510 752 510 L 610 510 Q 602 510 602 518 L 602 532' },
   { id: 'e-pedong-doni',         from: 'pedong', to: 'doni',         d: 'M 760 484 L 760 532' },
+  {
+    id: 'e-pedong-several-descendant',
+    from: 'pedong',
+    to: 'several-descendant',
+    d: 'M 760 484 L 760 510 L 833 510 Q 841 510 841 518 L 841 630 Q 841 638 849 638 L 856 638',
+  },
   { id: 'e-pedong-dobi',   from: 'pedong', to: 'dobi',   d: 'M 828 458 L 880 458' },
   { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 935 479 L 935 500 Q 935 508 927 508 L 896 508 Q 888 508 888 516 L 888 538' },
   { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 935 479 L 935 500 Q 935 508 943 508 L 972 508 Q 980 508 980 516 L 980 538' },
@@ -171,6 +179,12 @@ const MOBILE_EDGES = [
   { id: 'e-yepe-pedong',         from: 'yepe', to: 'pedong',         d: 'M 366 494 L 366 510 Q 366 518 358 518 L 229 518 Q 221 518 221 526 L 221 542' },
   { id: 'e-pedong-supernatural', from: 'pedong', to: 'supernatural', d: 'M 221 594 L 221 606 Q 221 612 215 612 L 81 612 Q 75 612 75 618 L 75 630' },
   { id: 'e-pedong-doni',         from: 'pedong', to: 'doni',         d: 'M 221 594 L 221 630' },
+  {
+    id: 'e-pedong-several-descendant',
+    from: 'pedong',
+    to: 'several-descendant',
+    d: 'M 221 594 L 221 612 L 294 612 Q 300 612 300 618 L 300 726 Q 300 732 306 732 L 310 732',
+  },
   { id: 'e-pedong-dobi',   from: 'pedong', to: 'dobi',   d: 'M 288 569 L 318 569' },
   { id: 'e-dobi-bini',     from: 'dobi', to: 'bini',     d: 'M 371 589 L 371 606 Q 371 612 365 612 L 342 612 Q 336 612 336 618 L 336 636' },
   { id: 'e-dobi-biag',     from: 'dobi', to: 'biag',     d: 'M 371 589 L 371 606 Q 371 612 377 612 L 400 612 Q 406 612 406 618 L 406 636' },
@@ -579,7 +593,7 @@ export default function MythologicalTree({ selectedId, onSelect }) {
                       : (isMobile ? '12.5px' : '13px'),
                     fontWeight: '700',
                     lineHeight: '1.2',
-                    whiteSpace: 'nowrap',
+                    whiteSpace: node.id === 'several-descendant' ? 'normal' : 'nowrap',
                   }}>
                     {node.label}
                   </span>

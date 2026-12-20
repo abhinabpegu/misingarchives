@@ -318,7 +318,7 @@ export const MYTHOLOGICAL_NODES = [
     role: 'Rain Goddess · Female',
     gender: 'Female',
     parents: ['yepe'],
-    children: ['doni', 'dobi', 'supernatural'],
+    children: ['doni', 'dobi', 'supernatural', 'several-descendant'],
     highlight: 'pedong',
     summary: 'Great-great-granddaughter of Se:dí–Me:lo; Pédong Na:né (Mother Rain / Rain Goddess) wedded Yi:dum Boté.',
     description:
@@ -391,6 +391,18 @@ export const MYTHOLOGICAL_NODES = [
     summary: 'Several other descendants (supernatural entities) born of Pédong Na:né and Yi:dum Boté.',
     description:
       'According to Mising Agom Kébang (Yelam), after being wedded to Yi:dum Boté, Pédong Na:né created everything on earth — including Do:ni (Abotani), the Do:bí lineage, and several other descendants comprising supernatural entities.',
+  },
+  {
+    id: 'several-descendant',
+    label: 'Several Descendant',
+    altNames: ['Several Descendants'],
+    phase: 'human',
+    role: 'Descendants of Pédong Na:né',
+    gender: null,
+    parents: ['pedong'],
+    children: [],
+    summary: 'Pedong Na:né, who is called great mother, had many offsprings',
+    description: 'Pedong Na:né, who is called great mother, had many offsprings',
   },
 ]
 

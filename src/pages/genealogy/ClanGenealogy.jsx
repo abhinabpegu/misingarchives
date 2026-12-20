@@ -226,9 +226,27 @@ export default function ClanGenealogy() {
                         borderLeft: `3px solid ${colors.accentPrimary}`,
                         fontSize: '13.5px',
                         color: colors.textSecondary,
-                        lineHeight: '1.6',
+                        lineHeight: '1.65',
                       }}>
-                        <strong style={{ color: colors.text }}>Lineage Note:</strong>{' '}
+                        <p style={{ margin: 0, color: colors.text, fontWeight: '600' }}>
+                          Developed through the collaborative efforts of Takam Mising Sí:sang Kébang and Kumbang Ope: Kébang.
+                        </p>
+                        <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                          <span>Mg. Neheru Kumbang, President of KOK</span>
+                          <span>Mg. Pradip Kumbang, GS of KOK</span>
+                        </div>
+                      </div>
+                      <div style={{
+                        backgroundColor: colors.accentLight,
+                        border: `1.5px solid ${colors.accentPrimary}`,
+                        borderLeft: `4px solid ${colors.accentPrimary}`,
+                        borderRadius: '12px',
+                        padding: '16px 18px',
+                        fontSize: '13.5px',
+                        color: colors.text,
+                        lineHeight: '1.65',
+                      }}>
+                        <strong style={{ color: colors.accentPrimary }}>Lineage Note:</strong>{' '}
                         By lineage, the Kumbang clan is closely related to the Minyong Adi subtribe of Arunachal Pradesh.
                       </div>
                     </>
