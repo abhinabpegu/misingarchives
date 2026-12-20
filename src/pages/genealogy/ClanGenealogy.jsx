@@ -218,7 +218,20 @@ export default function ClanGenealogy() {
               {documented && entry ? (
                 <>
                   {slug === 'kumbang' ? (
-                    <KumbangTree />
+                    <>
+                      <KumbangTree />
+                      <div style={{
+                        ...cardBase,
+                        padding: '15px 18px',
+                        borderLeft: `3px solid ${colors.accentPrimary}`,
+                        fontSize: '13.5px',
+                        color: colors.textSecondary,
+                        lineHeight: '1.6',
+                      }}>
+                        <strong style={{ color: colors.text }}>Lineage Note:</strong>{' '}
+                        By lineage, the Kumbang clan is closely related to the Minyong Adi subtribe of Arunachal Pradesh.
+                      </div>
+                    </>
                   ) : (
                     <div style={{ ...cardBase, padding: '22px' }}>
                       <h3 style={{ margin: '0 0 8px', fontSize: '18px', fontWeight: '700', color: colors.text }}>
@@ -350,7 +363,7 @@ export default function ClanGenealogy() {
                         fontWeight: '600',
                       }}
                     >
-                      Odong Kisulai (sisangkebang.in)
+                      Odong Kinsulai (sisangkebang.in)
                       <ExternalLink size={13} />
                     </a>
                   </div>

@@ -7,6 +7,7 @@ import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import ReadingProgress from './components/ReadingProgress'
 import BackToTop from './components/BackToTop'
+import InternshipPopup from './components/InternshipPopup'
 import RequireStaff from './components/RequireStaff'
 import RequireArtisan from './components/RequireArtisan'
 import RequireDictionaryEditor from './components/RequireDictionaryEditor'
@@ -141,6 +142,7 @@ function Layout() {
       </main>
       <Footer />
       <BackToTop />
+      <InternshipPopup />
     </div>
   )
 }

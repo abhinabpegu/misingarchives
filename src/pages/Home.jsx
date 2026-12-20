@@ -419,7 +419,7 @@ export default function Home() {
                     boxSizing: 'border-box',
                   }}>
                     <span style={{ fontSize: '11px', fontWeight: '700', color: colors.accentPrimary, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                      Odong Kisulai
+                      Odong Kinsulai
                     </span>
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: '700', color: colors.text }}>
                       <span style={{ padding: '3px 7px', borderRadius: '6px', backgroundColor: colors.accentLight, color: colors.accentPrimary }}>Kéyum</span>

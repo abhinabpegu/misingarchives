@@ -2,17 +2,17 @@ import { clansData } from './learn/clans.js'
 
 export const GENEALOGY_SOURCE = {
   approvedBy: 'Kumbang Ope: Kébang',
-  project: 'Odong Kisulai',
+  project: 'Odong Kinsulai',
   organization: 'Takam Mising Sí:sang Kébang',
   url: 'https://sisangkebang.in',
   summary:
-    'Compiled from anthropological accounts and Mising oral traditions, documented under the Odong Kisulai project of Takam Mising Sí:sang Kébang.',
+    'Compiled from anthropological accounts and Mising oral traditions, documented under the Odong Kinsulai project of Takam Mising Sí:sang Kébang.',
 }
 
 export const GENEALOGY_CITATIONS = [
   {
     id: 'odong-kisulai',
-    label: 'Takam Mising Sí:sang Kébang — Odong Kisulai',
+    label: 'Takam Mising Sí:sang Kébang — Odong Kinsulai',
     url: 'https://sisangkebang.in',
   },
   {
@@ -318,7 +318,7 @@ export const MYTHOLOGICAL_NODES = [
     role: 'Rain Goddess · Female',
     gender: 'Female',
     parents: ['yepe'],
-    children: ['doni', 'dobi'],
+    children: ['doni', 'dobi', 'supernatural'],
     highlight: 'pedong',
     summary: 'Great-great-granddaughter of Se:dí–Me:lo; Pédong Na:né (Mother Rain / Rain Goddess) wedded Yi:dum Boté.',
     description:
@@ -378,6 +378,20 @@ export const MYTHOLOGICAL_NODES = [
     description:
       'Bíag appears alongside Bírí as a recorded branch descending from Do:bí.',
   },
+  {
+    id: 'supernatural',
+    label: 'Other Descendants',
+    bracketLabel: '(Supernatural Entities)',
+    altNames: ['Supernatural Beings'],
+    phase: 'human',
+    role: 'Supernatural & Other Lineages',
+    gender: null,
+    parents: ['pedong'],
+    children: [],
+    summary: 'Several other descendants (supernatural entities) born of Pédong Na:né and Yi:dum Boté.',
+    description:
+      'According to Mising Agom Kébang (Yelam), after being wedded to Yi:dum Boté, Pédong Na:né created everything on earth — including Do:ni (Abotani), the Do:bí lineage, and several other descendants comprising supernatural entities.',
+  },
 ]
 
 export const MYTHOLOGICAL_NODE_MAP = Object.fromEntries(
@@ -427,7 +441,7 @@ export const KUMBANG_NODES = [
   { id: 'doni', label: 'Do:ni', bracketLabel: '(Abotani)', section: 'ancestry', role: 'First Human Ancestor', parents: [], children: ['nibo'], note: 'Mythical first human ancestor from whom the lineage descends.' },
   { id: 'nibo', label: 'Ni:bo', section: 'ancestry', role: 'Generation 2', parents: ['doni'], children: ['bomi-top'], note: 'Descends from Do:ni.' },
   { id: 'bomi-top', label: 'Bomi', section: 'ancestry', role: 'Generation 3', parents: ['nibo'], children: ['minyong'], note: 'Descends from Ni:bo.' },
-  { id: 'minyong', label: 'Minyong', section: 'ancestry', role: 'Generation 4', parents: ['bomi-top'], children: ['nyobo'], note: 'Descends from Bomi.' },
+  { id: 'minyong', label: 'Minyong', section: 'ancestry', role: 'Generation 4', parents: ['bomi-top'], children: ['nyobo'], note: 'Descends from Bomi. By lineage, the Kumbang clan is closely related to the Minyong Adi subtribe of Arunachal Pradesh.' },
   { id: 'nyobo', label: 'Nyo:bo', section: 'ancestry', role: 'Generation 5', parents: ['minyong'], children: ['bori', 'bokar', 'bogen', 'bokung', 'botung', 'bomi-nyobo', 'bonung'], note: 'Branches into seven lines: Bori, Bokar, Bogen, Bokung, Botung, Bomi, and Bonung.' },
 
   { id: 'bori', label: 'Bori', section: 'ancestry', role: 'Branch from Nyo:bo', parents: ['nyobo'], children: [], note: 'Collateral branch descending from Nyo:bo.' },
@@ -541,7 +555,7 @@ export function findClanBySlug(rawSlug) {
 /**
  * Documented clan genealogies keyed by canonical slug (e.g., 'kumbang', 'doley').
  * Add entries here as clan descendant trees are verified and documented under
- * Odong Kisulai / community submissions.
+ * Odong Kinsulai / community submissions.
  */
 export const CLAN_GENEALOGIES = {
   kumbang: {
