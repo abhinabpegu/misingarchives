@@ -11,12 +11,13 @@ const CONTACT_EMAIL = 'contact@misingarchives.co.in'
 const DETAILS = [
   { label: 'Internship Period', value: 'December 28, 2026 – January 28, 2027 (1 Month)' },
   { label: 'Mode', value: 'Remote / Flexible' },
-  { label: 'Type', value: 'Unpaid Internship' },
+  { label: 'Type', value: 'Paid Internship' },
   { label: 'Last Date to Apply', value: 'December 25, 2026' },
   {
     label: 'Eligibility',
     value: 'Open to all students interested in textile design, handloom art, surface pattern design, or pixel art.',
   },
+  { label: 'Stipend', value: 'Rs. 1,000' },
 ]
 
 const WHAT_YOU_WILL_DO = [
@@ -317,7 +318,7 @@ export default function InternshipPopup() {
                     <MapPin size={13} /> Remote / Flexible
                   </span>
                   <span style={pillStyle(colors)}>
-                    <Clock size={13} /> Unpaid · Apply by Dec 25, 2026
+                    <Clock size={13} /> Rs. 1,000 stipend · Apply by Dec 25, 2026
                   </span>
                 </div>
 
