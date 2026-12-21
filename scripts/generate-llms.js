@@ -31,7 +31,7 @@ sortedArticles.forEach((a) => {
 lines.push('')
 lines.push('## Genealogy, Language & Culture')
 lines.push(`- [Mising Genealogy & Ancestry](${SITE_URL}/genealogy): interactive mythological genealogy from Ké:yum through Se:dí–Me:lo and Pédong Na:né to Do:ni (Abotani) — an Odong Kinsulai project of Takam Mising Sí:sang Kébang.`)
-lines.push(`- [Kumbang Opín Genealogy](${SITE_URL}/genealogy/kumbang): interactive Kumbang clan lineage from Do:ni (Abotani) to Loki and Lolíng (source: Kumbang Ope: Kébang).`)
+lines.push(`- [Kumbang Opín Genealogy](${SITE_URL}/genealogy/kumbang): interactive Kumbang clan lineage from Do:ni (Abotani) to Loki and Lolíng (source: Kumbang Opín Kébang).`)
 lines.push(`- [Mising Opín Amin — Clan Directory](${SITE_URL}/genealogy/clans): standard spellings, common spellings used in writing, IPA, pronunciation audio, and lineage links for all Mising clans.`)
 lines.push(`- [Mising–English Dictionary](${SITE_URL}/learn/dictionary): searchable Mising and English dictionary with 7,900+ entries and smart Mising orthography matching.`)
 lines.push(`- [Mising Motifs (Gamig) — Attire & Handloom](${SITE_URL}/learn/mising-motifs): traditional Mising weaving patterns (gamig / mimang), Mising handloom, and traditional attire examples.`)

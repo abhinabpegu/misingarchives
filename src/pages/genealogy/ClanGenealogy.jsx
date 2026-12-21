@@ -229,7 +229,7 @@ export default function ClanGenealogy() {
                         lineHeight: '1.65',
                       }}>
                         <p style={{ margin: 0, color: colors.text, fontWeight: '600' }}>
-                          Developed through the collaborative efforts of Takam Mising Sí:sang Kébang and Kumbang Ope: Kébang.
+                          Developed through the collaborative efforts of Takam Mising Sí:sang Kébang and Kumbang Opín Kébang.
                         </p>
                         <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
                           <span>Mg. Neheru Kumbang, President of KOK</span>

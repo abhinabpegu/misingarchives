@@ -1,7 +1,7 @@
 import { clansData } from './learn/clans.js'
 
 export const GENEALOGY_SOURCE = {
-  approvedBy: 'Kumbang Ope: Kébang',
+  approvedBy: 'Kumbang Opín Kébang',
   project: 'Odong Kinsulai',
   organization: 'Takam Mising Sí:sang Kébang',
   url: 'https://sisangkebang.in',
@@ -434,7 +434,7 @@ export function getDescendants(nodeId, visited = new Set()) {
 }
 
 // ---------------------------------------------------------------------------
-// Kumbang Opín Genealogy — Source: Kumbang Ope: Kébang
+// Kumbang Opín Genealogy — Source: Kumbang Opín Kébang
 // ---------------------------------------------------------------------------
 
 export const KUMBANG_NODES = [
@@ -562,7 +562,7 @@ export const CLAN_GENEALOGIES = {
   kumbang: {
     documented: true,
     title: 'Kumbang Opín Genealogy',
-    source: 'Kumbang Ope: Kébang',
+    source: 'Kumbang Opín Kébang',
     summary:
       'Ancestral lineage of the Kumbang clan traced from Do:ni (Abotani) through Nyo:bo, Bokung (also known as "Lokung" in some traditions), Ku:míng, Mí:bang, Ba:líng, Lí:ngu, Nguri, Ri:ji, Jilong, Lo:ri, and Ri:kum down to Kumbang, continuing through Ba:té, Tésor, Sorogang, Ga:tong, To:líng, and Lí:lo to Loki and Lolíng.',
     nodes: KUMBANG_NODES,
