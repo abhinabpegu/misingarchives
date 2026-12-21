@@ -18,7 +18,7 @@ import NodeInspector from '../../components/genealogy/NodeInspector'
 import InfoModal from '../../components/genealogy/InfoModal'
 
 const LANDMARKS = [
-  { id: 'keyum', label: 'Kéyum' },
+  { id: 'keyum', label: 'Ké:yum' },
   { id: 'sedi-melo', label: 'Se:dí–Me:lo' },
   { id: 'donyi', label: 'Do:nyi' },
   { id: 'polo', label: 'Po:lo' },
@@ -28,8 +28,8 @@ const LANDMARKS = [
 
 export default function Genealogy() {
   usePageTitle(
-    'Mising Genealogy & Ancestry — Kéyum to Do:ni (Abotani)',
-    'Interactive Mising genealogy and ancestry tree from Kéyum through Se:dí–Me:lo, Pédong Na:né, and Do:ni (Abotani), plus Mising clan lineages (Opín Amin).'
+    'Mising Genealogy & Ancestry — Ké:yum to Do:ni (Abotani)',
+    'Interactive Mising genealogy and ancestry tree from Ké:yum through Se:dí–Me:lo, Pédong Na:né, and Do:ni (Abotani), plus Mising clan lineages (Opín Amin).'
   )
   const { colors, isDarkMode } = useTheme()
   const { cardBase } = useCardStyle()
@@ -72,7 +72,7 @@ export default function Genealogy() {
               color: colors.text,
               lineHeight: '1.18',
             }}>
-              Kéyum to Do:ni (Abotani)
+              Ké:yum to Do:ni (Abotani)
             </h1>
             <p style={{
               fontSize: '13.5px',
@@ -433,7 +433,7 @@ export default function Genealogy() {
                 gap: '6px',
               }}>
                 <li>
-                  <strong style={{ color: colors.text }}>Kéyum</strong> refers to the primordial void — the absolute beginning of creation.
+                  <strong style={{ color: colors.text }}>Ké:yum</strong> refers to the primordial void — the absolute beginning of creation.
                 </li>
                 <li>
                   <strong style={{ color: colors.text }}>Se:dí–Me:lo</strong> is the union of Earth (<em>Se:dí</em>, feminine) and Sky (<em>Me:lo</em>, masculine), revered as the ultimate creator, though worship is directed toward <strong style={{ color: colors.text }}>Do:nyi–Po:lo</strong> (<em>Do:nyi</em> — Sun, female; <em>Po:lo</em> — Moon, male).
@@ -532,7 +532,7 @@ export default function Genealogy() {
             Mising and wider Tani oral traditions trace all Tani clans back to{' '}
             <strong style={{ color: colors.text }}>Do:ni (Abotani)</strong>, the mythical first human ancestor,
             and upward through <strong style={{ color: colors.text }}>Pédong Na:né</strong> and the creator union{' '}
-            <strong style={{ color: colors.text }}>Se:dí–Me:lo</strong> to <strong style={{ color: colors.text }}>Kéyum</strong>,
+            <strong style={{ color: colors.text }}>Se:dí–Me:lo</strong> to <strong style={{ color: colors.text }}>Ké:yum</strong>,
             the primordial void at the beginning of the universe.
           </p>
 
@@ -542,7 +542,7 @@ export default function Genealogy() {
             </h3>
             <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <li>
-                <strong style={{ color: colors.text }}>Kéyum</strong> refers to the primordial void — the absolute beginning of creation.
+                <strong style={{ color: colors.text }}>Ké:yum</strong> refers to the primordial void — the absolute beginning of creation.
               </li>
               <li>
                 <strong style={{ color: colors.text }}>Se:dí–Me:lo</strong> is the union of Earth (<em>Se:dí</em>, feminine) and Sky (<em>Me:lo</em>, masculine), revered as the ultimate creator, though worship is directed toward <strong style={{ color: colors.text }}>Do:nyi–Po:lo</strong> (<em>Do:nyi</em> — Sun, female; <em>Po:lo</em> — Moon, male).

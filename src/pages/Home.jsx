@@ -163,7 +163,7 @@ export default function Home() {
       Icon: GitBranch,
       title: 'Genealogy & Clans',
       meta: `${clansData.length} clans`,
-      desc: 'Interactive lineage from Kéyum to Abotani and Mising Opín.',
+      desc: 'Interactive lineage from Ké:yum to Abotani and Mising Opín.',
       previewType: 'genealogy',
     },
     {
@@ -422,7 +422,7 @@ export default function Home() {
                       Odong Kinsulai
                     </span>
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: '700', color: colors.text }}>
-                      <span style={{ padding: '3px 7px', borderRadius: '6px', backgroundColor: colors.accentLight, color: colors.accentPrimary }}>Kéyum</span>
+                      <span style={{ padding: '3px 7px', borderRadius: '6px', backgroundColor: colors.accentLight, color: colors.accentPrimary }}>Ké:yum</span>
                       <span style={{ color: colors.textTertiary }}>→</span>
                       <span style={{ padding: '3px 7px', borderRadius: '6px', border: `1px solid ${colors.border}` }}>Se:dí–Me:lo</span>
                       <span style={{ color: colors.textTertiary }}>→</span>
@@ -801,7 +801,7 @@ export default function Home() {
             <div style={iconBadge}><GitBranch size={18} /></div>
             <h3 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: '700' }}>Mythological Genealogy</h3>
             <p style={{ margin: '0 0 12px', fontSize: '13px', color: colors.textSecondary, lineHeight: '1.55', flex: 1 }}>
-              Interactive lineage from Kéyum through Se:dí–Me:lo and Pédong Na:né to Do:ni (Abotani).
+              Interactive lineage from Ké:yum through Se:dí–Me:lo and Pédong Na:né to Do:ni (Abotani).
             </p>
             <span style={{ fontSize: '12px', fontWeight: '700', color: colors.accentPrimary, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               Explore tree <span className="card-arrow">→</span>

@@ -18,7 +18,7 @@ const MOBILE_CANVAS_W = 480
 const MOBILE_CANVAS_H = 780
 
 const DESKTOP_LAYOUT = {
-  keyum:       { x: 32,  y: 38,  w: 136, h: 42 },
+  keyum:       { x: 32,  y: 38,  w: 136, h: 52 },
   yumkang:     { x: 32,  y: 112, w: 136, h: 42 },
   kasi:        { x: 32,  y: 186, w: 136, h: 42 },
   siang:       { x: 28,  y: 260, w: 144, h: 42 },
@@ -51,7 +51,7 @@ const DESKTOP_LAYOUT = {
 }
 
 const MOBILE_LAYOUT = {
-  keyum:       { x: 16,  y: 32,  w: 132, h: 42 },
+  keyum:       { x: 16,  y: 27,  w: 132, h: 52 },
   yumkang:     { x: 174, y: 32,  w: 132, h: 42 },
   kasi:        { x: 332, y: 32,  w: 132, h: 42 },
   siang:       { x: 332, y: 98,  w: 132, h: 42 },
@@ -85,7 +85,7 @@ const MOBILE_LAYOUT = {
 
 const DESKTOP_EDGES = [
   // Column 1: Primordial evolution
-  { id: 'e-keyum-yumkang', from: 'keyum', to: 'yumkang', d: 'M 100 80 L 100 110' },
+  { id: 'e-keyum-yumkang', from: 'keyum', to: 'yumkang', d: 'M 100 90 L 100 110' },
   { id: 'e-yumkang-kasi',  from: 'yumkang', to: 'kasi',  d: 'M 100 154 L 100 184' },
   { id: 'e-kasi-siang',    from: 'kasi', to: 'siang',    d: 'M 100 228 L 100 258' },
   { id: 'e-siang-abo',     from: 'siang', to: 'abo',     d: 'M 100 302 L 100 332' },

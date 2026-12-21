@@ -17,7 +17,7 @@ export const GENEALOGY_CITATIONS = [
   },
   {
     id: 'mak-yelam',
-    label: 'Mising Agom Kébang — Yelam (Faith): Kéyum to Pédong Na:né cosmological sequence',
+    label: 'Mising Agom Kébang — Yelam (Faith): Ké:yum to Pédong Na:né cosmological sequence',
     url: 'https://misingagomkebang.in/mising_culture_yelam.php',
   },
 ]
@@ -25,7 +25,7 @@ export const GENEALOGY_CITATIONS = [
 export const PHASE_META = {
   primordial: {
     label: 'Cosmic Evolution',
-    description: 'Stages of universal evolution from the primordial void (Kéyum) to Mukseng, as preserved in Mibu A:bang oral traditions.',
+    description: 'Stages of universal evolution from the primordial void (Ké:yum) to Mukseng, as preserved in Mibu A:bang oral traditions.',
   },
   creator: {
     label: 'Creator Union',
@@ -44,7 +44,8 @@ export const PHASE_META = {
 export const MYTHOLOGICAL_NODES = [
   {
     id: 'keyum',
-    label: 'Kéyum',
+    label: 'Ké:yum',
+    bracketLabel: '(Ké:yum-Ké:ro)',
     altNames: ['Keyum'],
     phase: 'primordial',
     role: 'Primordial Void',
@@ -53,7 +54,7 @@ export const MYTHOLOGICAL_NODES = [
     children: ['yumkang'],
     summary: 'The primordial void and absolute beginning of creation before anything existed.',
     description:
-      'In Mising and wider Tani oral traditions, Kéyum refers to the primordial void — the original state of nothingness at the absolute beginning of the universe.',
+      'In Mising and wider Tani oral traditions, Ké:yum refers to the primordial void — the original state of nothingness at the absolute beginning of the universe.',
   },
   {
     id: 'yumkang',
@@ -64,9 +65,9 @@ export const MYTHOLOGICAL_NODES = [
     gender: null,
     parents: ['keyum'],
     children: ['kasi'],
-    summary: 'First stage following Kéyum in the evolution of the universe.',
+    summary: 'First stage following Ké:yum in the evolution of the universe.',
     description:
-      'In Mising oral accounts (Mibu A:bang), Yumkang follows Kéyum as the first named stage in the evolution of the universe. Specific interpretations of these early stages vary across shamanic recitations.',
+      'In Mising oral accounts (Mibu A:bang), Yumkang follows Ké:yum as the first named stage in the evolution of the universe. Specific interpretations of these early stages vary across shamanic recitations.',
   },
   {
     id: 'kasi',
@@ -77,7 +78,7 @@ export const MYTHOLOGICAL_NODES = [
     gender: null,
     parents: ['yumkang'],
     children: ['siang'],
-    summary: 'Second stage after Kéyum in the cosmic evolutionary sequence.',
+    summary: 'Second stage after Ké:yum in the cosmic evolutionary sequence.',
     description:
       'Ka:si follows Yumkang in the seven-stage sequence of cosmic evolution recorded in Mising and related Tani oral traditions.',
   },
@@ -90,7 +91,7 @@ export const MYTHOLOGICAL_NODES = [
     gender: null,
     parents: ['kasi'],
     children: ['abo'],
-    summary: 'Third stage after Kéyum in the cosmic evolutionary sequence.',
+    summary: 'Third stage after Ké:yum in the cosmic evolutionary sequence.',
     description:
       'Preserved in oral recitations as Siang or Sian, this stage follows Ka:si in the cosmological progression toward Se:dí–Me:lo.',
   },
@@ -103,7 +104,7 @@ export const MYTHOLOGICAL_NODES = [
     gender: null,
     parents: ['siang'],
     children: ['bomuk'],
-    summary: 'Fourth stage after Kéyum in the cosmic evolutionary sequence.',
+    summary: 'Fourth stage after Ké:yum in the cosmic evolutionary sequence.',
     description:
       'Recorded across Mising and Tani oral recitations as A:bo or Anbo, continuing the sequence from Siang / Sian toward Bomuk.',
   },
@@ -116,7 +117,7 @@ export const MYTHOLOGICAL_NODES = [
     gender: null,
     parents: ['abo'],
     children: ['mukseng'],
-    summary: 'Fifth stage after Kéyum in the cosmic evolutionary sequence.',
+    summary: 'Fifth stage after Ké:yum in the cosmic evolutionary sequence.',
     description:
       'Bomuk (also written Bomug in some accounts) follows A:bo / Anbo and immediately precedes Mukseng in the cosmic evolutionary sequence.',
   },
@@ -131,7 +132,7 @@ export const MYTHOLOGICAL_NODES = [
     children: ['sedi-melo'],
     summary: 'Final stage of the early cosmic sequence immediately preceding Se:dí and Me:lo.',
     description:
-      'Mukseng completes the seven-stage sequence beginning at Kéyum. After Mukseng emerge Se:dí and Me:lo.',
+      'Mukseng completes the seven-stage sequence beginning at Ké:yum. After Mukseng emerge Se:dí and Me:lo.',
   },
   {
     id: 'sedi-melo',

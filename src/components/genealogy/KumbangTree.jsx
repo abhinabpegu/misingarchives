@@ -681,6 +681,16 @@ export default function KumbangTree() {
               <div style={{ fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '1px', color: colors.accentPrimary, marginBottom: '10px', paddingLeft: '6px' }}>
                 Part II · Descendants of Kumbang
               </div>
+              <div style={{ containerType: 'inline-size' }}>
+                <style>{`
+                  .kumbang-side-row { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; gap: 12px; }
+                  @container (min-width: 680px) { .kumbang-side-row { grid-template-columns: minmax(0, 1fr) minmax(0, 364px) minmax(0, 1fr); } }
+                `}</style>
+                <div className="kumbang-side-row">
+                  <div style={{ width: '100%', maxWidth: '240px', boxSizing: 'border-box', textAlign: 'left', padding: '14px 16px', borderRadius: '10px', border: `1.5px solid ${colors.border}`, boxShadow: `0 2px 6px ${colors.shadowColor}`, backgroundColor: colors.bgSecondary, fontSize: '13.5px', lineHeight: '1.6', color: colors.text }}>
+                    Kumbang clan members belong to Bomi Gu:mín
+                  </div>
+                  <div style={{ width: '100%', minWidth: 0 }}>
               <ScalableTreeFrame canvasWidth={PART2_W} canvasHeight={PART2_H} fitToWidth={fitToWidth} minScale={0.75}>
                   <svg
                     width={PART2_W}
@@ -714,6 +724,13 @@ export default function KumbangTree() {
                   </svg>
                   {Object.keys(PART2_LAYOUT).map((id) => renderNodeButton(id, PART2_LAYOUT))}
               </ScalableTreeFrame>
+                  </div>
+                  <div style={{ width: '100%', maxWidth: '240px', boxSizing: 'border-box', textAlign: 'left', padding: '14px 16px', borderRadius: '10px', border: `1.5px solid ${colors.border}`, boxShadow: `0 2px 6px ${colors.shadowColor}`, backgroundColor: colors.bgSecondary, fontSize: '13.5px', lineHeight: '1.6', color: colors.text }}>
+                    <h4 style={{ margin: '0 0 6px', fontSize: '15px', fontWeight: '700', color: colors.accentPrimary }}>Clan Story</h4>
+                    Loki and Lolíng were the ancestors through whom the Kumbang clan first established its presence in Assam, laying the foundation for the clan's population in the region.
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         ) : (

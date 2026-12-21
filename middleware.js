@@ -229,8 +229,8 @@ function getMeta(url, dictMatches = []) {
 
   if (pathname === '/genealogy') {
     return {
-      title: `Mising Genealogy & Ancestry — Kéyum to Do:ni (Abotani) — ${SITE_NAME}`,
-      description: 'Interactive Mising genealogy and ancestry tree from Kéyum through Se:dí–Me:lo, Pédong Na:né, and Do:ni (Abotani), plus Mising clan lineages (Opín Amin).',
+      title: `Mising Genealogy & Ancestry — Ké:yum to Do:ni (Abotani) — ${SITE_NAME}`,
+      description: 'Interactive Mising genealogy and ancestry tree from Ké:yum through Se:dí–Me:lo, Pédong Na:né, and Do:ni (Abotani), plus Mising clan lineages (Opín Amin).',
       image: null,
     }
   }
@@ -469,14 +469,14 @@ function getBotContent(url, dictMatches = []) {
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Mising Genealogy & Ancestry — Kéyum to Do:ni (Abotani)',
-      description: 'Interactive Mising genealogy and ancestry from Kéyum through Se:dí–Me:lo and Pédong Na:né to Do:ni (Abotani), plus Mising clan lineages.',
+      name: 'Mising Genealogy & Ancestry — Ké:yum to Do:ni (Abotani)',
+      description: 'Interactive Mising genealogy and ancestry from Ké:yum through Se:dí–Me:lo and Pédong Na:né to Do:ni (Abotani), plus Mising clan lineages.',
       url: `${SITE_URL}/genealogy`,
       isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
     }
     const html = `
       <div>
-        <h1>Mising Genealogy &amp; Ancestry — Kéyum to Do:ni (Abotani)</h1>
+        <h1>Mising Genealogy &amp; Ancestry — Ké:yum to Do:ni (Abotani)</h1>
         <p>${escapeHtml(GENEALOGY_SOURCE.summary)}</p>
         <ul>
           ${MYTHOLOGICAL_NODES.map((n) => `<li><strong>${escapeHtml(n.label)}</strong>${n.bracketLabel ? ` ${escapeHtml(n.bracketLabel)}` : ''}: ${escapeHtml(n.summary)}</li>`).join('')}
@@ -523,7 +523,7 @@ function getBotContent(url, dictMatches = []) {
           <p><a href="/genealogy">← Mythological Genealogy</a> · <a href="/genealogy/clans">All ${clansData.length} Clans</a></p>
           <h1>${escapeHtml(clan.misingName)} Opín (${escapeHtml(clan.legalSpelling)})</h1>
           <p>IPA: ${escapeHtml(clan.ipa)}</p>
-          <p>Lineage: Kéyum → Se:dí–Me:lo → Pédong → Do:ni (Abotani) → ${escapeHtml(clan.misingName)}</p>
+          <p>Lineage: Ké:yum → Se:dí–Me:lo → Pédong → Do:ni (Abotani) → ${escapeHtml(clan.misingName)}</p>
           ${documented && entry?.summary ? `<p>${escapeHtml(entry.summary)}</p>` : ''}
         </div>
       `
@@ -588,7 +588,7 @@ function getBotContent(url, dictMatches = []) {
         <ul>
           <li><a href="/learn/dictionary">Mising–English Dictionary</a> — searchable Mising and English dictionary (7,900+ words)</li>
           <li><a href="/learn/mising-motifs">Mising Motifs (Gamig)</a> — traditional Mising attire, handloom &amp; weaving patterns</li>
-          <li><a href="/genealogy">Mising Genealogy &amp; Ancestry</a> — Kéyum to Do:ni (Abotani) &amp; <a href="/genealogy/clans">all ${clansData.length} Mising clans</a></li>
+          <li><a href="/genealogy">Mising Genealogy &amp; Ancestry</a> — Ké:yum to Do:ni (Abotani) &amp; <a href="/genealogy/clans">all ${clansData.length} Mising clans</a></li>
           <li><a href="/shop">Mising Handloom &amp; Artisan Shop</a> — handmade Mising attire and crafts</li>
           <li><a href="/digital-book-library">Digital Book Library</a> — ${booksData.length} free books</li>
           <li><a href="/articles">Community Writings</a> — original articles, essays, and poetry</li>

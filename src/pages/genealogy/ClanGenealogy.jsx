@@ -201,7 +201,7 @@ export default function ClanGenealogy() {
                 color: colors.textSecondary,
               }}>
                 <GitBranch size={14} color={colors.accentPrimary} style={{ flexShrink: 0 }} />
-                <span style={{ whiteSpace: 'nowrap' }}>Kéyum</span>
+                <span style={{ whiteSpace: 'nowrap' }}>Ké:yum</span>
                 <span>→</span>
                 <span style={{ whiteSpace: 'nowrap' }}>Se:dí–Me:lo</span>
                 <span>→</span>
