@@ -651,20 +651,134 @@ button:active {
 }
 
 /* ---------------------------------- */
-/* Poem body                          */
+/* Poem body & Poetry cards           */
 /* ---------------------------------- */
 
 .poem-body {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: 17px;
-  line-height: 2;
-  max-width: 560px;
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', serif;
+  font-style: normal;
+  font-size: clamp(16.5px, 2.1vw, 19px);
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+  max-width: 600px;
   margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 32px);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+}
+
+.poem-body section.poem {
+  margin: 0;
+  padding: 0;
 }
 
 .poem-body p {
-  margin: 0 0 30px;
+  margin: 0 0 26px;
+  overflow-wrap: break-word;
+}
+
+.poem-body p:last-child {
+  margin-bottom: 0;
+}
+
+.poem-body em {
+  font-style: italic;
+}
+
+.poem-body strong {
+  font-weight: 700;
+}
+
+.poem-body h2,
+.poem-body h3 {
+  font-style: normal;
+  margin: 34px 0 14px;
+}
+
+.poem-body blockquote {
+  margin: 24px 0;
+  padding: 6px 0 6px 18px;
+  border-left: 2px solid var(--accent);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.poem-body hr {
+  width: 64px;
+  margin: 32px auto;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.poetry-card-title {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
+}
+
+.poetry-card-excerpt {
+  font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman', serif;
+  font-style: italic;
+}
+
+.poetry-card--wide {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 1.05fr) 1.35fr;
+  align-items: stretch;
+}
+
+.poetry-card--wide .poetry-card-media {
+  height: 100% !important;
+  min-height: 280px;
+}
+
+.cover-credit-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(12, 12, 14, 0.72);
+  backdrop-filter: blur(6px);
+  color: #f5f5f5;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.cover-credit-caption {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-tertiary);
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .poetry-card--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .poetry-card--wide .poetry-card-media {
+    height: 220px !important;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .poem-body {
+    font-size: 16px;
+    line-height: 1.85;
+    padding: 16px 0 16px 16px;
+  }
+
+  .poem-body p {
+    margin: 0 0 22px;
+  }
 }
 
 /* ---------------------------------- */

@@ -81,7 +81,6 @@ export default function Home() {
   const { articles: articlesData } = useArticles()
   const [booksRef, booksVisible] = useScrollReveal()
   const [motifsRef, motifsVisible] = useScrollReveal()
-  const [articlesRef, articlesVisible] = useScrollReveal()
   const [learnRef, learnVisible] = useScrollReveal()
   const [shopRef, shopVisible] = useScrollReveal()
   const [missionRef, missionVisible] = useScrollReveal()
@@ -130,12 +129,26 @@ export default function Home() {
     [articlesData]
   )
 
-  const markedFeatured = sortedArticles.filter(a => a.featured).slice(0, 2)
-  const featuredSlugs = new Set(markedFeatured.map(a => a.slug))
-  const fillerNeeded = 2 - markedFeatured.length
-  const featuredArticles = fillerNeeded > 0
-    ? [...markedFeatured, ...sortedArticles.filter(a => !featuredSlugs.has(a.slug)).slice(0, fillerNeeded)]
-    : markedFeatured
+  const pickFeatured = (list, count) => {
+    const marked = list.filter(a => a.featured).slice(0, count)
+    const slugs = new Set(marked.map(a => a.slug))
+    const needed = count - marked.length
+    return needed > 0
+      ? [...marked, ...list.filter(a => !slugs.has(a.slug)).slice(0, needed)]
+      : marked
+  }
+
+  const nonPoetryArticles = useMemo(
+    () => sortedArticles.filter(a => a.category !== 'Poetry'),
+    [sortedArticles]
+  )
+  const poetryArticles = useMemo(
+    () => sortedArticles.filter(a => a.category === 'Poetry'),
+    [sortedArticles]
+  )
+
+  const featuredArticles = useMemo(() => pickFeatured(nonPoetryArticles, 3), [nonPoetryArticles])
+  const featuredPoetry = useMemo(() => pickFeatured(poetryArticles, 3), [poetryArticles])
 
   const heroBookThumbs = booksData.filter(b => b.coverImage).slice(0, 3)
   const heroMotifThumbs = mimang.filter(m => motifImageUrl(m)).slice(0, 3)
@@ -336,8 +349,75 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Front-side Articles Showcase */}
+        {featuredArticles.length > 0 && (
+          <div className="hero-stagger" style={{ '--stagger': 4, marginBottom: '40px' }}>
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              flexWrap: 'wrap',
+              gap: '12px',
+              marginBottom: '16px'
+            }}>
+              <div>
+                <span style={eyebrow}>Articles &amp; Research</span>
+                <h2 style={{ fontSize: '22px', fontWeight: '700', margin: '4px 0 0', color: colors.text }}>
+                  Latest Essays &amp; Studies
+                </h2>
+              </div>
+              <Link to="/articles" style={{ fontSize: '13px', fontWeight: '700', color: colors.accentPrimary, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                View all {nonPoetryArticles.length} articles →
+              </Link>
+            </div>
+
+            <div className="home-grid-3">
+              {featuredArticles.map(a => (
+                <ArticleCard key={a.slug} article={a} size="featured" />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Front-side Poetry Showcase */}
+        {featuredPoetry.length > 0 && (
+          <div className="hero-stagger" style={{ '--stagger': 5, marginBottom: '44px' }}>
+            <div style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              flexWrap: 'wrap',
+              gap: '12px',
+              marginBottom: '16px'
+            }}>
+              <div>
+                <span style={eyebrow}>Poetry</span>
+                <h2 style={{ fontSize: '22px', fontWeight: '700', margin: '4px 0 0', color: colors.text }}>
+                  Verse &amp; Voices
+                </h2>
+              </div>
+              <Link to="/articles?category=Poetry" style={{ fontSize: '13px', fontWeight: '700', color: colors.accentPrimary, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+                View all {poetryArticles.length} {poetryArticles.length === 1 ? 'poem' : 'poems'} →
+              </Link>
+            </div>
+
+            {featuredPoetry.length === 1 ? (
+              <ArticleCard article={featuredPoetry[0]} size="featured" layout="wide" />
+            ) : (
+              <div
+                className={featuredPoetry.length === 2 ? 'featured-articles-grid' : 'home-grid-3'}
+                style={featuredPoetry.length === 2 ? { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '18px' } : undefined}
+              >
+                {featuredPoetry.map(p => (
+                  <ArticleCard key={p.slug} article={p} size="featured" />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* 6 Equal-Height Section Cards */}
-        <div className="hero-stagger home-grid-3" style={{ '--stagger': 4 }}>
+        <div className="hero-stagger home-grid-3" style={{ '--stagger': 6 }}>
           {directorySections.map((item) => {
             const Icon = item.Icon
             return (
@@ -736,51 +816,7 @@ export default function Home() {
         </section>
       )}
 
-      {/* Section 3: Community Writings */}
-      <section
-        ref={articlesRef}
-        className={`fade-in-up ${articlesVisible ? 'is-visible' : ''}`}
-        style={{ ...sectionWrap, padding: '56px clamp(20px, 5vw, 40px) 0' }}
-      >
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-end',
-          flexWrap: 'wrap',
-          gap: '16px',
-          marginBottom: '20px'
-        }}>
-          <div>
-            <span style={eyebrow}>Community Writings</span>
-            <h2 style={{ fontSize: '24px', fontWeight: '700', margin: '6px 0 4px', color: colors.text }}>
-              Essays, Research, and Poetry
-            </h2>
-            <p style={{ fontSize: '14px', color: colors.textSecondary, maxWidth: '520px', margin: 0 }}>
-              Short reads on Mising language, culture, and history written by community members.
-            </p>
-          </div>
-          <Link to="/articles" style={{ fontSize: '13px', fontWeight: '700', color: colors.accentPrimary, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-            View all writings →
-          </Link>
-        </div>
-
-        {featuredArticles.length > 0 && (
-          <div
-            className={`featured-articles-grid stagger-grid ${articlesVisible ? 'is-visible' : ''}`}
-            style={{
-              display: 'grid',
-              gridTemplateColumns: featuredArticles.length === 2 ? '1fr 1fr' : '1fr',
-              gap: '18px'
-            }}
-          >
-            {featuredArticles.map(a => (
-              <ArticleCard key={a.slug} article={a} size="featured" />
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Section 4: Reference & Learning (Equal access to Genealogy, Clans, Dictionary, Motifs, Terms) */}
+      {/* Section 3: Reference & Learning (Equal access to Genealogy, Clans, Dictionary, Motifs, Terms) */}
       <section
         ref={learnRef}
         className={`fade-in-up ${learnVisible ? 'is-visible' : ''}`}

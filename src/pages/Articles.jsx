@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { FileText } from 'lucide-react'
 import { useArticles } from '../hooks/useArticles'
 import { useTheme } from '../context/ThemeContext'
@@ -10,10 +10,18 @@ import { usePageTitle } from '../hooks/usePageTitle'
 export default function Articles() {
   usePageTitle('Community Writings')
   const { isDarkMode, colors } = useTheme()
-  const [filterCategory, setFilterCategory] = useState('All')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const initialCat = searchParams.get('category') || 'All'
+  const [filterCategory, setFilterCategory] = useState(initialCat)
   const { articles: articlesData } = useArticles()
 
   const categories = ['All', ...new Set(articlesData.map(a => a.category))]
+
+  const selectCategory = (cat) => {
+    setFilterCategory(cat)
+    if (cat === 'All') setSearchParams({})
+    else setSearchParams({ category: cat })
+  }
 
   const sortedArticles = useMemo(() => {
     return [...articlesData].sort((a, b) => b.date.localeCompare(a.date))
@@ -23,6 +31,15 @@ export default function Articles() {
     if (filterCategory === 'All') return sortedArticles
     return sortedArticles.filter(a => a.category === filterCategory)
   }, [sortedArticles, filterCategory])
+
+  const proseArticles = useMemo(
+    () => sortedArticles.filter(a => a.category !== 'Poetry'),
+    [sortedArticles]
+  )
+  const poetryArticles = useMemo(
+    () => sortedArticles.filter(a => a.category === 'Poetry'),
+    [sortedArticles]
+  )
 
   return (
     <div>
@@ -110,7 +127,7 @@ export default function Articles() {
             return (
               <button
                 key={cat}
-                onClick={() => setFilterCategory(cat)}
+                onClick={() => selectCategory(cat)}
                 className="pill-btn"
                 style={{
                   padding: '9px 16px',
@@ -141,18 +158,76 @@ export default function Articles() {
         margin: '0 auto'
       }}>
         {displayedArticles.length > 0 ? (
-          <div
-            className="stagger-grid is-visible"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-              gap: '24px'
-            }}
-          >
-            {displayedArticles.map(article => (
-              <ArticleCard key={article.slug} article={article} />
-            ))}
-          </div>
+          filterCategory === 'All' ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
+              {proseArticles.length > 0 && (
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '18px' }}>
+                    <h2 style={{ fontSize: '22px', fontWeight: '700', margin: 0, color: colors.text }}>
+                      Articles &amp; Research
+                    </h2>
+                    <span style={{ fontSize: '13px', fontWeight: '600', color: colors.textTertiary }}>
+                      {proseArticles.length} {proseArticles.length === 1 ? 'article' : 'articles'}
+                    </span>
+                  </div>
+                  <div
+                    className="stagger-grid is-visible"
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+                      gap: '24px'
+                    }}
+                  >
+                    {proseArticles.map(article => (
+                      <ArticleCard key={article.slug} article={article} />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {poetryArticles.length > 0 && (
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '18px' }}>
+                    <h2 style={{ fontSize: '22px', fontWeight: '700', margin: 0, color: colors.text }}>
+                      Poetry
+                    </h2>
+                    <span style={{ fontSize: '13px', fontWeight: '600', color: colors.textTertiary }}>
+                      {poetryArticles.length} {poetryArticles.length === 1 ? 'poem' : 'poems'}
+                    </span>
+                  </div>
+                  {poetryArticles.length === 1 ? (
+                    <ArticleCard article={poetryArticles[0]} size="featured" layout="wide" />
+                  ) : (
+                    <div
+                      className="stagger-grid is-visible"
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+                        gap: '24px'
+                      }}
+                    >
+                      {poetryArticles.map(poem => (
+                        <ArticleCard key={poem.slug} article={poem} size="featured" />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div
+              className="stagger-grid is-visible"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+                gap: '24px'
+              }}
+            >
+              {displayedArticles.map(article => (
+                <ArticleCard key={article.slug} article={article} />
+              ))}
+            </div>
+          )
         ) : (
           <div style={{
             textAlign: 'center',

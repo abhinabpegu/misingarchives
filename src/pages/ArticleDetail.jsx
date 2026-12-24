@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext'
 import { formatDate } from '../utils/formatDate'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { cloudinaryUrl } from '../utils/cloudinaryUrl'
+import { formatCoverCredit } from '../utils/coverCredit'
 import { track, useStats, formatCount } from '../lib/stats'
 
 const SITE_URL = 'https://www.misingarchives.co.in'
@@ -241,38 +242,50 @@ export default function ArticleDetail() {
         </nav>
       )}
 
-      {article.coverImage && (
-        article.category === 'Poetry' ? (
-          <img
-            src={cloudinaryUrl(article.coverImage, 'w_1200,q_auto,f_auto')}
-            alt={article.title}
-            style={{
-              width: '100%',
-              maxHeight: '220px',
-              objectFit: article.coverFit || 'cover',
-              marginBottom: '36px',
-              filter: 'saturate(0.85) contrast(0.95)',
-              maskImage: 'linear-gradient(to bottom, black 45%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black 45%, transparent 100%)',
-              display: 'block'
-            }}
-          />
-        ) : (
-          <img
-            src={cloudinaryUrl(article.coverImage, 'w_1200,q_auto,f_auto')}
-            alt={article.title}
-            style={{
-              width: '100%',
-              maxHeight: '420px',
-              objectFit: article.coverFit || 'cover',
-              backgroundColor: colors.bgTertiary,
-              borderRadius: '14px',
-              marginBottom: '36px',
-              boxShadow: `0 12px 32px ${colors.shadowColor}`
-            }}
-          />
+      {article.coverImage && (() => {
+        const coverCredit = formatCoverCredit(article)
+        return (
+          <figure style={{ margin: '0 0 36px' }}>
+            {article.category === 'Poetry' ? (
+              <img
+                src={cloudinaryUrl(article.coverImage, 'w_1200,q_auto,f_auto')}
+                alt={article.title}
+                style={{
+                  width: '100%',
+                  maxHeight: '260px',
+                  objectFit: article.coverFit || 'cover',
+                  filter: 'saturate(0.85) contrast(0.95)',
+                  maskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
+                  display: 'block'
+                }}
+              />
+            ) : (
+              <img
+                src={cloudinaryUrl(article.coverImage, 'w_1200,q_auto,f_auto')}
+                alt={article.title}
+                style={{
+                  width: '100%',
+                  maxHeight: '420px',
+                  objectFit: article.coverFit || 'cover',
+                  backgroundColor: colors.bgTertiary,
+                  borderRadius: '14px',
+                  boxShadow: `0 12px 32px ${colors.shadowColor}`,
+                  display: 'block'
+                }}
+              />
+            )}
+            {coverCredit && (
+              <figcaption
+                className="cover-credit-caption"
+                style={{ '--text-tertiary': colors.textTertiary }}
+              >
+                {coverCredit}
+              </figcaption>
+            )}
+          </figure>
         )
-      )}
+      })()}
 
       {/* Article body: raw HTML from the data files, styled by the
           .article-body rules in src/styles/App.css. CSS custom properties

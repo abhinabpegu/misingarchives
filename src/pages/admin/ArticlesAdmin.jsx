@@ -16,7 +16,8 @@ const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replac
   .replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const empty = () => ({
   title: '', slug: '', category: 'General', author: '', date: today(), excerpt: '',
-  cover_image_url: '', featured: false, abstract: '', keywords: '', pdf_url: '',
+  cover_image_url: '', cover_credit_type: 'Photo courtesy', cover_credit: '',
+  featured: false, abstract: '', keywords: '', pdf_url: '',
   source_url: '', source_label: '', content: '', published: false,
 })
 
@@ -164,8 +165,11 @@ export default function ArticlesAdmin() {
     if (published && !text) return setMessage('Write the article before publishing.')
     const plain = new DOMParser().parseFromString(form.content.replace(/></g, '> <'), 'text/html').body.textContent.trim().replace(/\s+/g, ' ')
     const { id, ...rest } = form
+    const credit = form.cover_credit.trim()
     const payload = {
       ...rest, title, slug, published,
+      cover_credit: credit || null,
+      cover_credit_type: credit ? (form.cover_credit_type || 'Photo courtesy') : null,
       excerpt: form.excerpt.trim() || plain.slice(0, 200),
       type: form.category === 'Research' ? 'research' : null,
       keywords: form.keywords.split(',').map((k) => k.trim()).filter(Boolean),
@@ -220,6 +224,16 @@ export default function ArticlesAdmin() {
           {field('slug', 'Page address: /article/…', { placeholder: slugify(form.title), disabled: Boolean(form.id) })}
           {field('excerpt', 'Summary for cards (blank = first 200 characters)')}
           <ImageUploadField label="Cover image" value={form.cover_image_url} folder="misingarchives/articles" aspect={16 / 9} onChange={(u) => set('cover_image_url', u)} />
+          <div style={grid}>
+            <div>
+              <label style={labelStyle}>Cover art credit type</label>
+              <select style={inputStyle} value={form.cover_credit_type || 'Photo courtesy'} onChange={(e) => set('cover_credit_type', e.target.value)}>
+                <option value="Photo courtesy">Photo courtesy</option>
+                <option value="Artwork by">Artwork by</option>
+              </select>
+            </div>
+            {field('cover_credit', 'Photo courtesy / Artwork by (optional)', { placeholder: 'Name or source (leave blank if not applicable)' })}
+          </div>
           {form.category === 'Research' && <>{field('abstract', 'Abstract')}{field('keywords', 'Keywords (comma separated)')}{field('pdf_url', 'PDF link')}</>}
           <label style={labelStyle}>Article (for poetry, Shift+Enter starts a new line in a stanza)</label>
           <Editor value={form.content} onChange={(v) => set('content', v)} />

@@ -5,6 +5,7 @@ import { articlesData } from '../data/articles'
 const fromRow = (r) => ({
   slug: r.slug, title: r.title, category: r.category, type: r.type, excerpt: r.excerpt,
   author: r.author, date: r.date, coverImage: r.cover_image_url, featured: r.featured,
+  coverCredit: r.cover_credit || null, coverCreditType: r.cover_credit_type || null,
   abstract: r.abstract, keywords: r.keywords || [], pdfUrl: r.pdf_url,
   sourceUrl: r.source_url, sourceLabel: r.source_label, content: r.content,
 })
