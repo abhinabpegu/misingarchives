@@ -6,7 +6,7 @@ import {
   Volume2, Grid, BookA, Archive, Globe, Users, Feather, GitBranch
 } from 'lucide-react'
 import { useBooks } from '../hooks/useBooks'
-import { articlesData } from '../data/articles'
+import { useArticles } from '../hooks/useArticles'
 import { clansData } from '../data/learn/clans'
 import { useMimang } from '../hooks/useMimang'
 import { supabase } from '../lib/supabase'
@@ -78,6 +78,7 @@ function HeroStatPill({ to, count, label }) {
 export default function Home() {
   const { books: booksData } = useBooks()
   const { mimang } = useMimang()
+  const { articles: articlesData } = useArticles()
   const [booksRef, booksVisible] = useScrollReveal()
   const [motifsRef, motifsVisible] = useScrollReveal()
   const [articlesRef, articlesVisible] = useScrollReveal()
@@ -126,7 +127,7 @@ export default function Home() {
 
   const sortedArticles = useMemo(
     () => [...articlesData].sort((a, b) => b.date.localeCompare(a.date)),
-    []
+    [articlesData]
   )
 
   const markedFeatured = sortedArticles.filter(a => a.featured).slice(0, 2)

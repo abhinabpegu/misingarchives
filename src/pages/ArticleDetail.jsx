@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, Download, FileText } from 'lucide-react'
-import { articlesData } from '../data/articles'
+import { useArticles } from '../hooks/useArticles'
 import { useTheme } from '../context/ThemeContext'
 import { formatDate } from '../utils/formatDate'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -40,7 +40,8 @@ function apaAuthors(names) {
 export default function ArticleDetail() {
   const { slug } = useParams()
   const { isDarkMode, colors } = useTheme()
-  const article = articlesData.find(a => a.slug === slug)
+  const { articles, loading } = useArticles()
+  const article = articles.find(a => a.slug === slug)
   const isResearch = article?.type === 'research'
   const authorNames = article?.authors || (article ? [article.author.trim()] : [])
   const stats = useStats('article')
@@ -65,6 +66,8 @@ export default function ArticleDetail() {
   useEffect(() => {
     if (article) track('article', article.slug, 'view')
   }, [article?.slug])
+  if (!article && loading) return <div style={{ minHeight: '60vh' }} />
+
 
   if (!article) {
     return (

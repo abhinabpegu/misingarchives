@@ -41,6 +41,7 @@ const MimangAdmin = lazy(() => import('./pages/admin/MimangAdmin'))
 const ArtisansAdmin = lazy(() => import('./pages/admin/ArtisansAdmin'))
 const TermsAdmin = lazy(() => import('./pages/admin/TermsAdmin'))
 const BooksAdmin = lazy(() => import('./pages/admin/BooksAdmin'))
+const ArticlesAdmin = lazy(() => import('./pages/admin/ArticlesAdmin'))
 
 const ArtisanLogin = lazy(() => import('./pages/artisan/ArtisanLogin'))
 const ArtisanHome = lazy(() => import('./pages/artisan/ArtisanHome'))
@@ -126,6 +127,7 @@ function Layout() {
               <Route path="/manage/artisans" element={<RequireStaff><ArtisansAdmin /></RequireStaff>} />
               <Route path="/manage/terms" element={<RequireStaff><TermsAdmin /></RequireStaff>} />
               <Route path="/manage/books" element={<RequireStaff><BooksAdmin /></RequireStaff>} />
+              <Route path="/manage/articles" element={<RequireStaff><ArticlesAdmin /></RequireStaff>} />
 
               {/* Artisan portal */}
               <Route path="/artisan/login" element={<ArtisanLogin />} />

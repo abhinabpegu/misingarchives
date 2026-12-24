@@ -603,6 +603,22 @@ function getBotContent(url, dictMatches = []) {
 
 export default async function middleware(request) {
   const url = new URL(request.url)
+
+  const slug = url.pathname.startsWith('/article/') ? decodeURIComponent(url.pathname.slice(9)) : ''
+  const base = process.env.VITE_SUPABASE_URL
+  const key = process.env.VITE_SUPABASE_ANON_KEY
+  if (slug && base && key) {
+    try {
+      const r = await fetch(`${base}/rest/v1/articles?published=eq.true&slug=eq.${encodeURIComponent(slug)}`, { headers: { apikey: key, authorization: `Bearer ${key}` } })
+      const [row] = r.ok ? await r.json() : []
+      if (row) {
+        const i = articlesData.findIndex((a) => a.slug === slug)
+        const article = { ...row, coverImage: row.cover_image_url, sourceUrl: row.source_url, sourceLabel: row.source_label }
+        if (i < 0) articlesData.push(article)
+        else articlesData[i] = article
+      }
+    } catch { /* fall back to bundled articles */ }
+  }
   const userAgent = request.headers.get('user-agent') || ''
   const isBot = BOT_UA_REGEX.test(userAgent)
 

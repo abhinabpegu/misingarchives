@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FileText } from 'lucide-react'
-import { articlesData } from '../data/articles'
+import { useArticles } from '../hooks/useArticles'
 import { useTheme } from '../context/ThemeContext'
 import ArticleCard from '../components/ArticleCard'
 import ContributeCard from '../components/ContributeCard'
@@ -11,12 +11,13 @@ export default function Articles() {
   usePageTitle('Community Writings')
   const { isDarkMode, colors } = useTheme()
   const [filterCategory, setFilterCategory] = useState('All')
+  const { articles: articlesData } = useArticles()
 
   const categories = ['All', ...new Set(articlesData.map(a => a.category))]
 
   const sortedArticles = useMemo(() => {
     return [...articlesData].sort((a, b) => b.date.localeCompare(a.date))
-  }, [])
+  }, [articlesData])
 
   const displayedArticles = useMemo(() => {
     if (filterCategory === 'All') return sortedArticles
