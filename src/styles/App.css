@@ -731,6 +731,62 @@ button:active {
   min-height: 280px;
 }
 
+.poetry-card .poetry-card-media .poetry-card-img {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.98) 42%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0.28) 86%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.98) 42%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0.28) 86%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.poetry-card .poetry-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.poetry-card:not(.poetry-card--wide) .poetry-card-body {
+  margin-top: -32px;
+}
+
+.poetry-card--wide .poetry-card-media .poetry-card-img {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.98) 48%,
+    rgba(0, 0, 0, 0.72) 72%,
+    rgba(0, 0, 0, 0.28) 88%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.98) 48%,
+    rgba(0, 0, 0, 0.72) 72%,
+    rgba(0, 0, 0, 0.28) 88%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.poetry-card--wide .poetry-card-body {
+  margin-left: -36px;
+}
+
+.poetry-card .cover-credit-badge {
+  top: 10px;
+  bottom: auto;
+}
+
 .cover-credit-badge {
   position: absolute;
   right: 10px;
@@ -766,6 +822,30 @@ button:active {
   .poetry-card--wide .poetry-card-media {
     height: 220px !important;
     min-height: 0;
+  }
+
+  .poetry-card--wide .poetry-card-media .poetry-card-img {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.98) 42%,
+      rgba(0, 0, 0, 0.72) 68%,
+      rgba(0, 0, 0, 0.28) 86%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.98) 42%,
+      rgba(0, 0, 0, 0.72) 68%,
+      rgba(0, 0, 0, 0.28) 86%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .poetry-card--wide .poetry-card-body {
+    margin-left: 0;
+    margin-top: -32px;
   }
 }
 

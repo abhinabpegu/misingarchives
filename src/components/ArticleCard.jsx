@@ -40,12 +40,12 @@ export default function ArticleCard({ article, size = 'normal', layout = 'vertic
       {(coverSrc || isFeatured) && (
         coverSrc ? (
           <div
-            className={`card-media-zoom ${isWide ? 'poetry-card-media' : ''}`}
+            className={`card-media-zoom ${isPoetry ? 'poetry-card-media' : ''}`}
             style={{
               position: 'relative',
               width: '100%',
               height: isFeatured ? '240px' : '175px',
-              backgroundColor: colors.bgTertiary,
+              backgroundColor: isPoetry ? 'transparent' : colors.bgTertiary,
               overflow: 'hidden',
               flexShrink: 0
             }}
@@ -53,6 +53,7 @@ export default function ArticleCard({ article, size = 'normal', layout = 'vertic
             <LazyImage
               src={coverSrc}
               alt={article.title}
+              className={isPoetry ? 'poetry-card-img' : undefined}
               style={{
                 width: '100%',
                 height: '100%',
@@ -83,12 +84,15 @@ export default function ArticleCard({ article, size = 'normal', layout = 'vertic
         )
       )}
 
-      <div style={{
-        padding: isFeatured || isWide ? '24px' : '20px',
-        display: 'flex',
-        flexDirection: 'column',
-        flex: 1
-      }}>
+      <div
+        className={isPoetry ? 'poetry-card-body' : undefined}
+        style={{
+          padding: isFeatured || isWide ? '24px' : '20px',
+          display: 'flex',
+          flexDirection: 'column',
+          flex: 1
+        }}
+      >
         <span style={{
           display: 'inline-block',
           fontSize: '11px',
