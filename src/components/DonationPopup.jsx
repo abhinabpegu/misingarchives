@@ -6,25 +6,49 @@ import { useTheme } from '../context/ThemeContext'
 import { donationStatus, treasuryPartner } from '../data/donations'
 
 const DISMISS_KEY = 'donationPopupDismissed_v1'
+const DONATED_KEY = 'misingHasDonated'
 
 export default function DonationPopup() {
   const { isDarkMode, colors } = useTheme()
   const location = useLocation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
+  const [thankYouVisible, setThankYouVisible] = useState(false)
 
   const isInternalRoute = /^\/(manage|artisan|admin|dictionary-admin)/.test(location.pathname)
 
   useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    if (params.get('donated') !== 'true') return
+
+    try {
+      localStorage.setItem(DONATED_KEY, 'true')
+    } catch {
+      /* ignore storage errors */
+    }
+    setOpen(false)
+    setThankYouVisible(true)
+
+    params.delete('donated')
+    const nextSearch = params.toString()
+    navigate(`${location.pathname}${nextSearch ? `?${nextSearch}` : ''}`, { replace: true })
+
+    const hideTimer = setTimeout(() => setThankYouVisible(false), 6000)
+    return () => clearTimeout(hideTimer)
+  }, [location.search, location.pathname, navigate])
+
+  useEffect(() => {
     if (isInternalRoute || donationStatus.paused) return
     try {
+      if (localStorage.getItem(DONATED_KEY) === 'true') return
       if (sessionStorage.getItem(DISMISS_KEY) === 'true') return
+      if (new URLSearchParams(location.search).get('donated') === 'true') return
     } catch {
       /* ignore storage errors */
     }
     const timer = setTimeout(() => setOpen(true), 1200)
     return () => clearTimeout(timer)
-  }, [isInternalRoute])
+  }, [isInternalRoute, location.search])
 
   useEffect(() => {
     if (!open) return
@@ -49,6 +73,16 @@ export default function DonationPopup() {
     }
   }
 
+  const handleAlreadyDonated = () => {
+    setOpen(false)
+    try {
+      localStorage.setItem(DONATED_KEY, 'true')
+      sessionStorage.setItem(DISMISS_KEY, 'true')
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+
   const handleDonateClick = () => {
     handleDismiss()
     if (location.pathname === '/') {
@@ -61,7 +95,7 @@ export default function DonationPopup() {
     }
   }
 
-  if (isInternalRoute || donationStatus.paused || !open) return null
+  if (isInternalRoute || (donationStatus.paused && !thankYouVisible)) return null
 
   const modalBg = isDarkMode ? '#1A1815' : '#FFFFFF'
   const donateBtnBg = isDarkMode ? '#E8A89F' : '#5661B3'
@@ -71,7 +105,54 @@ export default function DonationPopup() {
     : '0 8px 22px rgba(86, 97, 179, 0.32)'
 
   return createPortal(
-    <div
+    <>
+      {thankYouVisible && (
+        <div
+          role="status"
+          className="modal-panel-enter"
+          style={{
+            position: 'fixed',
+            bottom: '24px',
+            right: '24px',
+            zIndex: 1300,
+            maxWidth: '360px',
+            padding: '14px 16px',
+            borderRadius: '14px',
+            backgroundColor: modalBg,
+            border: `1px solid ${colors.borderHover}`,
+            boxShadow: `0 16px 40px ${colors.shadowColor}`,
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '10px',
+            color: colors.text,
+          }}
+        >
+          <Heart size={18} style={{ color: colors.accentPrimary, flexShrink: 0, marginTop: '2px' }} />
+          <div style={{ fontSize: '13.5px', lineHeight: '1.5', color: colors.textSecondary }}>
+            <strong style={{ color: colors.text }}>Thank you for supporting Mising Archives!</strong>{' '}
+            Your contribution helps keep the archive open.
+          </div>
+          <button
+            type="button"
+            onClick={() => setThankYouVisible(false)}
+            aria-label="Dismiss thank you message"
+            style={{
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              color: colors.textTertiary,
+              padding: '2px',
+              display: 'flex',
+              flexShrink: 0,
+            }}
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
+      {open && (
+        <div
       className="modal-backdrop-enter"
       onClick={handleDismiss}
       style={{
@@ -296,10 +377,27 @@ export default function DonationPopup() {
           >
             See public ledger &amp; how funds are used →
           </Link>
-          <span style={{ color: colors.textTertiary }}>UPI · Cards · Netbanking</span>
+          <button
+            type="button"
+            onClick={handleAlreadyDonated}
+            style={{
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              color: colors.textTertiary,
+              fontSize: '12.5px',
+              fontWeight: '600',
+              cursor: 'pointer',
+              textDecoration: 'underline',
+            }}
+          >
+            I&apos;ve already donated
+          </button>
         </div>
       </div>
-    </div>,
+    </div>
+      )}
+    </>,
     document.body
   )
 }
