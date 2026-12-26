@@ -79,6 +79,12 @@ export const donationsData = [
     amount: 21,
     date: '2026-12-26',
   },
+  {
+    name: 'Gumin Pegu',
+    anonymous: false,
+    amount: 26,
+    date: '2026-12-26',
+  },
 ]
 
 export const expensesData = [
