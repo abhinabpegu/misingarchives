@@ -7,7 +7,7 @@ import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import ReadingProgress from './components/ReadingProgress'
 import BackToTop from './components/BackToTop'
-import InternshipPopup from './components/InternshipPopup'
+import DonationPopup from './components/DonationPopup'
 import RequireStaff from './components/RequireStaff'
 import RequireArtisan from './components/RequireArtisan'
 import RequireDictionaryEditor from './components/RequireDictionaryEditor'
@@ -21,6 +21,7 @@ const ArticleDetail = lazy(() => import('./pages/ArticleDetail'))
 const BookDetail = lazy(() => import('./pages/BookDetail'))
 const About = lazy(() => import('./pages/About'))
 const Donations = lazy(() => import('./pages/Donations'))
+const Notices = lazy(() => import('./pages/Notices'))
 const Contact = lazy(() => import('./pages/Contact'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfUse = lazy(() => import('./pages/TermsOfUse'))
@@ -102,6 +103,7 @@ function Layout() {
               <Route path="/article/:slug" element={<ArticleDetail />} />
               <Route path="/about" element={<About />} />
               <Route path="/donations" element={<Donations />} />
+              <Route path="/notices" element={<Notices />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-use" element={<TermsOfUse />} />
@@ -144,7 +146,7 @@ function Layout() {
       </main>
       <Footer />
       <BackToTop />
-      <InternshipPopup />
+      <DonationPopup />
     </div>
   )
 }

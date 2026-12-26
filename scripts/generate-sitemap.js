@@ -13,6 +13,7 @@ const staticRoutes = [
   '/articles',
   '/shop',
   '/donations',
+  '/notices',
   '/contact',
   '/privacy-policy',
   '/terms-of-use',

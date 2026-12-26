@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import { donationsData, expensesData, treasuryPartner } from '../data/donations'
 import { useTheme } from '../context/ThemeContext'
 import { useCardStyle } from '../utils/cardStyle'
@@ -7,7 +8,8 @@ import { formatDate } from '../utils/formatDate'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 function formatRupees(amount) {
-  return `₹${amount.toLocaleString('en-IN')}`
+  const abs = Math.abs(amount).toLocaleString('en-IN')
+  return amount < 0 ? `-₹${abs}` : `₹${abs}`
 }
 
 export default function Donations() {
@@ -177,7 +179,7 @@ export default function Donations() {
                   <p style={{ margin: '0 0 4px', fontSize: '14px', fontWeight: '700', color: colors.text }}>
                     {e.description}
                   </p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <span style={{ fontSize: '12px', color: colors.textTertiary }}>{formatDate(e.date)}</span>
                     <span style={{
                       fontSize: '11px',
@@ -189,6 +191,25 @@ export default function Donations() {
                     }}>
                       {e.category}
                     </span>
+                    {e.url && (
+                      <a
+                        href={e.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '3px',
+                          fontSize: '12px',
+                          fontWeight: '600',
+                          color: colors.accentPrimary,
+                          textDecoration: 'none',
+                        }}
+                      >
+                        Event details
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
                   </div>
                 </div>
                 <span style={{ fontSize: '16px', fontWeight: '700', color: colors.text, whiteSpace: 'nowrap' }}>

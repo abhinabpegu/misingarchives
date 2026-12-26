@@ -58,6 +58,7 @@ export default function ArticleCard({ article, size = 'normal', layout = 'vertic
                 width: '100%',
                 height: '100%',
                 objectFit: article.coverFit || 'cover',
+                objectPosition: article.coverPosition || (isPoetry ? '50% 20%' : 'center'),
                 display: 'block'
               }}
             />

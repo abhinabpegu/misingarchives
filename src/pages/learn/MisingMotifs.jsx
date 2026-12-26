@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { Shirt, LayoutGrid, Maximize2, X, ArrowUpDown } from 'lucide-react'
+import { Shirt, LayoutGrid, Maximize2, X, ArrowUpDown, Info } from 'lucide-react'
 import { useMimang } from '../../hooks/useMimang'
 import { useTheme } from '../../context/ThemeContext'
 import { usePageTitle } from '../../hooks/usePageTitle'
@@ -308,6 +308,37 @@ export default function MisingMotifs() {
           <em>Mibu Galuk</em>, and <em>Rí:bí Gaseng</em>). The base unit, known as a{' '}
           <em>gai-gamig</em>, follows a system of graphs called <em>alam</em>.
         </p>
+
+        <div
+          style={{
+            marginTop: '14px',
+            marginBottom: '6px',
+            maxWidth: '680px',
+            padding: '12px 16px',
+            borderRadius: '10px',
+            border: `1px solid ${colors.border}`,
+            backgroundColor: colors.bgTertiary,
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '10px',
+            fontSize: '13px',
+            lineHeight: '1.6',
+            color: colors.textSecondary,
+          }}
+        >
+          <Info size={16} style={{ color: colors.accentPrimary, flexShrink: 0, marginTop: '2px' }} />
+          <span>
+            <strong style={{ color: colors.text }}>Under construction.</strong> This motifs archive is still being
+            documented — please email us your info at{' '}
+            <a
+              href="mailto:contact@misingarchives.co.in"
+              style={{ color: colors.accentPrimary, fontWeight: '600', textDecoration: 'none' }}
+            >
+              contact@misingarchives.co.in
+            </a>{' '}
+            if you can contribute.
+          </span>
+        </div>
 
         <MimangModelTree />
       </section>

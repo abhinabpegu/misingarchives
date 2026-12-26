@@ -245,18 +245,20 @@ export default function ArticleDetail() {
       {article.coverImage && (() => {
         const coverCredit = formatCoverCredit(article)
         return (
-          <figure style={{ margin: '0 0 36px' }}>
+          <figure style={{ margin: '0 0 36px', textAlign: article.category === 'Poetry' ? 'center' : undefined }}>
             {article.category === 'Poetry' ? (
               <img
                 src={cloudinaryUrl(article.coverImage, 'w_1200,q_auto,f_auto')}
                 alt={article.title}
                 style={{
-                  width: '100%',
-                  maxHeight: '260px',
-                  objectFit: article.coverFit || 'cover',
-                  filter: 'saturate(0.85) contrast(0.95)',
-                  maskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)',
+                  width: 'auto',
+                  maxWidth: '100%',
+                  maxHeight: '460px',
+                  height: 'auto',
+                  margin: '0 auto',
+                  borderRadius: '14px',
+                  border: `1px solid ${colors.border}`,
+                  boxShadow: `0 14px 36px ${colors.shadowColor}`,
                   display: 'block'
                 }}
               />
@@ -278,7 +280,10 @@ export default function ArticleDetail() {
             {coverCredit && (
               <figcaption
                 className="cover-credit-caption"
-                style={{ '--text-tertiary': colors.textTertiary }}
+                style={{
+                  '--text-tertiary': colors.textTertiary,
+                  textAlign: article.category === 'Poetry' ? 'center' : undefined
+                }}
               >
                 {coverCredit}
               </figcaption>

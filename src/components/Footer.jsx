@@ -74,6 +74,7 @@ export default function Footer() {
           <Link to="/digital-book-library" className="footer-link" style={linkStyle}>Digital Book Library</Link>
           <Link to="/articles" className="footer-link" style={linkStyle}>Community Writings</Link>
           <Link to="/shop" className="footer-link" style={linkStyle}>Shop</Link>
+          <Link to="/notices" className="footer-link" style={linkStyle}>Notices Archive</Link>
           <a href="#mission" className="footer-link" style={linkStyle} onClick={(e) => {
             e.preventDefault()
             document.getElementById('mission')?.scrollIntoView({ behavior: 'smooth' })

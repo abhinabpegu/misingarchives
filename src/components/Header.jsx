@@ -20,6 +20,7 @@ const MORE_LINKS = [
   { to: '/about', label: 'About', desc: 'Our mission & story' },
   { to: '/contact', label: 'Contact', desc: 'Submit work or get in touch' },
   { to: '/donations', label: 'Donations', desc: 'Community funding & transparency' },
+  { to: '/notices', label: 'Notices Archive', desc: 'Past calls, internships & announcements' },
 ]
 
 export default function Header() {

@@ -93,5 +93,12 @@ export const expensesData = [
     amount: 600,
     date: '2026-09-07',
     category: 'organisational',
-  }
+    url: 'https://www.sisangkebang.in/events',
+  },
+  {
+    description: 'Handloom Motif & Textile Pixel Art Internship stipend (allocated)',
+    amount: 1000,
+    date: '2026-12-26',
+    category: 'Archival',
+  },
 ]
