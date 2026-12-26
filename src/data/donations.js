@@ -67,12 +67,18 @@ export const donationsData = [
     amount: 27,
     date: '2026-07-05',
   },
-  {name: 'Aditya Takar Doley',
+  {
+    name: 'Aditya Takar Doley',
     anonymous: false,
     amount: 20,
     date: '2026-07-05',
-},
-  
+  },
+  {
+    name: 'Junish Pao',
+    anonymous: false,
+    amount: 21,
+    date: '2026-12-26',
+  },
 ]
 
 export const expensesData = [
